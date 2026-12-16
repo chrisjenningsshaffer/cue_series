@@ -343,7 +343,637 @@ u^4 v - u^3 (v - 1) (v^2 - v + 1) + 2 u^2 v (v^2 - v + 1) + u v (v - 1) (v^2 - v
 
 *Literature:* not checked. Hyperelliptic models of X_0(N) built from eta quotients are classical (for example J. González, equations of hyperelliptic modular curves), and X_1(13), X_1(16), X_1(18) have standard models (Sutherland's tables); the forms above may still differ from published ones.
 
-## 5. Known identities reproduced (validation)
+## 5. Groups of genus 3 to 7
+
+Tested in `tests/test_genus3to7.py` (the modular equations and the larger models only with `--runslow`). There are 87 groups Gamma_H(N) of genus 3 to 7 up to level 100. The search covered eta quotients of degree at most 4 with poles at infinity and at most one other cusp; 52 groups have such functions. Below are all 32 models and 38 modular equations of degree 2 found (the latter for N <= 50). An intermediate group is called primitive when H is not the full preimage of a subgroup modulo a proper divisor M of N; otherwise Gamma_H(N) is Gamma_{H mod M}(M) ∩ Gamma_0(N), the curve of a modular correspondence at level M. The primitive groups at levels 31, 33, 37, 40 and 41 have no eta quotient within the search.
+
+### Gamma_H(24), H = {±1, ±5}, genus 3; primitive
+
+**Model**, x of degree 3, y of degree 3:
+
+- x = `eta_{24,7}(tau) * eta_{24,11}(tau) / (eta_{24,1}(tau) * eta_{24,5}(tau))`<br>= `q^-3 (q^7, q^17; q^24) (q^11, q^13; q^24) / ((q, q^23; q^24) (q^5, q^19; q^24))`
+- y = `eta_{24,2}(tau) * eta_{24,3}(tau) * eta_{24,9}(tau) * eta_{24,10}(tau) / (eta_{24,1}(tau) * eta_{24,5}(tau) * eta_{24,6}(tau)^2)`<br>= `q^-1 (q^2, q^22; q^24) (q^3, q^21; q^24) (q^9, q^15; q^24) (q^10, q^14; q^24) / ((q, q^23; q^24) (q^5, q^19; q^24) (q^6, q^18; q^24)^2)`
+
+```
+x^3 + x^2 (-y^3 + 2 y^2 - 2 y - 1) - 2 x y^2 (y + 1) - y^3 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (6, 6), 21 terms, proved on Gamma_1(48):
+
+```
+u^6 (v - 1)^3 - 4 u^5 v (v^2 + 1) - u^4 v (v - 1) (v + 3) (3 v + 1) + 16 u^3 v^3 + u^2 v^2 (v - 1) (v + 3) (3 v + 1) - 4 u v^3 (v^2 + 1) - v^3 (v - 1)^3 = 0
+```
+
+### Gamma_H(25), H = {±1, ±7}, genus 4; primitive
+
+**Model**, x of degree 4, y of degree 4:
+
+- x = `eta_{25,6}(tau) * eta_{25,8}(tau) / (eta_{25,2}(tau) * eta_{25,11}(tau))`<br>= `q^-1 (q^6, q^19; q^25) (q^8, q^17; q^25) / ((q^2, q^23; q^25) (q^11, q^14; q^25))`
+- y = `eta_{25,2}(tau) * eta_{25,11}(tau) / (eta_{25,3}(tau) * eta_{25,4}(tau))`<br>= `q^-1 (q^2, q^23; q^25) (q^11, q^14; q^25) / ((q^3, q^22; q^25) (q^4, q^21; q^25))`
+
+```
+x^4 y^3 - x^3 y^4 + x^2 (-2 y^3 + y^2 - 1) + x (-2 y^2 + y - 1) - y^2 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (12, 12), 85 terms, proved on Gamma_1(50):
+
+```
+u^12 v^6 + u^11 v^3 (7 v^3 + 3 v - 2) + u^10 (2 v^7 + 15 v^6 - 8 v^4 - 6 v^3 + 3 v^2 + 6 v + 1) - u^9 v (v^7 - 6 v^6 + 30 v^4 + 44 v^3 + 2 v^2 - 18 v - 2) - u^8 v (7 v^7 + 16 v^6 + 60 v^5 + 90 v^4 + 19 v^3 - 30 v^2 - 16 v - 4) - 2 u^7 v^2 (v + 1)^2 (v^5 + 11 v^4 + 16 v^3 + 3 v^2 - 14 v - 5) - 2 u^6 v^2 (5 v^7 + 23 v^6 + 25 v^5 - 29 v^4 - 76 v^3 - 54 v^2 - 18 v - 3) - 2 u^5 v^3 (4 v^6 - 9 v^5 - 73 v^4 - 126 v^3 - 100 v^2 - 42 v - 7) + u^4 v^3 (5 v^7 + 44 v^6 + 166 v^5 + 278 v^4 + 250 v^3 + 122 v^2 + 32 v + 4) + u^3 v^4 (2 v^7 + 27 v^6 + 110 v^5 + 209 v^4 + 202 v^3 + 116 v^2 + 40 v + 6) + u^2 v^4 (8 v^7 + 47 v^6 + 98 v^5 + 110 v^4 + 70 v^3 + 25 v^2 + 6 v + 1) + u v^6 (v^6 + 10 v^5 + 30 v^4 + 36 v^3 + 24 v^2 + 10 v + 2) + v^8 (v + 1)^4 = 0
+```
+
+### Gamma_H(28), H = {±1, ±3, ±9}, genus 4; primitive
+
+x = `eta_{28,5}(tau) * eta_{28,11}(tau) * eta_{28,13}(tau) / (eta_{28,1}(tau) * eta_{28,3}(tau) * eta_{28,9}(tau))`<br>= `q^-4 (q^5, q^23; q^28) (q^11, q^17; q^28) (q^13, q^15; q^28) / ((q, q^27; q^28) (q^3, q^25; q^28) (q^9, q^19; q^28))` (degree 4)
+
+**Degree 2 modular equation** for x, bidegree (8, 8), 37 terms, proved on Gamma_1(56):
+
+```
+u^8 (v - 1)^4 - 4 u^7 v (v + 1) (3 v^2 - 4 v + 3) - 4 u^6 v (v^4 - 13 v^3 - 13 v + 1) + 4 u^5 v^2 (v + 1) (v^2 - 32 v + 1) + 2 u^4 v^2 (3 v^4 + 154 v^2 + 3) + 4 u^3 v^3 (v + 1) (v^2 - 32 v + 1) - 4 u^2 v^3 (v^4 - 13 v^3 - 13 v + 1) - 4 u v^4 (v + 1) (3 v^2 - 4 v + 3) + v^4 (v - 1)^4 = 0
+```
+
+### Gamma_H(29), H = {±1, ±4, ±5, ±6, ±7, ±9, ±13}, genus 4; primitive
+
+x = `eta_{29,2}(tau) * eta_{29,3}(tau) * eta_{29,8}(tau) * eta_{29,10}(tau) * eta_{29,11}(tau) * eta_{29,12}(tau) * eta_{29,14}(tau) / (eta_{29,1}(tau) * eta_{29,4}(tau) * eta_{29,5}(tau) * eta_{29,6}(tau) * eta_{29,7}(tau) * eta_{29,9}(tau) * eta_{29,13}(tau))`<br>= `q^-3 (q^2, q^27; q^29) (q^3, q^26; q^29) (q^8, q^21; q^29) (q^10, q^19; q^29) (q^11, q^18; q^29) (q^12, q^17; q^29) (q^14, q^15; q^29) / ((q, q^28; q^29) (q^4, q^25; q^29) (q^5, q^24; q^29) (q^6, q^23; q^29) (q^7, q^22; q^29) (q^9, q^20; q^29) (q^13, q^16; q^29))` (degree 3)
+
+**Degree 2 modular equation** for x, bidegree (9, 9), 48 terms, proved on Gamma_1(58):
+
+```
+u^9 v^6 + u^8 v^4 (8 v^2 - 4 v - 3) - u^7 v^2 (3 v^5 + 60 v^3 + 8 v^2 + 12 v - 3) + u^6 (-12 v^7 - 80 v^6 - 201 v^5 + 36 v^4 - 80 v^3 + 8 v - 1) + u^5 v (3 v^7 + 8 v^6 - 36 v^5 - 8 v^4 + 8 v^3 - 201 v^2 + 60 v - 4) - u^4 v (4 v^7 + 60 v^6 + 201 v^5 + 8 v^4 + 8 v^3 - 36 v^2 - 8 v + 3) - u^3 v^2 (v^7 + 8 v^6 - 80 v^4 - 36 v^3 - 201 v^2 + 80 v - 12) - u^2 v^2 (3 v^5 + 12 v^4 - 8 v^3 + 60 v^2 + 3) - u v^3 (3 v^2 - 4 v - 8) - v^3 = 0
+```
+
+### Gamma_H(21), H = {±1, ±8}, genus 3; = Gamma_H'(7) ∩ Gamma_0(21) with H' = [1, 6]
+
+**Model**, x of degree 2, y of degree 4:
+
+- x = `eta_{21,1}(tau) * eta_{21,6}(tau) * eta_{21,8}(tau) / (eta_{21,2}(tau) * eta_{21,3}(tau) * eta_{21,5}(tau))`<br>= `q^-1 (q, q^20; q^21) (q^6, q^15; q^21) (q^8, q^13; q^21) / ((q^2, q^19; q^21) (q^3, q^18; q^21) (q^5, q^16; q^21))`
+- y = `eta_{21,3}(tau) * eta_{21,7}(tau)^2 / (eta_{21,2}(tau) * eta_{21,5}(tau) * eta_{21,6}(tau))`<br>= `q^-1 (q^3, q^18; q^21) (q^7, q^14; q^21)^2 / ((q^2, q^19; q^21) (q^5, q^16; q^21) (q^6, q^15; q^21))`
+
+```
+x^4 y - x^3 (y - 3) (y - 1) - 3 x^2 (y - 2) (y - 1) - 3 x (y - 1)^2 - y (y - 1) = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (3, 3), 7 terms, proved on Gamma_1(42):
+
+```
+u^3 v^2 + u^2 (3 v^2 - 1) - u v^3 - v (v + 1)^2 = 0
+```
+
+### Gamma_H(24), H = {±1, ±7}, genus 3; = Gamma_H'(8) ∩ Gamma_0(24) with H' = [1, 7]
+
+**Model**, x of degree 3, y of degree 3:
+
+- x = `eta_{24,5}(tau) * eta_{24,11}(tau) / (eta_{24,1}(tau) * eta_{24,7}(tau))`<br>= `q^-2 (q^5, q^19; q^24) (q^11, q^13; q^24) / ((q, q^23; q^24) (q^7, q^17; q^24))`
+- y = `eta_{24,2}(tau) * eta_{24,9}(tau) * eta_{24,10}(tau) / (eta_{24,3}(tau) * eta_{24,4}(tau)^2)`<br>= `q^-2 (q^2, q^22; q^24) (q^9, q^15; q^24) (q^10, q^14; q^24) / ((q^3, q^21; q^24) (q^4, q^20; q^24)^2)`
+
+```
+x^3 y + x^2 (-2 y^2 - 3 y + 1) + x (y^3 + y^2 - 1) + y^2 (y + 1) = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (6, 6), 21 terms, proved on Gamma_1(48):
+
+```
+u^6 (v - 1)^2 (v + 1) - 4 u^5 v (v^2 + 1) - u^4 v (v - 1)^2 (v + 1) + 16 u^3 v^3 - u^2 v^2 (v - 1)^2 (v + 1) - 4 u v^3 (v^2 + 1) + v^3 (v - 1)^2 (v + 1) = 0
+```
+
+### Gamma_H(26), H = {±1, ±3, ±9}, genus 4; = Gamma_H'(13) ∩ Gamma_0(26) with H' = [1, 3, 4, 9, 10, 12]
+
+**Model**, x of degree 3, y of degree 3:
+
+- x = `eta_{26,4}(tau) * eta_{26,10}(tau) * eta_{26,12}(tau) / (eta_{26,2}(tau) * eta_{26,6}(tau) * eta_{26,8}(tau))`<br>= `q^-2 (q^4, q^22; q^26) (q^10, q^16; q^26) (q^12, q^14; q^26) / ((q^2, q^24; q^26) (q^6, q^20; q^26) (q^8, q^18; q^26))`
+- y = `eta_{26,2}(tau) * eta_{26,5}(tau) * eta_{26,6}(tau) * eta_{26,7}(tau) * eta_{26,8}(tau) * eta_{26,11}(tau) / (eta_{26,1}(tau) * eta_{26,3}(tau) * eta_{26,4}(tau) * eta_{26,9}(tau) * eta_{26,10}(tau) * eta_{26,12}(tau))`<br>= `q^-1 (q^2, q^24; q^26) (q^5, q^21; q^26) (q^6, q^20; q^26) (q^7, q^19; q^26) (q^8, q^18; q^26) (q^11, q^15; q^26) / ((q, q^25; q^26) (q^3, q^23; q^26) (q^4, q^22; q^26) (q^9, q^17; q^26) (q^10, q^16; q^26) (q^12, q^14; q^26))`
+
+```
+x^3 y - x^2 y (y^2 - 2 y + 2) + x (2 y^2 + 2 y + 1) + y^2 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (3, 3), 8 terms, proved on Gamma_1(52):
+
+```
+u^3 v^2 + u^2 (-2 v^2 - 2 v - 1) - u v (v^2 - 2 v + 2) - v = 0
+```
+
+### Gamma_H(26), H = {±1, ±5}, genus 4; = Gamma_H'(13) ∩ Gamma_0(26) with H' = [1, 5, 8, 12]
+
+**Model**, x of degree 3, y of degree 3:
+
+- x = `eta_{26,8}(tau) * eta_{26,12}(tau) / (eta_{26,4}(tau) * eta_{26,6}(tau))`<br>= `q^-2 (q^8, q^18; q^26) (q^12, q^14; q^26) / ((q^4, q^22; q^26) (q^6, q^20; q^26))`
+- y = `eta_{26,4}(tau) * eta_{26,6}(tau) * eta_{26,7}(tau) * eta_{26,9}(tau) / (eta_{26,2}(tau) * eta_{26,3}(tau) * eta_{26,10}(tau) * eta_{26,11}(tau))`<br>= `q^-1 (q^4, q^22; q^26) (q^6, q^20; q^26) (q^7, q^19; q^26) (q^9, q^17; q^26) / ((q^2, q^24; q^26) (q^3, q^23; q^26) (q^10, q^16; q^26) (q^11, q^15; q^26))`
+
+```
+x^3 (y + 1) - x^2 (y + 1) (y^2 - 2) + x (2 y^2 + 2 y + 1) + y^2 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (3, 3), 10 terms, proved on Gamma_1(52):
+
+```
+u^3 v^2 + u^2 (v^2 - 2 v - 1) - u v (v^2 + 2 v + 2) - v (v + 1)^2 = 0
+```
+
+### Gamma_H(28), H = {±1, ±13}, genus 4; = Gamma_H'(7) ∩ Gamma_0(28) with H' = [1, 6]
+
+**Model**, x of degree 4, y of degree 4:
+
+- x = `eta_{28,10}(tau) * eta_{28,12}(tau) / (eta_{28,2}(tau) * eta_{28,4}(tau))`<br>= `q^-4 (q^10, q^18; q^28) (q^12, q^16; q^28) / ((q^2, q^26; q^28) (q^4, q^24; q^28))`
+- y = `eta_{28,4}(tau) * eta_{28,12}(tau) / (eta_{28,2}(tau) * eta_{28,10}(tau))`<br>= `q^-1 (q^4, q^24; q^28) (q^12, q^16; q^28) / ((q^2, q^26; q^28) (q^10, q^18; q^28))`
+
+```
+x^4 - x^3 (y - 1) (y + 1) (y^2 - 2) + x^2 (-y^2 - 1) - x (y - 1) (y + 1) + y^2 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (4, 4), 11 terms, proved on Gamma_1(56):
+
+```
+u^4 (v - 1)^2 - 2 u^3 v (3 v - 1) - 2 u^2 v^2 (v - 1) + 2 u v^2 (v + 1) + v^2 (v - 1) (v + 1) = 0
+```
+
+### Gamma_H(30), H = {±1, ±11}, genus 5; = Gamma_H'(5) ∩ Gamma_0(30) with H' = [1, 4]
+
+**Model**, x of degree 4, y of degree 4:
+
+- x = `eta_{30,9}(tau) * eta_{30,12}(tau) / (eta_{30,3}(tau) * eta_{30,6}(tau))`<br>= `q^-3 (q^9, q^21; q^30) (q^12, q^18; q^30) / ((q^3, q^27; q^30) (q^6, q^24; q^30))`
+- y = `eta_{30,3}(tau) * eta_{30,4}(tau) * eta_{30,6}(tau) * eta_{30,7}(tau) * eta_{30,13}(tau) * eta_{30,14}(tau) / (eta_{30,1}(tau) * eta_{30,2}(tau) * eta_{30,8}(tau) * eta_{30,9}(tau) * eta_{30,11}(tau) * eta_{30,12}(tau))`<br>= `q^-1 (q^3, q^27; q^30) (q^4, q^26; q^30) (q^6, q^24; q^30) (q^7, q^23; q^30) (q^13, q^17; q^30) (q^14, q^16; q^30) / ((q, q^29; q^30) (q^2, q^28; q^30) (q^8, q^22; q^30) (q^9, q^21; q^30) (q^11, q^19; q^30) (q^12, q^18; q^30))`
+
+```
+x^4 y - x^3 y (y^3 - 3 y^2 - 3 y + 3) + 3 x^2 y (y - 1) (y + 1) + x (-3 y^3 - 3 y^2 + 3 y + 1) - y^3 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (2, 2), 5 terms, proved on Gamma_1(60):
+
+```
+u^2 (v - 1) - 2 u v - v (v + 1) = 0
+```
+
+### Gamma_H(32), H = {±1, ±15}, genus 5; = Gamma_H'(16) ∩ Gamma_0(32) with H' = [1, 15]
+
+**Model**, x of degree 4, y of degree 4:
+
+- x = `eta_{32,10}(tau) / eta_{32,6}(tau)`<br>= `q^-1 (q^10, q^22; q^32) / (q^6, q^26; q^32)`
+- y = `eta_{32,12}(tau) / eta_{32,4}(tau)`<br>= `q^-2 (q^12, q^20; q^32) / (q^4, q^28; q^32)`
+
+```
+x^4 y^3 + x^2 (-y^4 - 2 y + 1) + y^3 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (8, 8), 20 terms, proved on Gamma_1(64):
+
+```
+u^8 (v - 1) (v + 1)^3 + 2 u^6 v (v - 1)^2 (v^2 + 1) + 4 u^4 v^3 (v - 1) (v + 1) - 2 u^2 v^3 (v + 1)^2 (v^2 + 1) - v^4 (v - 1)^3 (v + 1) = 0
+```
+
+### Gamma_H(34), H = {±1, ±9, ±13, ±15}, genus 5; = Gamma_H'(17) ∩ Gamma_0(34) with H' = [1, 2, 4, 8, 9, 13, 15, 16]
+
+**Model**, x of degree 4, y of degree 4:
+
+- x = `eta_{34,1}(tau) * eta_{34,9}(tau) * eta_{34,13}(tau) * eta_{34,15}(tau) / (eta_{34,3}(tau) * eta_{34,5}(tau) * eta_{34,7}(tau) * eta_{34,11}(tau))`<br>= `q^-2 (q, q^33; q^34) (q^9, q^25; q^34) (q^13, q^21; q^34) (q^15, q^19; q^34) / ((q^3, q^31; q^34) (q^5, q^29; q^34) (q^7, q^27; q^34) (q^11, q^23; q^34))`
+- y = `eta(2*tau)^2 * eta(17*tau) / (eta(tau) * eta(34*tau)^2)`<br>= `q^-2 (q^2; q^2)^2 (q^17; q^17) / ((q; q) (q^34; q^34)^2)`
+
+```
+x^4 (y + 1)^2 - 2 x^3 (y^3 + 3 y^2 + 2 y + 2) + x^2 (y - 1) (y + 1) (y^2 - 6) + 2 x (y^3 - 3 y^2 + 2 y - 2) + (y - 1)^2 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (8, 8), 43 terms, proved on Gamma_1(68):
+
+```
+u^8 v^2 - 2 u^7 v (v + 1) (v^2 + 1) + u^6 (v^6 - 2 v^5 + 12 v^4 + 6 v^3 + 12 v^2 - 2 v + 1) - 2 u^5 v (v + 1) (v^4 - 4 v^3 + 20 v^2 - 4 v + 1) - 2 u^4 v (v^6 - 6 v^5 + 16 v^4 - 57 v^3 + 16 v^2 - 6 v + 1) - 2 u^3 v^2 (v + 1) (v^4 - 4 v^3 + 20 v^2 - 4 v + 1) + u^2 v^2 (v^6 - 2 v^5 + 12 v^4 + 6 v^3 + 12 v^2 - 2 v + 1) - 2 u v^4 (v + 1) (v^2 + 1) + v^6 = 0
+```
+
+### Gamma_H(35), H = {±1, ±4, ±6, ±9, ±11, ±16}, genus 5; = Gamma_H'(5) ∩ Gamma_0(35) with H' = [1, 4]
+
+**Model**, x of degree 4, y of degree 4:
+
+- x = `eta_{35,2}(tau) * eta_{35,3}(tau) * eta_{35,8}(tau) * eta_{35,12}(tau) * eta_{35,13}(tau) * eta_{35,14}(tau) * eta_{35,17}(tau) / (eta_{35,1}(tau) * eta_{35,4}(tau) * eta_{35,6}(tau) * eta_{35,7}(tau) * eta_{35,9}(tau) * eta_{35,11}(tau) * eta_{35,16}(tau))`<br>= `q^-3 (q^2, q^33; q^35) (q^3, q^32; q^35) (q^8, q^27; q^35) (q^12, q^23; q^35) (q^13, q^22; q^35) (q^14, q^21; q^35) (q^17, q^18; q^35) / ((q, q^34; q^35) (q^4, q^31; q^35) (q^6, q^29; q^35) (q^7, q^28; q^35) (q^9, q^26; q^35) (q^11, q^24; q^35) (q^16, q^19; q^35))`
+- y = `eta_{35,1}(tau)^2 * eta_{35,4}(tau)^2 * eta_{35,6}(tau)^2 * eta_{35,9}(tau)^2 * eta_{35,11}(tau)^2 * eta_{35,14}(tau)^3 * eta_{35,16}(tau)^2 / (eta_{35,2}(tau)^2 * eta_{35,3}(tau)^2 * eta_{35,7}(tau)^3 * eta_{35,8}(tau)^2 * eta_{35,12}(tau)^2 * eta_{35,13}(tau)^2 * eta_{35,17}(tau)^2)`<br>= `q^-1 (q, q^34; q^35)^2 (q^4, q^31; q^35)^2 (q^6, q^29; q^35)^2 (q^9, q^26; q^35)^2 (q^11, q^24; q^35)^2 (q^14, q^21; q^35)^3 (q^16, q^19; q^35)^2 / ((q^2, q^33; q^35)^2 (q^3, q^32; q^35)^2 (q^7, q^28; q^35)^3 (q^8, q^27; q^35)^2 (q^12, q^23; q^35)^2 (q^13, q^22; q^35)^2 (q^17, q^18; q^35)^2)`
+
+```
+x^4 y - x^3 y (y^3 + 7 y^2 + 7 y - 7) - 7 x^2 y (y^2 + 5 y - 1) + x (7 y^3 + 7 y^2 - 7 y + 1) - y^3 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (12, 12), 85 terms, proved on Gamma_1(70):
+
+```
+u^12 v^8 + 4 u^11 v^6 (3 v^2 - 1) - 2 u^10 v^4 (2 v^5 - 20 v^4 + 16 v^3 + 16 v^2 + 10 v - 3) - 4 u^9 v^2 (8 v^7 + 4 v^6 + 68 v^5 + 40 v^4 + 4 v^3 + 13 v^2 - 8 v + 1) + u^8 (6 v^10 - 52 v^9 - 200 v^8 - 640 v^7 - 400 v^6 + 160 v^5 - 200 v^4 + 16 v^3 + 40 v^2 - 12 v + 1) + 4 u^7 v^2 (5 v^8 + 4 v^7 - 40 v^6 - 40 v^5 - 49 v^4 + 40 v^3 - 160 v^2 + 68 v - 8) - 4 u^6 v (v^10 + 8 v^9 + 40 v^8 + 100 v^7 + 49 v^6 - 137 v^5 - 49 v^4 + 100 v^3 - 40 v^2 + 8 v - 1) + 4 u^5 v^2 (8 v^8 + 68 v^7 + 160 v^6 + 40 v^5 + 49 v^4 - 40 v^3 + 40 v^2 + 4 v - 5) + u^4 v^2 (v^10 + 12 v^9 + 40 v^8 - 16 v^7 - 200 v^6 - 160 v^5 - 400 v^4 + 640 v^3 - 200 v^2 + 52 v + 6) + 4 u^3 v^3 (v^7 + 8 v^6 + 13 v^5 - 4 v^4 + 40 v^3 - 68 v^2 + 4 v - 8) + 2 u^2 v^3 (3 v^5 + 10 v^4 - 16 v^3 + 16 v^2 + 20 v + 2) + 4 u v^4 (v^2 - 3) + v^4 = 0
+```
+
+### Gamma_H(35), H = {±1, ±6, ±8, ±13}, genus 7; = Gamma_H'(7) ∩ Gamma_0(35) with H' = [1, 6]
+
+x = `eta_{35,2}(tau) * eta_{35,9}(tau) * eta_{35,12}(tau) * eta_{35,15}(tau) * eta_{35,16}(tau) / (eta_{35,3}(tau) * eta_{35,4}(tau) * eta_{35,10}(tau) * eta_{35,11}(tau) * eta_{35,17}(tau))`<br>= `q^-2 (q^2, q^33; q^35) (q^9, q^26; q^35) (q^12, q^23; q^35) (q^15, q^20; q^35) (q^16, q^19; q^35) / ((q^3, q^32; q^35) (q^4, q^31; q^35) (q^10, q^25; q^35) (q^11, q^24; q^35) (q^17, q^18; q^35))` (degree 4)
+
+**Degree 2 modular equation** for x, bidegree (6, 6), 22 terms, proved on Gamma_1(70):
+
+```
+u^6 v^4 + u^5 (4 v^4 - 6 v^2 + 4 v - 1) - u^4 v^2 (2 v^3 - 2 v + 3) - 2 u^3 v^2 (2 v - 1) (v^2 + 3 v + 3) + u^2 v^2 (v^4 + 4 v^3 + 10 v^2 + 6 v - 4) - u v^2 (2 v^3 + 4 v^2 + 2 v - 1) + v^4 = 0
+```
+
+### Gamma_H(36), H = {±1, ±11, ±13}, genus 3; = Gamma_H'(12) ∩ Gamma_0(36) with H' = [1, 11]
+
+**Model**, x of degree 3, y of degree 3:
+
+- x = `eta_{36,15}(tau) / eta_{36,3}(tau)`<br>= `q^-3 (q^15, q^21; q^36) / (q^3, q^33; q^36)`
+- y = `eta_{36,9}(tau) / eta_{36,3}(tau)`<br>= `q^-2 (q^9, q^27; q^36) / (q^3, q^33; q^36)`
+
+```
+x^3 - x (y - 1) (y^2 + y + 1) + y^3 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (2, 2), 5 terms, proved on Gamma_1(72):
+
+```
+u^2 (v - 1) - 2 u v - v (v - 1) = 0
+```
+
+### Gamma_H(39), H = {±1, ±4, ±10, ±14, ±16, ±17}, genus 5; = Gamma_H'(13) ∩ Gamma_0(39) with H' = [1, 3, 4, 9, 10, 12]
+
+**Model**, x of degree 4, y of degree 4:
+
+- x = `eta_{39,6}(tau) * eta_{39,15}(tau) * eta_{39,18}(tau) / (eta_{39,3}(tau) * eta_{39,9}(tau) * eta_{39,12}(tau))`<br>= `q^-3 (q^6, q^33; q^39) (q^15, q^24; q^39) (q^18, q^21; q^39) / ((q^3, q^36; q^39) (q^9, q^30; q^39) (q^12, q^27; q^39))`
+- y = `eta_{39,1}(tau) * eta_{39,3}(tau) * eta_{39,4}(tau) * eta_{39,6}(tau) * eta_{39,9}(tau) * eta_{39,10}(tau) * eta_{39,12}(tau) * eta_{39,14}(tau) * eta_{39,15}(tau) * eta_{39,16}(tau) * eta_{39,17}(tau) * eta_{39,18}(tau)`<br>= `q^-2 (q, q^38; q^39) (q^3, q^36; q^39) (q^4, q^35; q^39) (q^6, q^33; q^39) (q^9, q^30; q^39) (q^10, q^29; q^39) (q^12, q^27; q^39) (q^14, q^25; q^39) (q^15, q^24; q^39) (q^16, q^23; q^39) (q^17, q^22; q^39) (q^18, q^21; q^39)`
+
+```
+x^4 (y + 1) - 3 x^3 (y + 1) (y + 2) + x^2 (-y^4 - y^3 + 6 y^2 + 14 y + 7) + 3 x (y + 1)^2 (y + 2) + (y + 1)^3 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (3, 3), 8 terms, proved on Gamma_1(78):
+
+```
+u^3 v^2 + u^2 (-2 v^2 - 2 v - 1) - u v (v^2 - 2 v + 2) - v = 0
+```
+
+### Gamma_H(40), H = {±1, ±9, ±11, ±19}, genus 5; = Gamma_H'(5) ∩ Gamma_0(40) with H' = [1, 4]
+
+x = `eta_{40,12}(tau) * eta_{40,16}(tau) / (eta_{40,4}(tau) * eta_{40,8}(tau))`<br>= `q^-4 (q^12, q^28; q^40) (q^16, q^24; q^40) / ((q^4, q^36; q^40) (q^8, q^32; q^40))` (degree 4)
+
+**Degree 2 modular equation** for x, bidegree (2, 2), 5 terms, proved on Gamma_1(80):
+
+```
+u^2 (v - 1) - 2 u v - v (v + 1) = 0
+```
+
+### Gamma_H(45), H = {±1, ±4, ±11, ±14, ±16, ±19}, genus 5; = Gamma_H'(5) ∩ Gamma_0(45) with H' = [1, 4]
+
+x = `eta_{45,3}(tau)^2 * eta_{45,6}(tau) * eta_{45,12}(tau)^2 * eta_{45,15}(tau) * eta_{45,18}(tau)^2 * eta_{45,21}(tau) / (eta_{45,1}(tau) * eta_{45,4}(tau) * eta_{45,5}(tau) * eta_{45,10}(tau) * eta_{45,11}(tau) * eta_{45,14}(tau) * eta_{45,16}(tau) * eta_{45,19}(tau) * eta_{45,20}(tau))`<br>= `q^-2 (q^3, q^42; q^45)^2 (q^6, q^39; q^45) (q^12, q^33; q^45)^2 (q^15, q^30; q^45) (q^18, q^27; q^45)^2 (q^21, q^24; q^45) / ((q, q^44; q^45) (q^4, q^41; q^45) (q^5, q^40; q^45) (q^10, q^35; q^45) (q^11, q^34; q^45) (q^14, q^31; q^45) (q^16, q^29; q^45) (q^19, q^26; q^45) (q^20, q^25; q^45))` (degree 4)
+
+**Degree 2 modular equation** for x, bidegree (6, 6), 25 terms, proved on Gamma_1(90):
+
+```
+u^6 (v - 1)^4 - 2 u^5 v (v - 1)^2 (2 v - 1) - u^4 v^2 (2 v^3 - 21 v^2 + 36 v - 18) + 2 u^3 v^2 (v^3 - 18 v^2 + 30 v - 15) + u^2 v^2 (v^4 + 2 v^3 + 18 v^2 - 30 v + 15) - 2 u v^5 (v + 1) + v^6 = 0
+```
+
+### Gamma_H(48), H = {±1, ±11, ±13, ±23}, genus 5; = Gamma_H'(12) ∩ Gamma_0(48) with H' = [1, 11]
+
+x = `eta_{48,20}(tau) / eta_{48,4}(tau)`<br>= `q^-4 (q^20, q^28; q^48) / (q^4, q^44; q^48)` (degree 4)
+
+**Degree 2 modular equation** for x, bidegree (2, 2), 5 terms, proved on Gamma_1(96):
+
+```
+u^2 (v - 1) - 2 u v - v (v - 1) = 0
+```
+
+### Gamma_H(48), H = {±1, ±7, ±17, ±23}, genus 7; = Gamma_H'(8) ∩ Gamma_0(48) with H' = [1, 7]
+
+**Model**, x of degree 4, y of degree 4:
+
+- x = `eta_{48,18}(tau) / eta_{48,6}(tau)`<br>= `q^-3 (q^18, q^30; q^48) / (q^6, q^42; q^48)`
+- y = `eta_{48,6}(tau) * eta_{48,10}(tau) * eta_{48,22}(tau) / (eta_{48,2}(tau) * eta_{48,14}(tau) * eta_{48,18}(tau))`<br>= `q^-1 (q^6, q^42; q^48) (q^10, q^38; q^48) (q^22, q^26; q^48) / ((q^2, q^46; q^48) (q^14, q^34; q^48) (q^18, q^30; q^48))`
+
+```
+x^4 y - x^3 y^2 (y^2 - 3) + 3 x^2 y (y - 1) (y + 1) + x (1 - 3 y^2) - y^3 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (2, 2), 4 terms, proved on Gamma_1(96):
+
+```
+u^2 (v - 1) - v (v + 1) = 0
+```
+
+### Gamma_H(49), H = {±1, ±6, ±8, ±13, ±15, ±20, ±22}, genus 3; = Gamma_H'(7) ∩ Gamma_0(49) with H' = [1, 6]
+
+**Model**, x of degree 3, y of degree 3:
+
+- x = `eta_{49,21}(tau) / eta_{49,7}(tau)`<br>= `q^-3 (q^21, q^28; q^49) / (q^7, q^42; q^49)`
+- y = `eta_{49,21}(tau) / eta_{49,14}(tau)`<br>= `q^-1 (q^21, q^28; q^49) / (q^14, q^35; q^49)`
+
+```
+x^3 - x^2 y^3 - y^2 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (9, 9), 13 terms, proved on Gamma_1(98):
+
+```
+u^9 v^6 - 2 u^8 v^3 + u^7 (1 - 3 v^7) - 5 u^6 v^4 + u^5 v (3 v^7 - 1) - u^4 v^5 - u^3 v^2 (v + 1) (v^6 - v^5 + v^4 - v^3 + v^2 - v + 1) + u^2 v^6 + u v^3 - v^7 = 0
+```
+
+### Gamma_H(50), H = {±1, ±9, ±11, ±19, ±21}, genus 4; = Gamma_H'(5) ∩ Gamma_0(50) with H' = [1, 4]
+
+**Model**, x of degree 3, y of degree 3:
+
+- x = `eta_{50,20}(tau) / eta_{50,10}(tau)`<br>= `q^-2 (q^20, q^30; q^50) / (q^10, q^40; q^50)`
+- y = `eta_{50,10}(tau) * eta_{50,15}(tau) / (eta_{50,5}(tau) * eta_{50,20}(tau))`<br>= `q^-1 (q^10, q^40; q^50) (q^15, q^35; q^50) / ((q^5, q^45; q^50) (q^20, q^30; q^50))`
+
+```
+x^3 y - x^2 y^3 + x + y^2 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (3, 3), 4 terms, proved on Gamma_1(100):
+
+```
+u^3 v^2 - u^2 - u v^3 - v = 0
+```
+
+### Gamma_1(17), genus 5
+
+**Model**, x of degree 4, y of degree 4:
+
+- x = `eta_{17,6}(tau) * eta_{17,7}(tau) / (eta_{17,1}(tau) * eta_{17,4}(tau))`<br>= `q^-2 (q^6, q^11; q^17) (q^7, q^10; q^17) / ((q, q^16; q^17) (q^4, q^13; q^17))`
+- y = `eta_{17,5}(tau) * eta_{17,6}(tau) * eta_{17,8}(tau) / (eta_{17,3}(tau) * eta_{17,4}(tau) * eta_{17,7}(tau))`<br>= `q^-1 (q^5, q^12; q^17) (q^6, q^11; q^17) (q^8, q^9; q^17) / ((q^3, q^14; q^17) (q^4, q^13; q^17) (q^7, q^10; q^17))`
+
+```
+x^4 (y + 1)^2 + x^3 (-y^4 - 3 y^3 - 4 y^2 - 2 y - 1) + x^2 y (3 y + 1) + x y (2 y^2 - 1) - y^2 (y + 1) = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (6, 6), 25 terms, proved on Gamma_1(34):
+
+```
+u^6 (v - 1)^4 - 2 u^5 v (v - 1)^2 (2 v - 1) - u^4 v^2 (2 v^3 - 5 v^2 + 4 v - 2) + 2 u^3 v^2 (v + 1) (v^2 - 3 v + 1) + u^2 v^2 (v^4 + 2 v^3 + 2 v^2 + 2 v - 1) - 2 u v^5 (v + 1) + v^6 = 0
+```
+
+### Gamma_1(20), genus 3
+
+**Model**, x of degree 3, y of degree 3:
+
+- x = `eta_{20,7}(tau) / eta_{20,3}(tau)`<br>= `q^-1 (q^7, q^13; q^20) / (q^3, q^17; q^20)`
+- y = `eta_{20,9}(tau) / eta_{20,1}(tau)`<br>= `q^-2 (q^9, q^11; q^20) / (q, q^19; q^20)`
+
+```
+x^3 y^2 + x^2 (y^2 - y + 1) - x y (y^2 - y + 1) - y = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (6, 6), 24 terms, proved on Gamma_1(40):
+
+```
+u^6 (v - 1) (v + 1)^2 + 2 u^5 v (v - 1)^2 + u^4 v (v - 1)^3 - 4 u^3 v^2 (v^2 + 1) - u^2 v^2 (v - 1)^3 + 2 u v^3 (v - 1)^2 - v^3 (v - 1) (v + 1)^2 = 0
+```
+
+### Gamma_1(21), genus 5
+
+**Model**, x of degree 4, y of degree 4:
+
+- x = `eta_{21,8}(tau) * eta_{21,9}(tau) / (eta_{21,5}(tau) * eta_{21,6}(tau))`<br>= `q^-1 (q^8, q^13; q^21) (q^9, q^12; q^21) / ((q^5, q^16; q^21) (q^6, q^15; q^21))`
+- y = `eta_{21,9}(tau) * eta_{21,10}(tau) / (eta_{21,3}(tau) * eta_{21,5}(tau))`<br>= `q^-2 (q^9, q^12; q^21) (q^10, q^11; q^21) / ((q^3, q^18; q^21) (q^5, q^16; q^21))`
+
+```
+x^4 (y + 1)^3 + x^3 (2 y^3 + 5 y^2 + 5 y + 1) - x^2 y (y - 1) (y + 1) (y + 2) - 2 x y^2 (y + 1)^2 - y^2 (y + 1)^2 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (12, 12), 114 terms, proved on Gamma_1(42):
+
+```
+u^12 v^2 (v + 1)^6 + u^11 v (11 v^7 + 46 v^6 + 85 v^5 + 74 v^4 + 21 v^3 - 12 v^2 - 10 v - 2) + u^10 (2 v^9 + 40 v^8 + 116 v^7 + 140 v^6 + 14 v^5 - 103 v^4 - 84 v^3 - 20 v^2 + 2 v + 1) + 2 u^9 (2 v^9 + 33 v^8 + 74 v^7 + 42 v^6 - 86 v^5 - 107 v^4 - 30 v^3 + 13 v^2 + 8 v + 1) + u^8 (8 v^9 + 102 v^8 + 198 v^7 + 40 v^6 - 270 v^5 - 157 v^4 + 38 v^3 + 60 v^2 + 16 v + 1) - 2 u^7 v (v^9 + v^8 - 39 v^7 - 34 v^6 + 153 v^5 + 298 v^4 + 134 v^3 + 11 v^2 - 10 v - 2) - 2 u^6 v^2 (v^9 + 16 v^8 + 62 v^7 + 113 v^6 + 263 v^5 + 524 v^4 + 520 v^3 + 213 v^2 + 53 v + 5) - 2 u^5 v^2 (6 v^9 + 49 v^8 + 146 v^7 + 262 v^6 + 456 v^5 + 618 v^4 + 448 v^3 + 149 v^2 + 40 v + 4) - u^4 v^2 (v^10 + 22 v^9 + 109 v^8 + 234 v^7 + 359 v^6 + 592 v^5 + 685 v^4 + 370 v^3 + 82 v^2 + 28 v + 2) - u^3 v^3 (v^9 + 12 v^8 + 35 v^7 + 38 v^6 + 67 v^5 + 184 v^4 + 194 v^3 + 48 v^2 - 12 v + 4) + u^2 v^4 (v + 1)^2 (6 v^4 + 4 v^3 - 23 v^2 - 10 v + 17) - 2 u v^4 (v - 1) (v + 1)^3 (2 v + 3) + v^4 (v + 1)^4 = 0
+```
+
+### Gamma_1(22), genus 6
+
+x = `eta_{22,7}(tau) * eta_{22,9}(tau) * eta_{22,10}(tau) / (eta_{22,3}(tau) * eta_{22,5}(tau) * eta_{22,8}(tau))`<br>= `q^-2 (q^7, q^15; q^22) (q^9, q^13; q^22) (q^10, q^12; q^22) / ((q^3, q^19; q^22) (q^5, q^17; q^22) (q^8, q^14; q^22))` (degree 4)
+
+**Degree 2 modular equation** for x, bidegree (8, 8), 59 terms, proved on Gamma_1(44):
+
+```
+u^8 v^2 (v + 1)^4 + u^7 (v^2 + v + 1) (2 v^4 - 7 v^2 - 5 v - 1) + u^6 (-2 v^7 - 7 v^6 - 31 v^5 - 56 v^4 - 46 v^3 - 32 v^2 - 13 v - 2) + u^5 (-4 v^7 - 10 v^6 - 34 v^5 - 41 v^4 - 6 v^3 - 9 v^2 - 7 v - 1) + u^4 v^2 (v^6 + 2 v^5 + 12 v^4 + 23 v^3 + 46 v^2 + 63 v + 19) + u^3 v^2 (2 v^6 + 4 v^5 + 11 v^4 + 32 v^3 + 63 v^2 + 60 v + 15) + u^2 v^2 (v^6 - 3 v^5 - 10 v^4 + 2 v^3 + 28 v^2 + 27 v + 6) - u v^2 (v + 1) (4 v^4 + 7 v^3 + v^2 - 4 v - 1) - v^4 (v + 1)^3 = 0
+```
+
+### Gamma_1(24), genus 5
+
+**Model**, x of degree 4, y of degree 4:
+
+- x = `eta_{24,10}(tau) / eta_{24,2}(tau)`<br>= `q^-2 (q^10, q^14; q^24) / (q^2, q^22; q^24)`
+- y = `eta_{24,6}(tau) * eta_{24,11}(tau) / (eta_{24,2}(tau) * eta_{24,3}(tau))`<br>= `q^-3 (q^6, q^18; q^24) (q^11, q^13; q^24) / ((q^2, q^22; q^24) (q^3, q^21; q^24))`
+
+```
+x^4 y^2 + x^3 (-2 y^2 + 2 y - 1) - x (y - 1)^2 (y^2 + 1) + y^2 (y - 1)^2 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (2, 2), 5 terms, proved on Gamma_1(48):
+
+```
+u^2 (v - 1) - 2 u v - v (v - 1) = 0
+```
+
+### Gamma_0(30), genus 3
+
+**Model**, x of degree 2, y of degree 4:
+
+- x = `eta(tau) * eta(6*tau)^2 * eta(10*tau)^2 * eta(15*tau) / (eta(2*tau)^2 * eta(3*tau) * eta(5*tau) * eta(30*tau)^2)`<br>= `q^-1 (q; q) (q^6; q^6)^2 (q^10; q^10)^2 (q^15; q^15) / ((q^2; q^2)^2 (q^3; q^3) (q^5; q^5) (q^30; q^30)^2)`
+- y = `eta(tau) * eta(6*tau) * eta(10*tau)^5 * eta(15*tau)^5 / (eta(2*tau) * eta(3*tau) * eta(5*tau)^5 * eta(30*tau)^5)`<br>= `q^-2 (q; q) (q^6; q^6) (q^10; q^10)^5 (q^15; q^15)^5 / ((q^2; q^2) (q^3; q^3) (q^5; q^5)^5 (q^30; q^30)^5)`
+
+```
+x^4 (y - 1) + x^3 (3 y + 2) - x^2 (y - 1)^2 - x y (2 y + 3) - y (y - 1) = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (2, 2), 5 terms, proved on Gamma_1(60):
+
+```
+u^2 (v - 1) + 2 u v - v (v + 1) = 0
+```
+
+### Gamma_0(33), genus 3
+
+x = `eta(tau) * eta(11*tau) / (eta(3*tau) * eta(33*tau))`<br>= `q^-1 (q; q) (q^11; q^11) / ((q^3; q^3) (q^33; q^33))` (degree 2)
+
+**Degree 2 modular equation** for x, bidegree (3, 3), 6 terms, proved on Gamma_1(66):
+
+```
+u^3 - u^2 v (v + 2) - u v (2 v + 3) + v^3 = 0
+```
+
+### Gamma_0(34), genus 3
+
+**Model**, x of degree 4, y of degree 4:
+
+- x = `eta(2*tau)^3 * eta(17*tau)^3 / (eta(tau)^3 * eta(34*tau)^3)`<br>= `q^-2 (q^2; q^2)^3 (q^17; q^17)^3 / ((q; q)^3 (q^34; q^34)^3)`
+- y = `eta(tau) * eta(2*tau) / (eta(17*tau) * eta(34*tau))`<br>= `q^-2 (q; q) (q^2; q^2) / ((q^17; q^17) (q^34; q^34))`
+
+```
+x^4 y^2 - 2 x^3 y (y^2 + 10 y + 17) + x^2 (y^4 + 4 y^3 + 4 y^2 + 68 y + 289) - 2 x y (y^2 + 10 y + 17) + y^2 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (8, 8), 43 terms, proved on Gamma_1(68):
+
+```
+u^8 v^2 - 2 u^7 v (v + 1) (v^2 + 8 v + 1) + u^6 (v^6 - 18 v^5 - 60 v^4 - 84 v^3 - 60 v^2 - 18 v + 1) - 6 u^5 v (v + 1) (3 v^4 + 11 v^3 + 17 v^2 + 11 v + 3) - 2 u^4 v (v^6 + 30 v^5 + 84 v^4 + 109 v^3 + 84 v^2 + 30 v + 1) - 6 u^3 v^2 (v + 1) (3 v^4 + 11 v^3 + 17 v^2 + 11 v + 3) + u^2 v^2 (v^6 - 18 v^5 - 60 v^4 - 84 v^3 - 60 v^2 - 18 v + 1) - 2 u v^4 (v + 1) (v^2 + 8 v + 1) + v^6 = 0
+```
+
+### Gamma_0(35), genus 3
+
+x = `eta(5*tau) * eta(7*tau) / (eta(tau) * eta(35*tau))`<br>= `q^-1 (q^5; q^5) (q^7; q^7) / ((q; q) (q^35; q^35))` (degree 2)
+
+**Degree 2 modular equation** for x, bidegree (3, 3), 6 terms, proved on Gamma_1(70):
+
+```
+u^3 - u^2 v (v - 2) + u v (2 v + 1) + v^3 = 0
+```
+
+### Gamma_0(39), genus 3
+
+**Model**, x of degree 2, y of degree 4:
+
+- x = `eta(3*tau) * eta(13*tau) / (eta(tau) * eta(39*tau))`<br>= `q^-1 (q^3; q^3) (q^13; q^13) / ((q; q) (q^39; q^39))`
+- y = `eta(3*tau)^2 / eta(39*tau)^2`<br>= `q^-3 (q^3; q^3)^2 / (q^39; q^39)^2`
+
+```
+x^4 y + x^3 (-3 y - 13) - 3 x^2 y - x y (y + 3) + y = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (3, 3), 6 terms, proved on Gamma_1(78):
+
+```
+u^3 - u^2 v (v - 2) + u v (2 v - 1) + v^3 = 0
+```
+
+### Gamma_0(40), genus 3
+
+**Model**, x of degree 2, y of degree 4:
+
+- x = `eta(2*tau) * eta(8*tau)^2 * eta(20*tau)^3 / (eta(4*tau)^3 * eta(10*tau) * eta(40*tau)^2)`<br>= `q^-1 (q^2; q^2) (q^8; q^8)^2 (q^20; q^20)^3 / ((q^4; q^4)^3 (q^10; q^10) (q^40; q^40)^2)`
+- y = `eta(8*tau)^4 * eta(20*tau)^2 / (eta(4*tau)^2 * eta(40*tau)^4)`<br>= `q^-4 (q^8; q^8)^4 (q^20; q^20)^2 / ((q^4; q^4)^2 (q^40; q^40)^4)`
+
+```
+x^4 (y - 5) + 4 x^2 y - y (y - 1) = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (4, 4), 9 terms, proved on Gamma_1(80):
+
+```
+u^4 v (v + 1)^2 - u^2 (v^2 + 1)^2 - v (v - 1)^2 = 0
+```
+
+### Gamma_0(42), genus 5
+
+**Model**, x of degree 4, y of degree 4:
+
+- x = `eta(tau) * eta(6*tau)^3 * eta(14*tau) * eta(21*tau)^3 / (eta(2*tau) * eta(3*tau)^3 * eta(7*tau) * eta(42*tau)^3)`<br>= `q^-2 (q; q) (q^6; q^6)^3 (q^14; q^14) (q^21; q^21)^3 / ((q^2; q^2) (q^3; q^3)^3 (q^7; q^7) (q^42; q^42)^3)`
+- y = `eta(2*tau)^2 * eta(3*tau) * eta(14*tau)^2 * eta(21*tau) / (eta(tau) * eta(6*tau)^2 * eta(7*tau) * eta(42*tau)^2)`<br>= `q^-2 (q^2; q^2)^2 (q^3; q^3) (q^14; q^14)^2 (q^21; q^21) / ((q; q) (q^6; q^6)^2 (q^7; q^7) (q^42; q^42)^2)`
+
+```
+x^4 (y + 1)^2 - 2 x^3 (y^3 + 3 y^2 + 2 y + 2) + x^2 (y^4 + y^2 + 6) + 2 x (y^3 - 3 y^2 + 2 y - 2) + (y - 1)^2 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (8, 8), 43 terms, proved on Gamma_1(84):
+
+```
+u^8 v^2 - 2 u^7 v (v + 1) (v^2 + 1) + u^6 (v^6 - 2 v^5 + 20 v^4 - 10 v^3 + 20 v^2 - 2 v + 1) - 2 u^5 v (v + 1) (v^4 + 4 v^3 + 4 v^2 + 4 v + 1) - 2 u^4 v (v^6 - 10 v^5 + 8 v^4 - 33 v^3 + 8 v^2 - 10 v + 1) - 2 u^3 v^2 (v + 1) (v^4 + 4 v^3 + 4 v^2 + 4 v + 1) + u^2 v^2 (v^6 - 2 v^5 + 20 v^4 - 10 v^3 + 20 v^2 - 2 v + 1) - 2 u v^4 (v + 1) (v^2 + 1) + v^6 = 0
+```
+
+### Gamma_0(44), genus 4
+
+x = `eta(2*tau)^2 * eta(22*tau)^2 / (eta(4*tau)^2 * eta(44*tau)^2)`<br>= `q^-2 (q^2; q^2)^2 (q^22; q^22)^2 / ((q^4; q^4)^2 (q^44; q^44)^2)` (degree 4)
+
+**Degree 2 modular equation** for x, bidegree (2, 2), 4 terms, proved on Gamma_1(88):
+
+```
+u^2 v + 4 u (v + 1) - v^2 = 0
+```
+
+### Gamma_0(45), genus 3
+
+**Model**, x of degree 4, y of degree 4:
+
+- x = `eta(9*tau)^3 * eta(15*tau) / (eta(3*tau) * eta(45*tau)^3)`<br>= `q^-4 (q^9; q^9)^3 (q^15; q^15) / ((q^3; q^3) (q^45; q^45)^3)`
+- y = `eta(tau) * eta(9*tau)^2 * eta(15*tau) / (eta(3*tau) * eta(5*tau)^2 * eta(45*tau))`<br>= `q^-1 (q; q) (q^9; q^9)^2 (q^15; q^15) / ((q^3; q^3) (q^5; q^5)^2 (q^45; q^45))`
+
+```
+x^4 + x^3 (-y^4 - 4 y^3 - 10 y^2 - 9 y - 5) - x^2 y^2 (3 y^2 + 5 y + 4) - x y^3 (3 y - 8) - y^4 = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (12, 12), 25 terms, proved on Gamma_1(90):
+
+```
+u^12 - 4 u^11 v^2 + 2 u^10 v (3 v^3 + 10) - 4 u^9 v^3 (v^3 + 5) + u^8 v^2 (v^6 - 16 v^3 + 150) + 4 u^7 v^4 (v^3 + 20) - 4 u^6 v^3 (v^6 - 37 v^3 - 125) - 4 u^5 v^5 (4 v^3 - 25) + u^4 v^4 (6 v^6 + 80 v^3 + 625) - 20 u^3 v^6 (v^3 - 25) - 2 u^2 v^8 (2 v^3 - 75) + 20 u v^10 + v^12 = 0
+```
+
+### Gamma_0(46), genus 5
+
+x = `eta(tau) * eta(23*tau) / (eta(2*tau) * eta(46*tau))`<br>= `q^-1 (q; q) (q^23; q^23) / ((q^2; q^2) (q^46; q^46))` (degree 2)
+
+**Degree 2 modular equation** for x, bidegree (2, 2), 4 terms, proved on Gamma_1(92):
+
+```
+u^2 v + 2 u (v + 1) - v^2 = 0
+```
+
+### Gamma_0(48), genus 3
+
+**Model**, x of degree 2, y of degree 4:
+
+- x = `eta(4*tau) * eta(16*tau)^2 * eta(24*tau)^3 / (eta(8*tau)^3 * eta(12*tau) * eta(48*tau)^2)`<br>= `q^-1 (q^4; q^4) (q^16; q^16)^2 (q^24; q^24)^3 / ((q^8; q^8)^3 (q^12; q^12) (q^48; q^48)^2)`
+- y = `eta(16*tau)^4 * eta(24*tau)^2 / (eta(8*tau)^2 * eta(48*tau)^4)`<br>= `q^-4 (q^16; q^16)^4 (q^24; q^24)^2 / ((q^8; q^8)^2 (q^48; q^48)^4)`
+
+```
+x^4 (y + 3) - y (y - 1) = 0
+```
+
+**Degree 2 modular equation** for x, bidegree (4, 4), 7 terms, proved on Gamma_1(96):
+
+```
+u^4 v (v^2 + 1) - u^2 (v - 1)^2 (v + 1)^2 - v (v^2 + 1) = 0
+```
+
+### Gamma_0(54), genus 4
+
+**Model**, x of degree 3, y of degree 4:
+
+- x = `eta(18*tau) * eta(27*tau)^3 / (eta(9*tau) * eta(54*tau)^3)`<br>= `q^-3 (q^18; q^18) (q^27; q^27)^3 / ((q^9; q^9) (q^54; q^54)^3)`
+- y = `eta(tau) * eta(6*tau)^2 * eta(18*tau)^2 * eta(27*tau) / (eta(2*tau)^2 * eta(3*tau) * eta(9*tau) * eta(54*tau)^2)`<br>= `q^-2 (q; q) (q^6; q^6)^2 (q^18; q^18)^2 (q^27; q^27) / ((q^2; q^2)^2 (q^3; q^3) (q^9; q^9) (q^54; q^54)^2)`
+
+```
+x^4 + x^3 (1 - 3 y) - x^2 y^2 (y - 3) - x (y + 1)^2 (2 y - 1) - (y - 1)^3 = 0
+```
+
+### Gamma_0(56), genus 5
+
+**Model**, x of degree 4, y of degree 4:
+
+- x = `eta(2*tau) * eta(14*tau) / (eta(8*tau) * eta(56*tau))`<br>= `q^-2 (q^2; q^2) (q^14; q^14) / ((q^8; q^8) (q^56; q^56))`
+- y = `eta(4*tau)^3 * eta(14*tau)^3 / (eta(tau) * eta(2*tau) * eta(7*tau) * eta(8*tau) * eta(28*tau) * eta(56*tau))`<br>= `q^-2 (q^4; q^4)^3 (q^14; q^14)^3 / ((q; q) (q^2; q^2) (q^7; q^7) (q^8; q^8) (q^28; q^28) (q^56; q^56))`
+
+```
+x^4 (y - 1)^2 + x^3 (-2 y^3 + 11 y^2 - 14 y + 4) + x^2 (y^4 - 10 y^3 + 34 y^2 - 32 y + 4) - 4 x y (3 y^2 - 12 y + 10) - 16 y (y - 2) (y - 1) = 0
+```
+
+### Gamma_0(64), genus 3
+
+**Model**, x of degree 3, y of degree 4:
+
+- x = `eta(16*tau)^2 * eta(32*tau) / (eta(8*tau) * eta(64*tau)^2)`<br>= `q^-3 (q^16; q^16)^2 (q^32; q^32) / ((q^8; q^8) (q^64; q^64)^2)`
+- y = `eta(16*tau)^6 / (eta(8*tau)^2 * eta(32*tau)^4)`<br>= `q^-2 (q^16; q^16)^6 / ((q^8; q^8)^2 (q^32; q^32)^4)`
+
+```
+x^4 - x^2 y^3 + 4 y^2 = 0
+```
+
+### Gamma_0(68), genus 7
+
+**Model**, x of degree 4, y of degree 4:
+
+- x = `eta(4*tau) * eta(17*tau) / (eta(tau) * eta(68*tau))`<br>= `q^-2 (q^4; q^4) (q^17; q^17) / ((q; q) (q^68; q^68))`
+- y = `eta(tau) * eta(4*tau)^2 * eta(34*tau)^3 / (eta(2*tau)^3 * eta(17*tau) * eta(68*tau)^2)`<br>= `q^-2 (q; q) (q^4; q^4)^2 (q^34; q^34)^3 / ((q^2; q^2)^3 (q^17; q^17) (q^68; q^68)^2)`
+
+```
+x^4 (y - 1)^2 - 2 x^3 (y + 1) (y^2 - y + 1) + x^2 (y - 1)^2 (y + 1)^2 - 2 x y (y + 1) (y^2 - y + 1) + y^2 (y - 1)^2 = 0
+```
+
+### Gamma_0(75), genus 5
+
+**Model**, x of degree 4, y of degree 4:
+
+- x = `eta(3*tau) / eta(75*tau)`<br>= `q^-3 (q^3; q^3) / (q^75; q^75)`
+- y = `eta(3*tau) * eta(25*tau) / (eta(tau) * eta(75*tau))`<br>= `q^-2 (q^3; q^3) (q^25; q^25) / ((q; q) (q^75; q^75))`
+
+```
+x^4 y + 3 x^3 y (y + 1) + x^2 (-y^4 + 6 y^3 + 9 y^2 + 6 y - 1) + 15 x y^2 (y + 1) + 25 y^3 = 0
+```
+
+*Literature:* not checked. Models of X_0(N) and X_1(N) from eta quotients are classical in form; the correspondence curves Gamma_H'(M) ∩ Gamma_0(N) carry modular equations of lower-level functions. The primitive groups at levels 24, 25, 28 and 29 are the least likely to have been treated.
+
+## 6. Known identities reproduced (validation)
 
 - Alladi's identity and identities (4), (6), (7) of Hemmecke, Paule and Radu (RISC Report 25-09), on Gamma_1(32) and Gamma_1(16): `tests/test_generalized_eta.py`.
 - j as a rational function of Hauptmoduln of Gamma_0(9), Gamma_0(16), Gamma_0(25) and Gamma_1(8): `tests/test_cusp_expansions.py`, `tests/test_generalized_eta.py`.

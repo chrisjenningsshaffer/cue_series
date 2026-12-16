@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import test_gammaH as gh  # noqa: E402
 import test_generalized_eta as ge  # noqa: E402
 import test_genus2 as g2  # noqa: E402
+import test_genus3to7 as g37  # noqa: E402
 from cue_series import GeneralizedEtaQuotient  # noqa: E402
 
 u, v, x, y = sympy.symbols("u v x y")
@@ -247,8 +248,71 @@ w(
     "(Sutherland's tables); the forms above may still differ from published ones.\n"
 )
 
+# -- 5. Genus 3 to 7 ----------------------------------------------------------
+w("## 5. Groups of genus 3 to 7\n")
+w(
+    "Tested in `tests/test_genus3to7.py` (the modular equations and the larger "
+    "models only with `--runslow`). There are 87 groups Gamma_H(N) of genus 3 to 7 "
+    "up to level 100. The search covered eta quotients of degree at most 4 with "
+    "poles at infinity and at most one other cusp; 52 groups have such functions. "
+    "Below are all 32 models and 38 modular equations of degree 2 found (the "
+    "latter for N <= 50). An intermediate group is called primitive when H is not "
+    "the full preimage of a subgroup modulo a proper divisor M of N; otherwise "
+    "Gamma_H(N) is Gamma_{H mod M}(M) ∩ Gamma_0(N), the curve of a modular "
+    "correspondence at level M. The primitive groups at levels 31, 33, 37, 40 and "
+    "41 have no eta quotient within the search.\n"
+)
+
+
+def group_title(key):
+    N, H, genus, kind, low = g37.GROUPS[key]
+    if kind == "Gamma0":
+        return f"Gamma_0({N}), genus {genus}"
+    if kind == "Gamma1":
+        return f"Gamma_1({N}), genus {genus}"
+    hs = ", ".join(str(h) for h in H if h <= N // 2)
+    title = f"Gamma_H({N}), H = {{±{hs.replace(', ', ', ±')}}}, genus {genus}"
+    if low:
+        M, Hm = low
+        title += f"; = Gamma_H'({M}) ∩ Gamma_0({N}) with H' = {Hm}"
+    else:
+        title += "; primitive"
+    return title
+
+
+def order_key(key):
+    N, H, genus, kind, low = g37.GROUPS[key]
+    rank = 0 if kind == "Gamma_H" and not low else 1 if kind == "Gamma_H" else 2
+    rank = rank if kind != "Gamma0" else 3
+    return (rank, N, key)
+
+
+for key in sorted(g37.GROUPS, key=order_key):
+    N = g37.GROUPS[key][0]
+    w(f"### {group_title(key)}\n")
+    if key in g37.MODELS:
+        dx, xf, dy, yf, rel = g37.MODELS[key]
+        w(f"**Model**, x of degree {dx}, y of degree {dy}:\n")
+        w(f"- x = {describe(xf)}\n- y = {describe(yf)}\n")
+        w(block(rel, x, y) + "\n")
+    if key in g37.MODULAR_EQUATIONS:
+        dx, xf, eq = g37.MODULAR_EQUATIONS[key]
+        if key not in g37.MODELS:
+            w(f"x = {describe(xf)} (degree {dx})\n")
+        w(
+            f"**Degree 2 modular equation** for x, bidegree {bidegree(eq)}, "
+            f"{terms(eq)} terms, proved on Gamma_1({2 * N}):\n"
+        )
+        w(block(eq) + "\n")
+w(
+    "*Literature:* not checked. Models of X_0(N) and X_1(N) from eta quotients "
+    "are classical in form; the correspondence curves Gamma_H'(M) ∩ Gamma_0(N) "
+    "carry modular equations of lower-level functions. The primitive groups at "
+    "levels 24, 25, 28 and 29 are the least likely to have been treated.\n"
+)
+
 # -- 5. Known identities reproduced -------------------------------------------
-w("## 5. Known identities reproduced (validation)\n")
+w("## 6. Known identities reproduced (validation)\n")
 w(
     "- Alladi's identity and identities (4), (6), (7) of Hemmecke, Paule and Radu "
     "(RISC Report 25-09), on Gamma_1(32) and Gamma_1(16): "
