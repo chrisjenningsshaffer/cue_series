@@ -188,7 +188,7 @@ def gamma0_cusp_map(cusp, level: int) -> tuple[Fraction, Fraction, Fraction, Fra
     return (Fraction(a), a * half + b, Fraction(c), c * half + e)
 
 
-def level_one_cusp_expansions(f, level: int) -> tuple:
+def level_one_cusp_expansions(f, level: int, group: str = "Gamma0") -> tuple:
     """The expansions at the cusps of Gamma_0(N) of a modular form of level 1.
 
     ``f`` is the q-expansion of a modular form or function on SL_2(Z), as a
@@ -200,6 +200,9 @@ def level_one_cusp_expansions(f, level: int) -> tuple:
     Since ``f`` is invariant under SL_2(Z), the expansion at a cusp of width w
     is ``f`` with q replaced by ``q^w``, and by ``-q^w`` where the map shifts
     ``tau`` by an odd multiple of 1/2.
+
+    With ``group="Gamma1"`` the cusps, widths and maps are those of Gamma_1(N)
+    instead (:func:`~cue_series.gamma1_cusps`), and there is no shift.
 
     >>> from cue_series.series import q, O
     >>> f = q**-1 + 744 + 196884 * q + O(q**2)          # j, to a few terms
@@ -217,6 +220,14 @@ def level_one_cusp_expansions(f, level: int) -> tuple:
     level = _check_level(level)
     if not isinstance(f, QSeries):
         raise TypeError(f"expected a QSeries, got {f!r}")
+    if group == "Gamma1":
+        from .gamma1 import gamma1_cusp_width, gamma1_cusps
+
+        return tuple(
+            f.dilate(gamma1_cusp_width(cusp, level)) for cusp in gamma1_cusps(level)
+        )
+    if group != "Gamma0":
+        raise ValueError(f'group must be "Gamma0" or "Gamma1", got {group!r}')
     out = []
     for cusp in gamma0_cusps(level):
         _, shift, _ = _cusp_chart(cusp, level)

@@ -9,6 +9,18 @@ from .gamma0 import (
     gamma0_index,
     level_one_cusp_expansions,
 )
+from .gamma1 import (
+    gamma1_cusp_map,
+    gamma1_cusp_width,
+    gamma1_cusps,
+    gamma1_generators,
+    gamma1_index,
+)
+from .generalized_eta import (
+    Gamma1IdentityResult,
+    GeneralizedEtaQuotient,
+    prove_gamma1_identity,
+)
 from .partitions import (
     conjugate,
     crank,
@@ -47,6 +59,14 @@ __all__ = [
     "gamma0_cusp_map",
     "gamma0_index",
     "level_one_cusp_expansions",
+    "GeneralizedEtaQuotient",
+    "prove_gamma1_identity",
+    "Gamma1IdentityResult",
+    "gamma1_cusps",
+    "gamma1_cusp_width",
+    "gamma1_cusp_map",
+    "gamma1_index",
+    "gamma1_generators",
     "modular_polynomial",
     "samba",
     "SambaBasis",

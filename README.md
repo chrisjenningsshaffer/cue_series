@@ -360,6 +360,81 @@ as `QSeries`, and the arithmetic still runs in FLINT. A product costs about
 contains it, and `to_qseries()` turns a rational `CyclotomicSeries` into a
 `QSeries`.
 
+## Generalized eta quotients and Gamma_1(N)
+
+For `0 < g < delta` the generalized eta function is
+
+    eta_{delta,g}(tau) = q^(delta*P_2(g/delta)/2) * prod over m = +-g mod delta of (1 - q^m),
+
+with `P_2(t) = {t}^2 - {t} + 1/6`. A `GeneralizedEtaQuotient` is a product
+of these and of ordinary `eta(delta*tau)`, from `{(delta, g): r}`. A key
+`(delta, 0)`, or just `delta`, means `eta(delta*tau)`. The
+Ramanujan-Goellnitz-Gordon continued fraction is
+`R(q) = q^(1/2) (q, q^7; q^8)_oo / (q^3, q^5; q^8)_oo`:
+
+```python
+>>> from cue_series import GeneralizedEtaQuotient, gamma1_cusps, gamma1_index
+>>> R = GeneralizedEtaQuotient({(8, 1): 1, (8, 3): -1})
+>>> R.order_at_cusp(math.inf)
+Fraction(1, 2)
+>>> R.is_modular(8), (R**2).is_modular(8)
+(False, True)
+>>> gamma1_cusps(8)
+[Fraction(0, 1), Fraction(1, 2), Fraction(1, 3), Fraction(1, 4), Fraction(3, 8), inf]
+>>> [(R**2).order_at_cusp(c, 8) for c in gamma1_cusps(8)]
+[Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(-1, 1), Fraction(1, 1)]
+```
+
+`is_modular(N)` decides exactly whether the quotient is invariant under
+Gamma_1(N). It computes the multiplier of every factor on a set of
+generators of the group (`gamma1_generators`) from the transformation
+formulas. `gamma1_cusps`, `gamma1_cusp_width` and `gamma1_index` describe the
+group, with widths and index taken in PSL_2(Z).
+
+`expansion_at_cusp` and `cusp_expansions` work as for `EtaQuotient`, with the
+cusps and maps (`gamma1_cusp_map`) of Gamma_1(N). The expansions come from the
+transformation of Siegel functions, since
+`eta_{delta,g}(tau) = -g_(g/delta, 0)(delta*tau)`, and usually have
+cyclotomic coefficients. `R^2` has a single simple pole, so it is a
+Hauptmodul of Gamma_1(8), and j is a rational function of it.
+`level_one_cusp_expansions(j, N, group="Gamma1")` gives j at the cusps:
+
+```python
+>>> T = (R**2).cusp_expansions(8, prec=40)
+>>> F = level_one_cusp_expansions(j, 8, group="Gamma1")
+>>> p = modular_polynomial(F, T)
+>>> sympy.factor(sympy.solve(p, x)[0])
+(y**8 + 232*y**7 + 732*y**6 - 1192*y**5 + 710*y**4 - 1192*y**3 + 732*y**2 + 232*y + 1)**3/(y*(y - 1)**2*(y + 1)**4*(y**2 - 6*y + 1)**8)
+```
+
+`GeneralizedEtaQuotient.from_series(f, N)` writes a q-series as
+`c * q^e * quotient` when its product exponents are periodic modulo N and
+symmetric. `prove_gamma1_identity` decides whether a linear combination of
+modular functions on Gamma_1(N) is zero, by the valence formula, the same way
+`prove_eta_identity` does on Gamma_0(N). Here is Alladi's identity
+`G(-q^2) - q H(-q^2) = (q; q^2)_oo / (-q^2; q^2)_oo` for the
+Goellnitz-Gordon functions `G = 1/(q, q^4, q^7; q^8)_oo` and
+`H = 1/(q^3, q^4, q^5; q^8)_oo`, on Gamma_1(32):
+
+```python
+>>> from cue_series import QSeries, qpochhammer_series, prove_gamma1_identity
+>>> def poch(a, b, c=1):
+...     return qpochhammer_series(a, b, c=c, prec=200)
+>>> def at_minus_q2(f):                                    # f(-q^2)
+...     terms = {2 * n: (-1) ** (n % 2) * c for n, c in f.terms().items()}
+...     return QSeries.from_dict(terms, prec=200)
+>>> G = at_minus_q2(1 / (poch(1, 8) * poch(4, 8) * poch(7, 8)))
+>>> H = at_minus_q2(1 / (poch(3, 8) * poch(4, 8) * poch(5, 8)))
+>>> _, e1, g = GeneralizedEtaQuotient.from_series(G, 32)
+>>> _, e2, h = GeneralizedEtaQuotient.from_series(q * H, 32)
+>>> rhs = EtaQuotient({1: 1, 4: -1})                       # (q; q^2) / (-q^2; q^2)
+>>> e1 == e2 == -rhs.order_at_cusp(math.inf)
+True
+>>> result = prove_gamma1_identity([(1, g / rhs), (-1, h / rhs), (-1, GeneralizedEtaQuotient())])
+>>> result.holds, result.level, result.bound
+(True, 32, Fraction(8, 1))
+```
+
 ## Partitions
 
 ```python
