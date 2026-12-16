@@ -16,6 +16,14 @@ from .gamma1 import (
     gamma1_generators,
     gamma1_index,
 )
+from .gammaH import (
+    gammaH_cusp_width,
+    gammaH_cusps,
+    gammaH_genus,
+    gammaH_group,
+    gammaH_index,
+    gammaH_subgroups,
+)
 from .generalized_eta import (
     Gamma1IdentityResult,
     GeneralizedEtaQuotient,
@@ -67,6 +75,12 @@ __all__ = [
     "gamma1_cusp_map",
     "gamma1_index",
     "gamma1_generators",
+    "gammaH_group",
+    "gammaH_subgroups",
+    "gammaH_index",
+    "gammaH_cusps",
+    "gammaH_cusp_width",
+    "gammaH_genus",
     "modular_polynomial",
     "samba",
     "SambaBasis",

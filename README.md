@@ -530,6 +530,61 @@ equations exactly: degrees 2 and 5 for `k = 1/t_10` in Y. Lee and Y. K. Park
 in M. S. Mahadeva Naika, B. N. Dharmendra and K. Shivashankara (Cent. Eur.
 J. Math. 6, 2008, Theorems 3.5 and 3.6).
 
+## Groups between Gamma_1(N) and Gamma_0(N)
+
+For a subgroup H of (Z/N)^*, the group Gamma_H(N) consists of the matrices
+of Gamma_0(N) whose lower right entry lies in H modulo N. H is given by
+generators, and -1 is always included, so `[]` gives Gamma_1(N) and all units
+give Gamma_0(N). `gammaH_subgroups`, `gammaH_cusps`, `gammaH_cusp_width`,
+`gammaH_index` and `gammaH_genus` describe these groups, and
+`is_modular(N, H=...)` and `order_at_cusp(cusp, N, H=...)` work on them.
+
+```python
+>>> from cue_series import gammaH_genus, gammaH_cusps
+>>> gammaH_genus(13, []), gammaH_genus(13, [5]), gammaH_genus(19, [7])
+(2, 0, 1)
+>>> t13 = GeneralizedEtaQuotient({(13, 4): 1, (13, 6): 1, (13, 1): -1, (13, 5): -1})
+>>> t13.is_modular(13, H=[5])
+True
+>>> [t13.order_at_cusp(c, 13, H=[5]) for c in gammaH_cusps(13, [5])]
+[Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(-1, 1)]
+```
+
+Up to level 100 there are 24 groups Gamma_H(N) of genus 0 and 24 of genus 1.
+Those strictly between Gamma_1(N) and Gamma_0(N) are:
+
+| genus | N | index in Gamma_0(N) | remark |
+|---|---|---|---|
+| 0 | 13 | 2 | Hauptmodul 1/R, Cooper and Ye's level 13 function |
+| 0 | 13 | 3 | Hauptmodul `t_13` above; the triple cover of X_0(13) |
+| 0 | 16 | 2 | Gamma_1(8) ∩ Gamma_0(16) |
+| 0 | 25 | 2 | conjugate to Gamma(5) |
+| 1 | 15, 20, 24, 27, 32 | 2, 2, 2, 3, 2 | Gamma_1(M) ∩ Gamma_0(Mp) |
+| 1 | 17 | 2 and 4 | |
+| 1 | 19 | 3 | the triple cover of X_0(19) |
+| 1 | 21 | 2 | |
+
+Each of these carries a generalized eta quotient of degree 1 (genus 0) or 2
+(genus 1), found by solving for exponents, constant on the orbits of H, whose
+divisor is a given divisor of cusps. On the curves of genus 1 at levels 17
+and 19, two such functions satisfy a cubic relation, a model of the curve:
+
+    x = eta_{17,2} eta_{17,8} / (eta_{17,1} eta_{17,4}),  y = eta_{17,6} eta_{17,7} / (eta_{17,2} eta_{17,8}):
+        x^2 y - x y^2 - x y + y + 1 = 0,
+
+    x = eta_{19,1} eta_{19,7} eta_{19,8} / (eta_{19,2} eta_{19,3} eta_{19,5}),
+    y = eta_{19,4} eta_{19,6} eta_{19,9} / (eta_{19,1} eta_{19,7} eta_{19,8}):
+        x^2 y - x y^2 + 2 x y + 1 = 0.
+
+`tests/test_gammaH.py` proves these and modular equations of degrees 2, 3
+and 5 for the functions on the groups at levels 13, 17, 19 and 21, for
+example, for `u = 1/R(q)` and `v = 1/R(q^2)`,
+
+    u^3 v^2 - u^2 (2v^2 + 2v + 1) - u v (v^2 - 2v + 2) - v = 0.
+
+The equations of degree 3 and 5 are marked slow; run them with
+`pytest --runslow`.
+
 ## Partitions
 
 ```python

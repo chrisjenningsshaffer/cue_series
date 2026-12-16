@@ -22,6 +22,7 @@ import math
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from fractions import Fraction
+from functools import lru_cache
 from numbers import Integral, Rational
 
 from .cyclotomic import CyclotomicSeries, sqrt_rational, twist, zeta
@@ -33,6 +34,7 @@ from .gamma1 import (
     gamma1_cusps,
     gamma1_generators,
 )
+from .gammaH import gammaH_cusp_width, gammaH_group
 from .products import etaq, jacprod, prodmake
 from .series import QSeries
 
@@ -69,6 +71,46 @@ def _normal_key(key) -> tuple[int, int]:
 
 def _partition_series(prec: int) -> QSeries:
     return etaq(1, prec=prec).inverse()
+
+
+@lru_cache(maxsize=1 << 18)
+def _factor_transform(delta: int, g: int, matrix: tuple, width: int):
+    """One factor of :meth:`GeneralizedEtaQuotient._transform`, with exponent 1.
+
+    Returns ``(square, phase, order, key)``. Cached, since a proof transforms
+    the same few factors under many matrices.
+    """
+    # delta * matrix = mover * (A, B; 0, D), with 0 <= B < D.
+    A, D, B, mover = _eta_step(matrix, delta)
+    j, B = divmod(B, D)
+    m_a, m_b, m_c, m_d = mover
+    mover = (m_a, m_a * j + m_b, m_c, m_c * j + m_d)
+    u = Fraction(A * width, D)
+    if u.denominator != 1:
+        raise ValueError(f"width {width} is too small for eta({delta}*tau)")
+    u = int(u)
+    beta = Fraction(B, D)
+    multiplier = _eta_multiplier(mover)
+    if g == 0:
+        # eta(mover(tau')) = e(P) * (c'tau' + d')^(1/2) * eta(tau'),
+        # and c'tau' + d' = (c*tau + d) / D.
+        return Fraction(1, D), multiplier + beta / 24, Fraction(u, 24), ("eta", u, beta)
+    # eta_{delta,g} = -g_a(delta*tau) with a = (g/delta, 0), and
+    # g_a(gamma*tau) = e(2P(gamma)) * g_{a*gamma}(tau).
+    a1 = Fraction(g * mover[0], delta)
+    a2 = Fraction(g * mover[1], delta)
+    b1 = math.floor(a1)
+    a1 -= b1
+    # g_{a+b} = (-1)^b1 * e(-b1*a2/2) * g_a for b = (b1, 0), and
+    # g_a = -e(a2*(a1-1)/2) * y^(P_2(a1)/2) * (z; y)(y/z; y).
+    phase = (
+        2 * multiplier
+        + Fraction(b1, 2)
+        - b1 * a2 / 2
+        + a2 * (a1 - 1) / 2
+        + beta * _p2(a1) / 2
+    )
+    return Fraction(1), phase, u * _p2(a1) / 2, ("siegel", u, a1, a2 % 1, beta)
 
 
 class GeneralizedEtaQuotient:
@@ -128,7 +170,7 @@ class GeneralizedEtaQuotient:
 
     # -- orders ---------------------------------------------------------------
 
-    def order_at_cusp(self, cusp, level: int | None = None) -> Fraction:
+    def order_at_cusp(self, cusp, level: int | None = None, H=None) -> Fraction:
         """The order of vanishing at the cusp ``a/c``.
 
         Without ``level`` this is the order in ``q = exp(2*pi*i*tau)``
@@ -140,7 +182,9 @@ class GeneralizedEtaQuotient:
         and ``eta(d*tau)`` counted as ``gcd(c, d)^2 / (24*d)``. At infinity it
         is the exponent of the leading power of q. With ``level=N`` it is the
         order in the local parameter of Gamma_1(N): the same times the width
-        :func:`~cue_series.gamma1_cusp_width`.
+        :func:`~cue_series.gamma1_cusp_width`. With ``H`` as well, it is the
+        order in the local parameter of Gamma_H(N), with the width
+        :func:`~cue_series.gammaH_cusp_width`.
 
         The fifth power of the Rogers-Ramanujan continued fraction:
 
@@ -159,6 +203,8 @@ class GeneralizedEtaQuotient:
         if level is None:
             return order
         level = self._check_divides(level)
+        if H is not None:
+            return order * gammaH_cusp_width(cusp, level, H)
         return order * gamma1_cusp_width(cusp, level)
 
     # -- transformation -------------------------------------------------------
@@ -182,42 +228,12 @@ class GeneralizedEtaQuotient:
         square, phase, order = Fraction(1), Fraction(0), Fraction(0)
         factors: dict[tuple, int] = {}
         for (delta, g), r in self._exponents.items():
-            # delta * matrix = mover * (A, B; 0, D), with 0 <= B < D.
-            A, D, B, mover = _eta_step(matrix, delta)
-            j, B = divmod(B, D)
-            m_a, m_b, m_c, m_d = mover
-            mover = (m_a, m_a * j + m_b, m_c, m_c * j + m_d)
-            u = Fraction(A * width, D)
-            if u.denominator != 1:
-                raise ValueError(f"width {width} is too small for eta({delta}*tau)")
-            u = int(u)
-            beta = Fraction(B, D)
-            multiplier = _eta_multiplier(mover)
-            if g == 0:
-                # eta(mover(tau')) = e(P) * (c'tau' + d')^(1/2) * eta(tau'),
-                # and c'tau' + d' = (c*tau + d) / D.
-                square *= Fraction(D) ** (-r)
-                phase += r * (multiplier + beta / 24)
-                order += Fraction(r * u, 24)
-                key = ("eta", u, beta)
-            else:
-                # eta_{delta,g} = -g_a(delta*tau) with a = (g/delta, 0), and
-                # g_a(gamma*tau) = e(2P(gamma)) * g_{a*gamma}(tau).
-                a1 = Fraction(g * mover[0], delta)
-                a2 = Fraction(g * mover[1], delta)
-                b1 = math.floor(a1)
-                a1 -= b1
-                # g_{a+b} = (-1)^b1 * e(-b1*a2/2) * g_a for b = (b1, 0), and
-                # g_a = -e(a2*(a1-1)/2) * y^(P_2(a1)/2) * (z; y)(y/z; y).
-                phase += r * (
-                    2 * multiplier
-                    + Fraction(b1, 2)
-                    - b1 * a2 / 2
-                    + a2 * (a1 - 1) / 2
-                    + beta * _p2(a1) / 2
-                )
-                order += r * u * _p2(a1) / 2
-                key = ("siegel", u, a1, a2 % 1, beta)
+            d_square, d_phase, d_order, key = _factor_transform(
+                delta, g, tuple(matrix), width
+            )
+            square *= d_square**r
+            phase += r * d_phase
+            order += r * d_order
             factors[key] = factors.get(key, 0) + r
         factors = {key: r for key, r in factors.items() if r}
         return square, phase % 1, order, factors
@@ -351,7 +367,7 @@ class GeneralizedEtaQuotient:
 
     # -- modularity -----------------------------------------------------------
 
-    def is_modular(self, level: int) -> bool:
+    def is_modular(self, level: int, H=None) -> bool:
         """Whether this is a modular form of its weight on Gamma_1(N), exactly.
 
         The quotient is modular when it is invariant under the slash action
@@ -360,6 +376,16 @@ class GeneralizedEtaQuotient:
         transformation formulas give that constant exactly, so this is a
         decision, not a sufficient condition. N must be a multiple of every
         delta, or the answer is ``False``.
+
+        With ``H``, a subgroup of (Z/N)^* given by generators (see
+        :mod:`cue_series.gammaH`), the question is invariance under the
+        larger group Gamma_H(N): under Gamma_1(N) and the diamond operators
+        of H.
+
+        >>> t = GeneralizedEtaQuotient({(13, 4): 1, (13, 6): 1, (13, 1): -1})
+        >>> t = t / GeneralizedEtaQuotient({(13, 5): 1})
+        >>> t.is_modular(13, H=[5]), t.is_modular(13, H=[2])
+        (True, False)
 
         >>> R = GeneralizedEtaQuotient({(8, 1): 1, (8, 3): -1})
         >>> R.is_modular(8), (R**2).is_modular(8)
@@ -372,6 +398,28 @@ class GeneralizedEtaQuotient:
         for h in gamma1_generators(level):
             square, phase, order, factors = self._transform(h, 1)
             if (square, phase, order, factors) != identity:
+                return False
+        if H is None:
+            return True
+        # Gamma_H(N) is generated by Gamma_1(N) and one matrix of Gamma_0(N)
+        # with lower right entry d for each d in H. Such a matrix sends
+        # eta_{delta,g} to a constant times eta_{delta,d*g}.
+        leading = int(self.order_at_cusp(math.inf))
+        for d in gammaH_group(level, H):
+            if d in (1 % level, level - 1):
+                continue
+            moved = GeneralizedEtaQuotient(
+                {
+                    (delta, d * g % delta if g else 0): r
+                    for (delta, g), r in self._exponents.items()
+                }
+            )
+            if moved != self:
+                return False
+            a = pow(d, -1, level)
+            matrix = (a, (a * d - 1) // level, level, d)
+            series = self._expand(matrix, 1, leading + 1)
+            if series.valuation != leading or series[leading] != 1:
                 return False
         return True
 
