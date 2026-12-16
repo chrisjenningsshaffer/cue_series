@@ -451,6 +451,14 @@ def test_degree_two_modular_equation_at_level_9():
 # Hauptmoduln of Gamma_1(7) and Gamma_1(9) with their pole at infinity.
 T7 = GeneralizedEtaQuotient({(7, 2): 2, (7, 3): 1, (7, 1): -3})
 T9 = GeneralizedEtaQuotient({(9, 2): 1, (9, 4): 1, (9, 1): -2})
+# A Hauptmodul of Gamma_H(13), H = {+-1, +-5}, which has index 3 in Gamma_0(13).
+T13 = GeneralizedEtaQuotient({(13, 4): 1, (13, 6): 1, (13, 1): -1, (13, 5): -1})
+# A function of degree 2 on Gamma_1(11), which has genus 1.
+F11 = GeneralizedEtaQuotient({(11, 2): 1, (11, 3): 1, (11, 1): -2})
+
+# For each level: the function t, its degree on Gamma_1(N), and its degree on
+# the largest group it belongs to, which sets the bidegree of the equations.
+FUNCTIONS = {7: (T7, 1, 1), 9: (T9, 1, 1), 11: (F11, 2, 2), 13: (T13, 2, 1)}
 
 # Modular equations P(t(tau), t(p*tau)) = 0, in u = t(tau) and v = t(p*tau).
 MODULAR_EQUATIONS = {
@@ -472,6 +480,11 @@ MODULAR_EQUATIONS = {
     " - 10*u**3*v*(6*v**4 - 12*v**3 + 11*v**2 - 3*v - 1)"
     " + 5*u**2*v**2*(9*v**3 - 17*v**2 + 14*v - 5)"
     " - u*v*(v**5 + 10*v**4 - 20*v**3 + 20*v**2 - 15*v + 5) + v*(v - 1)**5",
+    (11, 2): "u**6*v**2 - u**5*(v + 1)*(v**3 - v**2 + 3*v - 1)"
+    " + u**4*(4*v**4 + 2*v**3 - 5*v**2 + 6*v - 1) + 2*u**3*v*(v**3 - 6*v**2 + 5*v - 2)"
+    " + u**2*v**2*(v - 2)*(4*v**2 - 7*v + 2) + u*v**2*(v - 1)*(v**3 - 5*v**2 + 5*v + 1)"
+    " + v**2*(v - 1)**2",
+    (13, 2): "u**3*(v - 1)**2 - u**2*(2*v**2 - 2*v + 1) - u*v*(v**2 - 2*v - 1) - v",
 }
 
 
@@ -496,17 +509,19 @@ def integer_relations(X, Y, dx, dy, extra=60):
 
 
 @pytest.mark.parametrize("level, degree", sorted(MODULAR_EQUATIONS))
-def test_modular_equations_at_levels_7_and_9(level, degree):
+def test_modular_equations(level, degree):
     """Found by linear algebra on q-expansions and proved on Gamma_1(N*p).
 
-    These are not in Cooper, Ramanujan's Theta Functions, Berndt, Ramanujan's
-    Notebooks III, Evans (JMAA 1990), Duke (BAMS 2005) or Liu (JNT 2000), which
-    have these functions only at one argument.
+    The equations at levels 7 and 9 are not in Cooper, Ramanujan's Theta
+    Functions, Berndt, Ramanujan's Notebooks III, Evans (JMAA 1990), Duke
+    (BAMS 2005) or Liu (JNT 2000), which have these functions only at one
+    argument. The literature for levels 11 and 13 has not been checked.
     """
-    t = T7 if level == 7 else T9
-    assert [t.order_at_cusp(c, level) for c in gamma1_cusps(level)].count(-1) == 1
+    t, gamma1_degree, own_degree = FUNCTIONS[level]
+    orders = [t.order_at_cusp(c, level) for c in gamma1_cusps(level)]
+    assert -sum(o for o in orders if o < 0) == gamma1_degree
     T = dilate(t, degree)
-    d = degree if level % degree == 0 else degree + 1
+    d = own_degree * (degree if level % degree == 0 else degree + 1)
     (found,) = integer_relations(t, T, d, d)
     u, v = sympy.symbols("u v")
     poly = sympy.Poly(sympy.sympify(MODULAR_EQUATIONS[level, degree]), u, v)
@@ -518,9 +533,36 @@ def test_modular_equations_at_levels_7_and_9(level, degree):
     assert result.holds
 
 
-def test_x9_in_terms_of_the_hauptmodul_of_gamma1_9():
-    """Cooper's x9 = eta(9 tau)^3 / eta(tau)^3 = t (t - 1) / (t^3 - 6t^2 + 3t + 1)."""
-    x9 = GeneralizedEtaQuotient({9: 3, 1: -3})
-    terms = [(1, T9**3 * x9), (-6, T9**2 * x9), (3, T9 * x9), (1, x9)]
-    terms += [(-1, T9**2), (1, T9)]
-    assert prove_gamma1_identity(terms, level=9).holds
+# The cyclic triple covers of X_0(N) of genus 0, for N = 7, 9, 13: the
+# Hauptmodul t, and r with x_N = (eta(N tau) / eta(tau))^r a Hauptmodul of
+# Gamma_0(N). Set a = 2r - 2.
+TRIPLE_COVERS = {7: (T7, 4), 9: (T9, 3), 13: (T13, 2)}
+
+
+@pytest.mark.parametrize("level", sorted(TRIPLE_COVERS))
+def test_triple_covers_of_x0(level):
+    """x_N = t (t - 1) / (t^3 - (a + 2) t^2 + (a - 1) t + 1) at N = 7, 9, 13.
+
+    The denominator is Shanks' simplest cubic (with t replaced by -t), and
+    the cover is cyclic: t -> 1/(1 - t) fixes x_N. The degree 2 modular
+    equations of the three Hauptmoduln are one family in a:
+    u^3 (v-1)^2 - u^2 (a v^2 - a v + 1) - u v (v^2 - a v + a - 3) - v = 0.
+    """
+    t, r = TRIPLE_COVERS[level]
+    a = 2 * r - 2
+    assert t.series(1)[0] == a // 2
+    x = GeneralizedEtaQuotient({level: r, 1: -r})
+    terms = [(1, t**3 * x), (-(a + 2), t**2 * x), (a - 1, t * x), (1, x)]
+    terms += [(-1, t**2), (1, t)]
+    assert prove_gamma1_identity(terms, level=level).holds
+
+    u, v, s = sympy.symbols("u v s")
+    family = (
+        u**3 * (v - 1) ** 2
+        - u**2 * (a * v**2 - a * v + 1)
+        - u * v * (v**2 - a * v + a - 3)
+        - v
+    )
+    assert sympy.expand(family - sympy.sympify(MODULAR_EQUATIONS[level, 2])) == 0
+    X = s * (s - 1) / (s**3 - (a + 2) * s**2 + (a - 1) * s + 1)
+    assert sympy.simplify(X.subs(s, 1 / (1 - s)) - X) == 0

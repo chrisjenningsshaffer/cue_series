@@ -500,8 +500,25 @@ of Gamma_1(7) and Gamma_1(9) (here `t_9 = t + 1`), and `u = t_N(tau)`,
 | 9 | 3 | `(u^3 - v)(v^2 - v + 1) = 3 u v (u - 1)(2v - 1)` |
 
 The equations of degree 5, of bidegree (6, 6), are in
-`tests/test_generalized_eta.py`, each proved on Gamma_1(Np). Also,
-Cooper's `x_9 = eta(9 tau)^3 / eta(tau)^3 = t_9 (t_9 - 1) / (t_9^3 - 6 t_9^2 + 3 t_9 + 1)`.
+`tests/test_generalized_eta.py`, each proved on Gamma_1(Np), together with a
+degree 2 equation at level 11 (for a function of degree 2 on Gamma_1(11),
+which has genus 1) and one at level 13.
+
+At level 13 the function is
+`t_13 = eta_{13,4} eta_{13,6} / (eta_{13,1} eta_{13,5})`, a Hauptmodul of the
+group Gamma_H(13) with H = {±1, ±5}, of index 3 in Gamma_0(13). Gamma_1(7),
+Gamma_1(9) and Gamma_H(13) are the cyclic triple covers of genus 0 of the
+curves X_0(N), and they form one family. With `x_N = (eta(N tau)/eta(tau))^r`
+the Hauptmodul of Gamma_0(N), for r = 4, 3, 2, and `a = 2r - 2`:
+
+    x_N = t_N (t_N - 1) / (t_N^3 - (a + 2) t_N^2 + (a - 1) t_N + 1),
+
+whose denominator is Shanks' simplest cubic in `-t_N`, and the three degree 2
+modular equations are
+
+    u^3 (v-1)^2 - u^2 (a v^2 - a v + 1) - u v (v^2 - a v + a - 3) - v = 0.
+
+The equations of degrees 3 and 5 do not follow such a simple pattern.
 None of these level 7 and level 9 modular equations is in the two books
 above, nor in R. J. Evans, *Theta function identities* (J. Math. Anal. Appl.
 147, 1990), W. Duke, *Continued fractions and modular functions* (Bull. AMS 42,
