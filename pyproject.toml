@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cue-series"
+version = "0.1.0"
+description = "Exact q-series, integer partitions and modular forms in plain Python"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "python-flint>=0.9",
+    "sympy>=1.12",
+]
+
+[project.optional-dependencies]
+# PARI/GP bindings: spaces of modular forms (cue_series.modular).
+pari = ["cypari2>=2.2"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cue_series"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src"]
+addopts = "--doctest-modules"
+
+[tool.ruff]
+line-length = 88
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+# O is the conventional name for the big-O constructor.
+ignore = ["E743"]

@@ -1,0 +1,76 @@
+"""Exact q-series, integer partitions and modular forms in plain Python."""
+
+from .cyclotomic import CyclotomicNumber, CyclotomicSeries, sqrt_rational, twist, zeta
+from .eta import EtaIdentityResult, EtaQuotient, prove_eta_identity
+from .gamma0 import (
+    gamma0_cusp_map,
+    gamma0_cusp_width,
+    gamma0_cusps,
+    gamma0_index,
+    level_one_cusp_expansions,
+)
+from .partitions import (
+    conjugate,
+    crank,
+    partition_count,
+    partition_series,
+    partitions,
+    rank,
+)
+from .products import (
+    eta_quotient,
+    etamake,
+    etaq,
+    jacprod,
+    prodmake,
+    psi,
+    qbinomial,
+    qpochhammer_series,
+    theta3,
+    theta4,
+)
+from .samba import PrecisionError, SambaBasis, modular_polynomial, samba
+from .series import QSeries
+from .symbolic import q, qpochhammer, series
+
+__version__ = "0.1.0"
+
+__all__ = [
+    "q",
+    "series",
+    "qpochhammer",
+    "EtaQuotient",
+    "prove_eta_identity",
+    "EtaIdentityResult",
+    "gamma0_cusps",
+    "gamma0_cusp_width",
+    "gamma0_cusp_map",
+    "gamma0_index",
+    "level_one_cusp_expansions",
+    "modular_polynomial",
+    "samba",
+    "SambaBasis",
+    "PrecisionError",
+    "QSeries",
+    "CyclotomicNumber",
+    "CyclotomicSeries",
+    "zeta",
+    "sqrt_rational",
+    "twist",
+    "qpochhammer_series",
+    "etaq",
+    "eta_quotient",
+    "jacprod",
+    "theta3",
+    "theta4",
+    "psi",
+    "qbinomial",
+    "prodmake",
+    "etamake",
+    "partition_count",
+    "partition_series",
+    "partitions",
+    "conjugate",
+    "rank",
+    "crank",
+]

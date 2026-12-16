@@ -1,0 +1,400 @@
+# cue_series
+
+Exact q-series, integer partitions and modular forms in plain Python.
+
+The arithmetic runs on [FLINT](https://flintlib.org) through `python-flint`, so
+there is no dependency on SageMath. PARI/GP is an optional extra for spaces of
+modular forms.
+
+## Install
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev,pari]"
+.venv/bin/python -m pytest
+```
+
+Leave out `pari` if you do not need `cue_series.modular`.
+
+## Expressions and series
+
+`q` is a SymPy symbol, so an expression keeps its algebraic form until you ask
+for an expansion. `series(f, n)` expands through the `q^n` term.
+
+```python
+>>> from cue_series import q, series, qpochhammer
+>>> f = 1 / (1 - q)
+>>> f
+1/(1 - q)
+>>> series(f, 10)
+1 + q + q^2 + q^3 + q^4 + q^5 + q^6 + q^7 + q^8 + q^9 + q^10 + O(q^11)
+```
+
+`qpochhammer(a, base, n)` is the unevaluated symbol `(a; base)_n`, and leaving
+out `n` gives the infinite product.
+
+```python
+>>> p = 1 / qpochhammer(q, q)
+>>> p
+1/qpochhammer(q, q, oo)
+>>> series(p, 8)
+1 + q + 2*q^2 + 3*q^3 + 5*q^4 + 7*q^5 + 11*q^6 + 15*q^7 + 22*q^8 + O(q^9)
+>>> series(p.subs(q, q**2) * q**-1, 5)
+q^-1 + q + 2*q^3 + 3*q^5 + O(q^6)
+```
+
+Expressions are ordinary SymPy objects: `subs`, `simplify`, `latex` and the
+rest work on them. `series` handles rational numbers, `q`, sums, products,
+integer powers and `qpochhammer`, and says so when it meets anything else.
+Write fractions as `q/2`, not `0.5*q`.
+
+## Working with an expansion
+
+`series` returns a `QSeries`: exact integer or rational coefficients, stored in
+FLINT, with the precision attached.
+
+```python
+>>> s = series(p, 100)
+>>> s[100]
+190569292
+>>> (s.sift(5, 4) % 5).is_zero()              # p(5n+4) = 0 mod 5
+True
+```
+
+A `QSeries` supports `+ - * / **`, `sift(m, r)` (the series of `a(m*n + r)`),
+`dilate(k)` (`q -> q^k`), `theta()` (`q d/dq`), `f % m`, `f(x)` for numerical
+evaluation and `to_sympy()`. `f == g` means that f and g agree on every
+coefficient both of them know.
+
+`prodmake` and `etamake` recognise products. Here they find the product side
+of the first Rogers-Ramanujan identity from its sum side:
+
+```python
+>>> from cue_series import prodmake
+>>> total = sum(q**(n * n) / qpochhammer(q, q, n) for n in range(5))
+>>> prodmake(series(total, 19))
+{1: -1, 4: -1, 6: -1, 9: -1, 11: -1, 14: -1, 16: -1, 19: -1}
+```
+
+The result `{k: e_k}` means `prod (1 - q^k)^(e_k)`.
+
+Some common series are built directly, to a precision given as `O(q^prec)`:
+`etaq`, `eta_quotient`, `jacprod`, `theta3`, `theta4`, `psi`,
+`partition_series` and `qpochhammer_series`. `qbinomial` is exact.
+
+```python
+>>> from cue_series import eta_quotient
+>>> eta_quotient({1: -2, 2: 5, 4: -2}, prec=10)   # theta_3
+1 + 2*q + 2*q^4 + 2*q^9 + O(q^10)
+```
+
+## Eta quotients
+
+`EtaQuotient({d: r_d})` is `prod eta(d*tau)^(r_d)`, kept symbolically.
+
+```python
+>>> import math
+>>> from fractions import Fraction
+>>> from cue_series import EtaQuotient, gamma0_cusps
+>>> theta3 = EtaQuotient({1: -2, 2: 5, 4: -2})
+>>> print(theta3)
+eta(2*tau)^5 / (eta(tau)^2 * eta(4*tau)^2)
+>>> theta3.weight
+Fraction(1, 2)
+>>> series(theta3, 9)
+1 + 2*q + 2*q^4 + 2*q^9 + O(q^10)
+```
+
+`order_at_cusp(cusp)` is the invariant order at the cusp `a/c`, the sum of
+`gcd(c, d)^2 * r_d / (24 * d)`. With `level=N` it is the order in the local
+uniformizer of Gamma_0(N), which is the invariant order times the cusp width
+`N / gcd(c^2, N)`. A cusp is an integer, a `Fraction`, a pair `(a, c)` or
+`math.inf`.
+
+```python
+>>> f = EtaQuotient({1: 2, 11: 2})
+>>> f.order_at_cusp(math.inf)
+Fraction(1, 1)
+>>> f.order_at_cusp(0)
+Fraction(1, 11)
+>>> f.order_at_cusp(0, level=11)
+Fraction(1, 1)
+>>> theta3.order_at_cusp(Fraction(1, 2))
+Fraction(1, 4)
+```
+
+`at_cusp(cusp, N)` gives the eta quotient near a cusp of Gamma_0(N) as a
+constant times another eta quotient in the local parameter
+`exp(2*pi*i*tau / w)`, where `w` is the width of the cusp.
+`expansion_at_cusp` expands that, and `cusp_expansions` does so at every cusp,
+in the order of `gamma0_cusps`.
+
+```python
+>>> t = EtaQuotient({1: 8, 4: -8})
+>>> t.at_cusp(0, 4)
+(256, EtaQuotient({1: -8, 4: 8}))
+>>> t.expansion_at_cusp(Fraction(1, 2), 4, prec=3)
+-16 + 256*q - 2048*q^2 + O(q^3)
+>>> gamma0_cusps(4)
+[Fraction(0, 1), Fraction(1, 2), inf]
+>>> t.cusp_expansions(4, prec=3)
+(256*q + 2048*q^2 + O(q^3), -16 + 256*q - 2048*q^2 + O(q^3), q^-1 - 8 + 20*q + O(q^3))
+```
+
+What is expanded at the cusp `a/c` is `f((a*tau + b) / (c*tau + d))`, divided
+by `(c*tau + d)^k` for weight `k`, where `gamma0_cusp_map(cusp, N)` gives
+`(a, b, c, d)`. The map is a matrix of SL_2(Z) followed by a shift of `tau` by
+a half integer, chosen to keep the coefficients in as small a field as
+possible. They are rational, up to one constant factor, at the cusps `a/c`
+with `gcd(c, N/c)` equal to 1 or 2. Those are all the cusps when N is 1, 2, 4
+or 8 times an odd squarefree number.
+
+At the other cusps the coefficients lie in a cyclotomic field
+`Q(zeta_m)`, with `zeta_m = exp(2*pi*i/m)`. There `expansion_at_cusp` returns
+a `CyclotomicSeries`, and `at_cusp` raises `ValueError`, because the result
+is not an eta quotient. On Gamma_0(9) the cusps 1/3 and 2/3 need cube roots
+of unity:
+
+```python
+>>> h = EtaQuotient({1: 3, 9: -3})
+>>> for s in h.cusp_expansions(9, prec=3):
+...     print(s)
+27*q + 81*q^2 + O(q^3)
+-6 - 3*zeta3 + 27*q + 81*zeta3*q^2 + O(q^3)
+-3 + 3*zeta3 + 27*q + (-81 - 81*zeta3)*q^2 + O(q^3)
+q^-1 - 3 + 5*q^2 + O(q^3)
+```
+
+The values at 1/3 and 2/3 are the two roots of `y^2 + 9*y + 27`. A square
+root in the constant factor, from a weight that is not 0 or from a character,
+also gives a `CyclotomicSeries`. The result is a `QSeries` whenever its
+coefficients are rational.
+
+Products, quotients and integer powers of eta quotients are eta quotients.
+Sums and multiples become SymPy expressions in q, which `series` expands, so
+an identity can be checked to any order:
+
+```python
+>>> theta4_to_4 = EtaQuotient({1: 8, 2: -4})
+>>> theta2_to_4 = 16 * EtaQuotient({2: -4, 4: 8})
+>>> series(theta3**4 - theta4_to_4 - theta2_to_4, 100)
+O(q^101)
+```
+
+## Proving eta quotient identities
+
+`gamma0_cusps(N)`, `gamma0_cusp_width(cusp, N)` and `gamma0_index(N)` describe
+Gamma_0(N).
+
+```python
+>>> from cue_series import gamma0_cusps, gamma0_cusp_width, gamma0_index
+>>> gamma0_cusps(12)
+[Fraction(0, 1), Fraction(1, 2), Fraction(1, 3), Fraction(1, 4), Fraction(1, 6), inf]
+>>> [gamma0_cusp_width(cusp, 12) for cusp in gamma0_cusps(12)]
+[12, 3, 4, 3, 1, 1]
+>>> gamma0_index(12)
+24
+```
+
+An eta quotient knows whether Newman's conditions make it modular on
+Gamma_0(N), the least such N, and its character `(D / .)`:
+
+```python
+>>> g = EtaQuotient({1: 1, 23: 1})
+>>> g.is_modular(23), g.minimal_level(), g.character()
+(True, 23, -23)
+```
+
+`prove_eta_identity` takes a linear combination as `(coefficient, eta quotient)`
+pairs and decides whether it is zero. It checks that the terms are modular of
+one weight and character on a common Gamma_0(N), bounds the order at infinity
+of a nonzero combination by the valence formula, and expands that far.
+
+```python
+>>> from cue_series import prove_eta_identity
+>>> result = prove_eta_identity([
+...     (1, theta3**4),
+...     (-1, EtaQuotient({1: 8, 2: -4})),      # theta_4^4
+...     (-16, EtaQuotient({2: -4, 4: 8})),     # theta_2^4
+... ])
+>>> result.holds
+True
+>>> result.level, result.weight, result.bound
+(4, 2, Fraction(1, 1))
+```
+
+The result also carries the lower bounds used at each cusp (`cusp_orders`) and,
+when the identity is false, the exponent of the first nonzero coefficient
+(`order`).
+
+Terms of half-integral weight, or with a fractional power of q, do not meet
+Newman's conditions as they stand. By default the prover then finds an eta
+quotient to multiply the identity through by, and reports it. Here it proves
+`theta_3(q) + theta_4(q) = 2 theta_3(q^4)`, of weight 1/2:
+
+```python
+>>> result = prove_eta_identity([
+...     (1, theta3),
+...     (1, EtaQuotient({1: 2, 2: -1})),
+...     (-2, EtaQuotient({4: -2, 8: 5, 16: -2})),
+... ])
+>>> result.holds
+True
+>>> print(result.multiplier)
+eta(tau)^2 / eta(2*tau)
+>>> result.weight, result.level
+(1, 16)
+```
+
+The level, weight, bound and orders in the result describe the multiplied
+identity. Pass `multiplier=` an eta quotient to choose it yourself, or
+`multiplier=None` to require the terms to qualify as given.
+
+## Algebraic relations between modular functions
+
+`modular_polynomial(F, G)` finds a polynomial `p` with `p(F, G) = 0` and proves
+the relation. It is the MultiSamba algorithm of Hemmecke, Paule and Radu
+(RISC Report 25-09).
+
+A modular function is given by its expansions at the cusps: a tuple with one
+`QSeries` or `CyclotomicSeries` for each cusp of the group, each in the local parameter of its cusp.
+For an eta quotient that tuple is `cusp_expansions`, and sums, products and
+quotients are taken cusp by cusp. `F` must have a pole at every cusp. On
+Gamma_0(2), with cusps 0 and infinity, take `t = (eta(tau) / eta(2*tau))^24`
+and the Klein invariant `j = (t + 256)^3 / t^2`:
+
+```python
+>>> import sympy
+>>> from cue_series import modular_polynomial, samba
+>>> G = EtaQuotient({1: 24, 2: -24}).cusp_expansions(2, prec=20)  # t at 0 and oo
+>>> F = tuple((s + 256) ** 3 / s**2 for s in G)                  # j at 0 and oo
+>>> p = modular_polynomial(F, G)
+>>> sympy.collect(p, sympy.Symbol("y"))
+y**3 + y**2*(768 - x) + 196608*y + 16777216
+```
+
+Here `x` stands for `F` and `y` for `G`. The relation is a proof because the
+algorithm stops only when `p(F, G)` has a zero at every cusp, and a modular
+function with no poles and a zero is zero. That needs the functions to be
+holomorphic on the upper half plane and the tuples to cover every cusp.
+
+`samba(F, G1, ..., Gr)` computes a basis of the algebra `C[F, G1, ..., Gr]` as
+a module over `C[F]`. The basis decides whether another function lies in the
+algebra, and writes it as a polynomial if it does:
+
+```python
+>>> basis = samba(F, G)
+>>> basis.polynomials
+(1, -x*y + y**2 + 768*y, -x + y)
+>>> basis.express(tuple(1 / s for s in G))                      # 1/t
+x*y/16777216 - y**2/16777216 - 3*y/65536 - 3/256
+>>> samba(F).express(G) is None                                 # t is not a polynomial in j
+True
+```
+
+The series are truncated, so a computation can run out of known terms. It then
+raises `PrecisionError`; give more terms and run it again.
+
+Expansions over cyclotomic fields work the same way. The relation is then
+proved at every cusp. Its coefficients are rational whenever the functions
+have rational coefficients at some cusp, such as infinity, and the
+polynomial has the least possible degree. Here is j in terms of the
+Hauptmodul `h` of Gamma_0(9). `level_one_cusp_expansions` gives the
+expansions of a function on SL_2(Z), such as j, at the cusps of Gamma_0(N):
+
+```python
+>>> from cue_series import eta_quotient, level_one_cusp_expansions
+>>> from cue_series.series import q
+>>> t = q**-1 * eta_quotient({1: 24, 2: -24}, prec=42)
+>>> j = ((t + 256) ** 3 / t**2).O(40)
+>>> H = h.cusp_expansions(9, prec=40)
+>>> p = modular_polynomial(level_one_cusp_expansions(j, 9), H)
+>>> x, y = sympy.symbols("x y")
+>>> sympy.factor(sympy.solve(p, x)[0])
+(y + 9)**3*(y**3 + 243*y**2 + 2187*y + 6561)**3/(y**9*(y**2 + 9*y + 27))
+```
+
+Elements of the basis from `samba` can have coefficients in the cyclotomic
+field even then; SymPy shows them in powers of `exp(2*I*pi/m)`.
+
+Functions that are not built from eta quotients can be used too, if you supply
+their expansions at the cusps yourself, with the maps of `gamma0_cusp_map`.
+
+## Cyclotomic numbers and series
+
+`zeta(m, k)` is the root of unity `zeta_m^k`. A `CyclotomicNumber` is an
+element of `Q(zeta_m)`, in the basis `1, zeta_m, ..., zeta_m^(d-1)` with
+`d = phi(m)`. Numbers from different fields combine in the smallest field
+that contains both.
+
+```python
+>>> from cue_series import zeta, sqrt_rational, twist
+>>> from cue_series.series import O
+>>> w = zeta(3)
+>>> w**2 + w + 1
+0
+>>> 1 / (1 - w)
+2/3 + 1/3*zeta3
+>>> sqrt_rational(-3)
+1 + 2*zeta3
+>>> (zeta(3) + zeta(4)).modulus
+12
+```
+
+A `CyclotomicSeries` is `f_0 + zeta_m*f_1 + ... + zeta_m^(d-1)*f_(d-1)`, with
+each part `f_j` a `QSeries`. So it has the same interface and precision rules
+as `QSeries`, and the arithmetic still runs in FLINT. A product costs about
+`d^2` products of `QSeries`. Rational series and numbers mix with it freely.
+
+```python
+>>> f = 1 + w * q + O(q**4)
+>>> 1 / f
+1 - zeta3*q + (-1 - zeta3)*q^2 - q^3 + O(q^4)
+>>> f.conjugate(2)                                  # zeta3 -> zeta3^2
+1 + (-1 - zeta3)*q + O(q^4)
+>>> twist(1 + q + q**2 + O(q**3), Fraction(1, 4))   # q -> zeta4 * q
+1 + zeta4*q - q^2 + O(q^3)
+```
+
+`shrink()` rewrites a number or series in the smallest cyclotomic field that
+contains it, and `to_qseries()` turns a rational `CyclotomicSeries` into a
+`QSeries`.
+
+## Partitions
+
+```python
+>>> from cue_series import partition_count, partition_series, partitions, crank
+>>> partition_count(1000)
+24061467864032622473692149727991
+>>> partition_series(6)
+1 + q + 2*q^2 + 3*q^3 + 5*q^4 + 7*q^5 + O(q^6)
+>>> [crank(p) % 11 for p in partitions(6)]
+[6, 0, 4, 10, 3, 1, 8, 2, 9, 7, 5]
+```
+
+## Modular forms
+
+```python
+>>> from cue_series.modular import modular_forms_basis
+>>> modular_forms_basis(11, 2, 6, space="cusp")
+[q - 2*q^2 - q^3 + 2*q^4 + q^5 + O(q^6)]
+```
+
+This calls PARI's `mf` package and returns q-expansions as `QSeries`, for
+Gamma_0(N) with trivial character.
+
+## Not here yet
+
+- A second variable: `series` expands in q only, so the rank and crank
+  generating functions in z and q are not supported.
+- Symbolic forms of the theta functions; for now they are written with
+  `qpochhammer` or `EtaQuotient`, or built directly as series.
+- Expansions with cyclotomic coefficients. They are needed at the cusps `a/c`
+  of Gamma_0(N) with `gcd(c, N/c) > 2`, so `cusp_expansions` does not yet work
+  when N is divisible by 16 or by the square of an odd prime.
+- Proofs on Gamma_1(N), and for identities with terms that are not eta
+  quotients.
+- Fractional powers of q. `series` expands an eta quotient only when its
+  leading power of q is an integer; `eta_quotient(f.exponents, prec=n)` gives
+  the product without that power.
+- Riemann surfaces.
