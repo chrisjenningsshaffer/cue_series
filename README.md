@@ -478,8 +478,40 @@ valence formula proves the relation:
 
 In the notation of S. Cooper, *Ramanujan's Theta Functions* (Springer, 2017),
 Chapter 9, Exercise 2, `t = alpha * beta^2`. That exercise gives relations
-between alpha, beta and gamma at the same argument; this relation between `t`
-at `tau` and `2*tau` is not in the book.
+between alpha, beta and gamma at the same argument, as does Ramanujan's
+Entry 2 (vi)-(viii) in Chapter 20 of B. C. Berndt, *Ramanujan's Notebooks,
+Part III* (Springer, 1991). The relation between `t` at `tau` and `2*tau` is in
+neither book.
+
+The same search and proof give modular equations of other degrees. With the
+Hauptmoduln
+
+    t_7 = eta_{7,2}^2 eta_{7,3} / eta_{7,1}^3 = q^-1 (q^2, q^5; q^7)^2 (q^3, q^4; q^7) / (q, q^6; q^7)^3
+    t_9 = eta_{9,2} eta_{9,4} / eta_{9,1}^2   = q^-1 (q^2, q^7; q^9) (q^4, q^5; q^9) / (q, q^8; q^9)^2
+
+of Gamma_1(7) and Gamma_1(9) (here `t_9 = t + 1`), and `u = t_N(tau)`,
+`v = t_N(p*tau)`:
+
+| N | p | modular equation |
+|---|---|---|
+| 7 | 2 | `u^3 (v-1)^2 - u^2 (6v^2 - 6v + 1) - u v (v^2 - 6v + 3) - v = 0` |
+| 7 | 3 | `u^4 v^3 + u^3 (-10v^3 + 6v + 1) + 3u^2 v^2 (8v - 7) - u v (v^3 + 12v^2 - 18v + 6) + v (v-1)^3 = 0` |
+| 9 | 2 | `u^3 (v-1)^2 - u^2 (2v-1)^2 - u v (v^2 - 4v + 1) - v = 0` |
+| 9 | 3 | `(u^3 - v)(v^2 - v + 1) = 3 u v (u - 1)(2v - 1)` |
+
+The equations of degree 5, of bidegree (6, 6), are in
+`tests/test_generalized_eta.py`, each proved on Gamma_1(Np). Also,
+Cooper's `x_9 = eta(9 tau)^3 / eta(tau)^3 = t_9 (t_9 - 1) / (t_9^3 - 6 t_9^2 + 3 t_9 + 1)`.
+None of these level 7 and level 9 modular equations is in the two books
+above, nor in R. J. Evans, *Theta function identities* (J. Math. Anal. Appl.
+147, 1990), W. Duke, *Continued fractions and modular functions* (Bull. AMS 42,
+2005), where `t_7` is the function h, or Z.-G. Liu, *On certain identities of
+Ramanujan* (J. Number Theory 83, 2000); these give relations at a single
+argument only. The same search at levels 10 and 12 reproduces known modular
+equations exactly: degrees 2 and 5 for `k = 1/t_10` in Y. Lee and Y. K. Park
+(Open Math. 18, 2020, Proposition 3.6), and degrees 3 and 5 for `h = 1/t_12`
+in M. S. Mahadeva Naika, B. N. Dharmendra and K. Shivashankara (Cent. Eur.
+J. Math. 6, 2008, Theorems 3.5 and 3.6).
 
 ## Partitions
 

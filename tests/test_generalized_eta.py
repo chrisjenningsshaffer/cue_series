@@ -446,3 +446,81 @@ def test_degree_two_modular_equation_at_level_9():
     terms = [(c, t**i * t2**j) for (i, j), c in expected.items()]
     result = prove_gamma1_identity(terms)
     assert result.holds and result.level == 18 and result.bound == 5
+
+
+# Hauptmoduln of Gamma_1(7) and Gamma_1(9) with their pole at infinity.
+T7 = GeneralizedEtaQuotient({(7, 2): 2, (7, 3): 1, (7, 1): -3})
+T9 = GeneralizedEtaQuotient({(9, 2): 1, (9, 4): 1, (9, 1): -2})
+
+# Modular equations P(t(tau), t(p*tau)) = 0, in u = t(tau) and v = t(p*tau).
+MODULAR_EQUATIONS = {
+    (7, 2): "u**3*(v - 1)**2 - u**2*(6*v**2 - 6*v + 1) - u*v*(v**2 - 6*v + 3) - v",
+    (7, 3): "u**4*v**3 + u**3*(-10*v**3 + 6*v + 1) + 3*u**2*v**2*(8*v - 7)"
+    " - u*v*(v**3 + 12*v**2 - 18*v + 6) + v*(v - 1)**3",
+    (
+        7,
+        5,
+    ): "u**6*(v - 1)**5 + u**5*(-15*v**5 + 110*v**4 - 185*v**3 + 115*v**2 - 25*v + 1)"
+    " + 5*u**4*v*(14*v**4 - 132*v**3 + 201*v**2 - 83*v - 1)"
+    " - 5*u**3*v*(21*v**4 - 187*v**3 + 269*v**2 - 96*v - 9)"
+    " + 5*u**2*v*(7*v**4 - 62*v**3 + 82*v**2 - 27*v - 2)"
+    " - u*v*(v**5 - 15*v**4 + 70*v**3 - 105*v**2 + 35*v + 9) - v",
+    (9, 2): "u**3*(v - 1)**2 - u**2*(2*v - 1)**2 - u*v*(v**2 - 4*v + 1) - v",
+    (9, 3): "(u**3 - v)*(v**2 - v + 1) - 3*u*v*(u - 1)*(2*v - 1)",
+    (9, 5): "u**6*v**5 + u**5*(-11*v**5 + 10*v**4 - 10*v**3 + 5*v + 1)"
+    " + 5*u**4*v*(8*v**4 - 15*v**3 + 16*v**2 - 5*v - 2)"
+    " - 10*u**3*v*(6*v**4 - 12*v**3 + 11*v**2 - 3*v - 1)"
+    " + 5*u**2*v**2*(9*v**3 - 17*v**2 + 14*v - 5)"
+    " - u*v*(v**5 + 10*v**4 - 20*v**3 + 20*v**2 - 15*v + 5) + v*(v - 1)**5",
+}
+
+
+def integer_relations(X, Y, dx, dy, extra=60):
+    """The integer relations sum c_ij X^i Y^j = 0 between q-expansions."""
+    from flint import fmpz_mat
+
+    monomials = [(i, j) for i in range(dx + 1) for j in range(dy + 1)]
+    lowest = int(X.order_at_cusp(math.inf)) * dx + int(Y.order_at_cusp(math.inf)) * dy
+    prec = len(monomials) + extra - lowest
+    sx, sy = X.series(prec), Y.series(prec)
+    columns = [sx**i * sy**j for i, j in monomials]
+    rows = range(lowest, min(c.prec for c in columns if c.prec is not None))
+    matrix = fmpz_mat(
+        len(rows), len(columns), [int(c[n]) for n in rows for c in columns]
+    )
+    kernel, nullity = matrix.nullspace()
+    return [
+        {m: int(kernel[i, k]) for i, m in enumerate(monomials) if kernel[i, k] != 0}
+        for k in range(nullity)
+    ]
+
+
+@pytest.mark.parametrize("level, degree", sorted(MODULAR_EQUATIONS))
+def test_modular_equations_at_levels_7_and_9(level, degree):
+    """Found by linear algebra on q-expansions and proved on Gamma_1(N*p).
+
+    These are not in Cooper, Ramanujan's Theta Functions, Berndt, Ramanujan's
+    Notebooks III, Evans (JMAA 1990), Duke (BAMS 2005) or Liu (JNT 2000), which
+    have these functions only at one argument.
+    """
+    t = T7 if level == 7 else T9
+    assert [t.order_at_cusp(c, level) for c in gamma1_cusps(level)].count(-1) == 1
+    T = dilate(t, degree)
+    d = degree if level % degree == 0 else degree + 1
+    (found,) = integer_relations(t, T, d, d)
+    u, v = sympy.symbols("u v")
+    poly = sympy.Poly(sympy.sympify(MODULAR_EQUATIONS[level, degree]), u, v)
+    expected = {m: int(c) for m, c in poly.terms()}
+    scale = Fraction(expected[max(expected)], found[max(expected)])
+    assert {m: c * scale for m, c in found.items()} == expected
+    terms = [(c, t**i * T**j) for (i, j), c in expected.items()]
+    result = prove_gamma1_identity(terms, level=level * degree)
+    assert result.holds
+
+
+def test_x9_in_terms_of_the_hauptmodul_of_gamma1_9():
+    """Cooper's x9 = eta(9 tau)^3 / eta(tau)^3 = t (t - 1) / (t^3 - 6t^2 + 3t + 1)."""
+    x9 = GeneralizedEtaQuotient({9: 3, 1: -3})
+    terms = [(1, T9**3 * x9), (-6, T9**2 * x9), (3, T9 * x9), (1, x9)]
+    terms += [(-1, T9**2), (1, T9)]
+    assert prove_gamma1_identity(terms, level=9).holds
