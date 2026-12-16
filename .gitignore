@@ -8,3 +8,7 @@ build/
 .ruff_cache/
 .ipynb_checkpoints/
 .DS_Store
+
+# Literature, kept locally only
+books/
+papers/

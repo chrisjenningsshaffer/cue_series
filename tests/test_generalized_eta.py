@@ -390,3 +390,59 @@ def test_j_in_terms_of_the_hauptmodul_of_gamma1_8():
     for (i, k), c in poly.terms():
         total = total + Fraction(int(c.p), int(c.q)) * j_inf**i * T_inf**k
     assert total.is_zero() and total.prec > 50
+
+
+# -- a modular equation found by search -------------------------------------------
+
+
+def dilate(f, k):
+    """f(k*tau) as a generalized eta quotient."""
+    return GeneralizedEtaQuotient(
+        {(k * d, k * g): r for (d, g), r in f.exponents.items()}
+    )
+
+
+def test_degree_two_modular_equation_at_level_9():
+    """A modular equation for the Hauptmodul t = eta_{9,4}^2/(eta_{9,1} eta_{9,2}).
+
+    t = q^-1 (q^4, q^5; q^9)^2 / ((q, q^8; q^9)(q^2, q^7; q^9)) has one simple
+    pole on Gamma_1(9). In the notation of Cooper, Ramanujan's Theta Functions,
+    Chapter 9, Exercise 2, t = alpha * beta^2. The relation between t(tau) and
+    t(2*tau) is not in that book.
+    """
+    from flint import fmpz_mat
+
+    t = GeneralizedEtaQuotient({(9, 4): 2, (9, 1): -1, (9, 2): -1})
+    assert [t.order_at_cusp(c, 9) for c in gamma1_cusps(9)].count(-1) == 1
+    t2 = dilate(t, 2)
+    assert t2.is_modular(18)
+
+    # Discovery: the relations of bidegree at most (3, 3) between the q-expansions.
+    prec = 200
+    u, v = t.series(prec), t2.series(prec)
+    monomials = [(i, j) for i in range(4) for j in range(4)]
+    columns = [u**i * v**j for i, j in monomials]
+    rows = range(-9, 150)
+    matrix = fmpz_mat(
+        len(rows), len(columns), [int(c[n]) for n in rows for c in columns]
+    )
+    kernel, nullity = matrix.nullspace()
+    assert nullity == 1
+    found = {m: int(kernel[k, 0]) for k, m in enumerate(monomials) if kernel[k, 0] != 0}
+    unit = found[(3, 2)]
+    found = {m: Fraction(c, unit) for m, c in found.items()}
+
+    # u^3 v^2 - u^2 (v^2 + 4v + 1) - u v (v + 2)^2 - v (v + 1)^2 = 0
+    P = (
+        x**3 * y**2
+        - x**2 * (y**2 + 4 * y + 1)
+        - x * y * (y + 2) ** 2
+        - y * (y + 1) ** 2
+    )
+    expected = {m: Fraction(int(c)) for m, c in sympy.Poly(P, x, y).terms()}
+    assert found == expected
+
+    # Proof: every monomial is a modular function on Gamma_1(18).
+    terms = [(c, t**i * t2**j) for (i, j), c in expected.items()]
+    result = prove_gamma1_identity(terms)
+    assert result.holds and result.level == 18 and result.bound == 5

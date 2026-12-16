@@ -435,6 +435,52 @@ True
 (True, 32, Fraction(8, 1))
 ```
 
+### Finding an identity, then proving it
+
+Linear algebra on q-expansions suggests identities, and the valence formula
+then proves them. For example, among quotients of `eta_{9,g}`, the function
+
+    t = eta_{9,4}^2 / (eta_{9,1} * eta_{9,2}) = q^-1 (q^4, q^5; q^9)^2 / ((q, q^8; q^9) (q^2, q^7; q^9))
+
+has a single simple pole on Gamma_1(9), so it is a Hauptmodul. Both `t(tau)`
+and `t(2*tau)` have degree 3 on Gamma_1(9) ∩ Gamma_0(18), so they satisfy a
+relation of bidegree at most (3, 3). A kernel computation finds it:
+
+```python
+>>> from flint import fmpz_mat
+>>> t = GeneralizedEtaQuotient({(9, 4): 2, (9, 1): -1, (9, 2): -1})
+>>> t2 = GeneralizedEtaQuotient({(18, 8): 2, (18, 2): -1, (18, 4): -1})   # t(2*tau)
+>>> u, v = t.series(200), t2.series(200)
+>>> monomials = [(i, k) for i in range(4) for k in range(4)]
+>>> columns = [u**i * v**k for i, k in monomials]
+>>> matrix = fmpz_mat(159, 16, [int(c[n]) for n in range(-9, 150) for c in columns])
+>>> kernel, nullity = matrix.nullspace()
+>>> nullity
+1
+>>> c = [int(kernel[i, 0]) for i in range(16)]
+>>> c = [ci // c[monomials.index((3, 2))] for ci in c]
+>>> P = sum(ci * x**i * y**k for ci, (i, k) in zip(c, monomials))
+>>> sympy.collect(sympy.expand(P), x)
+x**3*y**2 + x**2*(-y**2 - 4*y - 1) + x*(-y**3 - 4*y**2 - 4*y) - y**3 - 2*y**2 - y
+```
+
+That is `u^3 v^2 - u^2 (v^2 + 4v + 1) - u v (v + 2)^2 - v (v + 1)^2 = 0` for
+`u = t(tau)` and `v = t(2*tau)`. Each monomial `u^i v^k` is a generalized
+eta quotient, and they are all modular functions on Gamma_1(18), so the
+valence formula proves the relation:
+
+```python
+>>> terms = [(ci, t**i * t2**k) for ci, (i, k) in zip(c, monomials) if ci]
+>>> result = prove_gamma1_identity(terms)
+>>> result.holds, result.level, result.bound
+(True, 18, Fraction(5, 1))
+```
+
+In the notation of S. Cooper, *Ramanujan's Theta Functions* (Springer, 2017),
+Chapter 9, Exercise 2, `t = alpha * beta^2`. That exercise gives relations
+between alpha, beta and gamma at the same argument; this relation between `t`
+at `tau` and `2*tau` is not in the book.
+
 ## Partitions
 
 ```python
