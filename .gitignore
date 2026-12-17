@@ -12,3 +12,4 @@ build/
 # Literature, kept locally only
 books/
 papers/
+_ignore/

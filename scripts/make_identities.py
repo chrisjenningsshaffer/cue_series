@@ -5,11 +5,13 @@ Run from the repository root:
     .venv/bin/python scripts/make_identities.py
 
 The identities themselves live in tests/test_generalized_eta.py,
-tests/test_gammaH.py and tests/test_genus2.py, which prove them; this script
+tests/test_gammaH.py, tests/test_genus2.py, tests/test_genus3to7.py and
+tests/test_genus8.py, which prove them; this script
 only formats them, together with notes on where they were looked for in the
 literature.
 """
 
+import itertools
 import math
 import sys
 from pathlib import Path
@@ -24,6 +26,7 @@ import test_gammaH as gh  # noqa: E402
 import test_generalized_eta as ge  # noqa: E402
 import test_genus2 as g2  # noqa: E402
 import test_genus3to7 as g37  # noqa: E402
+import test_genus8 as g8  # noqa: E402
 from cue_series import GeneralizedEtaQuotient  # noqa: E402
 
 u, v, x, y = sympy.symbols("u v x y")
@@ -260,7 +263,8 @@ w(
     "the full preimage of a subgroup modulo a proper divisor M of N; otherwise "
     "Gamma_H(N) is Gamma_{H mod M}(M) ∩ Gamma_0(N), the curve of a modular "
     "correspondence at level M. The primitive groups at levels 31, 33, 37, 40 and "
-    "41 have no eta quotient within the search.\n"
+    "41 have no eta quotient within the search; section 6 treats them without "
+    "restricting the poles.\n"
 )
 
 
@@ -311,8 +315,96 @@ w(
     "levels 24, 25, 28 and 29 are the least likely to have been treated.\n"
 )
 
-# -- 5. Known identities reproduced -------------------------------------------
-w("## 6. Known identities reproduced (validation)\n")
+# -- 6. Least degrees on primitive groups -------------------------------------
+w("## 6. Least degrees of eta quotients on primitive groups\n")
+w(
+    "Tested in `tests/test_genus8.py` (most checks only with `--runslow`). The "
+    "groups are the 58 primitive intermediate groups Gamma_H(N), N <= 100, of genus "
+    "at least 8 whose Abramovich bound ceil(7 [PSL_2(Z) : Gamma_H(N)] / 800) on the "
+    "gonality is at most 4, and the 7 primitive groups of genus 4 to 7 at levels 31, "
+    "33, 37, 40 and 41 that section 5 left without functions. For each, the table "
+    "gives the least degree of a nonconstant generalized eta quotient on the group, "
+    "with no restriction on its poles. The divisors of eta quotients form a lattice "
+    "(exponent vectors with integral orders at the cusps and weight 0); a divisor of "
+    "degree d has l2 norm at most d sqrt(2), so all candidates of degree d are found "
+    "by enumerating short lattice vectors (after LLL), and each is checked exactly "
+    "for modularity. The degrees were searched upward from the Abramovich bound, so "
+    "the least degree is exact. The tests check only that it is attained.\n"
+)
+w(
+    "For the groups of least degree at most 8 there follow a model, with x of least "
+    "degree (not a function of q^k, k > 1, where possible) and y the first eta "
+    "quotient of degree at most deg x + 6 that gives a unique relation of bidegree "
+    "(deg y, deg x), so that x and y generate the function field; and, for N <= 50, "
+    "the degree 2 modular equation for x. A modular equation of bidegree below "
+    "(2 deg x, 2 deg x) for even N, or (3 deg x, 3 deg x) for odd N, means that "
+    "x(tau) and x(2 tau) are both invariant under a larger group. At levels 53, 73 "
+    "and 97 there is a single eta quotient of least degree (up to inversion), and no "
+    "y of degree at most deg x + 6 gives a model.\n"
+)
+
+
+def generators(N, H):
+    """A shortest list of generators of H modulo ±1, as residues at most N/2."""
+    Hs = set(H)
+    assert N - 1 in Hs
+
+    def span(gens):
+        sub = {1, N - 1}
+        while True:
+            new = sub | {x * g % N for x in sub for g in gens}
+            if new == sub:
+                return sub
+            sub = new
+
+    reps = sorted(h for h in Hs if 1 < h <= N // 2)
+    for k in range(1, len(reps) + 1):
+        for gens in itertools.combinations(reps, k):
+            if span(gens) == Hs:
+                return list(gens)
+    return []
+
+
+def g8_title(key):
+    N, H, genus, least, bound = g8.GROUPS[key]
+    gs = ", ".join(str(a) for a in generators(N, H))
+    return f"Gamma_H({N}), H = ±<{gs}>, |H| = {len(H)}, genus {genus}"
+
+
+w("| N | H | genus | Abramovich bound | least degree |")
+w("|---|---|---|---|---|")
+for key in sorted(g8.GROUPS, key=lambda k: (g8.GROUPS[k][0], len(g8.GROUPS[k][1]), k)):
+    N, H, genus, least, bound = g8.GROUPS[key]
+    gs = ", ".join(str(a) for a in generators(N, H))
+    w(f"| {N} | ±<{gs}> ({len(H)}) | {genus} | {bound} | {least} |")
+w("")
+for key in sorted(g8.GROUPS, key=lambda k: (g8.GROUPS[k][0], len(g8.GROUPS[k][1]), k)):
+    if key not in g8.MODELS and key not in g8.MODULAR_EQUATIONS:
+        continue
+    N = g8.GROUPS[key][0]
+    w(f"### {g8_title(key)}\n")
+    if key in g8.MODELS:
+        dx, xf, dy, yf, rel = g8.MODELS[key]
+        w(f"**Model**, x of degree {dx}, y of degree {dy}:\n")
+        w(f"- x = {describe(xf)}\n- y = {describe(yf)}\n")
+        w(block(rel, x, y) + "\n")
+    if key in g8.MODULAR_EQUATIONS:
+        dx, xf, eq = g8.MODULAR_EQUATIONS[key]
+        if key not in g8.MODELS:
+            w(f"x = {describe(xf)} (degree {dx})\n")
+        w(
+            f"**Degree 2 modular equation** for x, bidegree {bidegree(eq)}, "
+            f"{terms(eq)} terms, proved on Gamma_1({2 * N}):\n"
+        )
+        w(block(eq) + "\n")
+w(
+    "*Literature:* not checked. Gonalities of X_0(N), X_1(N) and some intermediate "
+    "curves are known (Abramovich's bound; Najman–Orlić, Derickx–van Hoeij), but the "
+    "least degree of an eta quotient only bounds the gonality from above.\n"
+)
+
+# -- 7. Known identities reproduced -------------------------------------------
+w("## 7. Known identities reproduced (validation)\n")
 w(
     "- Alladi's identity and identities (4), (6), (7) of Hemmecke, Paule and Radu "
     "(RISC Report 25-09), on Gamma_1(32) and Gamma_1(16): "

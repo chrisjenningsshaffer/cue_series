@@ -586,7 +586,8 @@ The equations of degree 3 and 5 are marked slow; run them with
 `pytest --runslow`.
 
 Every identity found this way, including models and modular equations of the
-curves of genus 2 to 7 up to level 100, is listed in full in
+curves of genus 2 to 7 up to level 100 and the least degrees of eta quotients
+on 65 primitive groups, most of genus 8 or more, is listed in full in
 [IDENTITIES.md](IDENTITIES.md), with
 the group it is proved on, the test that proves it, and where it was looked
 for in the literature. That file is generated from the tests by
