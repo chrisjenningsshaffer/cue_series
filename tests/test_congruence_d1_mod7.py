@@ -173,12 +173,50 @@ def test_step1_base_cases(G):
                     for gamma in (0, 1):
                         for r, c in enumerate(Q[gamma]):
                             assert isinstance(c, int)
-                            if (alpha, beta, m) == (1, 0, 0) and r == 0:
+                            if (alpha, beta, m, gamma, r) == (1, 0, 0, 0, 0):
                                 continue  # constant term of U_7(1/z^n); used times a_0
                             if r < 1 - gamma:
                                 assert c == 0
                             elif c:
                                 assert v7(c) >= pi(alpha, beta, gamma, m, r)
+
+
+def input_bound(alpha, beta, gamma, m, r):
+    """The bound Theorem A' provides for an input of (R_m): pi, except for the
+    constant term of U_7(1/z^n) (alpha, beta, m, gamma, r = 1, 0, 0, 0, 0), which
+    is only known to be an integer."""
+    if (alpha, beta, m, gamma, r) == (1, 0, 0, 0, 0):
+        return 0
+    return pi(alpha, beta, gamma, m, r)
+
+
+def test_step1_m_induction_small_inputs():
+    """The induction on m with the actual valuations of the a_j, for the targets
+    m = 14..17, whose inputs m' = m - 14 + j include the m' <= 3 where
+    Banerjee-Smoot's pi^(1) are not of the general form (for b = 1, m = 0 two of
+    them are one smaller: pi^(1)_10(0, 8) = pi^(1)_11(0, 6) = 5). For m >= 18 every
+    input has the general form and test_step1_modular_equation_valuations
+    suffices. Each side is floor-linear in r with slope 7/9 once r - l >= 12 and
+    l <= 14, so the slack is periodic in r with period 9 there and r < 60 covers
+    it. Also checks the lowest terms: the integer-only input enters only with
+    j = 0, and a_0(0) = 0."""
+    for alpha in (0, 1):
+        for beta in (0, 1):
+            for gamma in (0, 1):
+                for m in range(14, 18):
+                    for r in range(0, 60):
+                        target = pi(alpha, beta, gamma, m, r)
+                        for j, row in enumerate(A_COEFFICIENTS):
+                            mi = m - 14 + j  # >= 0; b = 0, m' = 0 included
+                            for t, c in enumerate(row):
+                                ri = r - t
+                                aux = (alpha, beta, mi, gamma, ri) == (1, 0, 0, 0, 0)
+                                if c == 0 or ri < 0 or (ri < 1 - gamma and not aux):
+                                    continue
+                                if ri < 1 - gamma:  # the integer-only input, times a_0
+                                    assert aux and j == 0 and t == r >= 1
+                                bound = input_bound(alpha, beta, gamma, mi, ri)
+                                assert v7(c) + bound >= target, (m, r, j, t)
 
 
 def test_step1_pi_differences():

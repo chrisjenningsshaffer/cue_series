@@ -332,11 +332,11 @@ Smoot's, and the 28 for U^(0) are new. Their denominators are z^0 for U^(1) and
 z^2 for U^(0). Substituting x = (z - 1)/7 gives
 `sum_{k=0}^{14} B_k(z(7t)) z^k = 0` with B_14 = 1 and **B_0 = z(7t)^14**, and
 `w(k) = -B_k(z) z^(7k - 14)` is a polynomial in x for 1 <= k <= 14 (B_1 is
-divisible by z^7). Then for n >= 15 and m >= 14,
+divisible by z^7). Then
 
 ```
-(R_n)  P_(m,n) = sum_{k=1}^{14} w(k) P_(m,n-k),
-(R_m)  P_(m,n) = - sum_{j=0}^{13} a_j(x) P_(m-14+j,n),
+(R_n)  P_(m,n) = sum_{k=1}^{14} w(k) P_(m,n-k)            (n >= 15, all m),
+(R_m)  P_(m,n) = - sum_{j=0}^{13} a_j(x) P_(m-14+j,n)     (m >= 14, all n >= 1),
 ```
 
 where `U^(i)(y^b x^m / z^n) = z^(-(7n + kappa_i)) P_(m,n)`, with kappa_0 = 2,
@@ -358,16 +358,25 @@ v_7 >= pi^(i)_(b g)(m, r).
 
 *Proof.* As for Theorem A.
 
-1. *Base cases* m <= 13, n <= 14, all blocks (`test_step1_base_cases`). The
-   auxiliary case b = 0, m = 0 is also computed; U_7(1/z^n) has a constant term,
-   but in (R_m) it occurs only multiplied by a_0, and a_0(0) = 0.
+1. *Base cases* m <= 13, n <= 14, all blocks (`test_step1_base_cases`),
+   including the auxiliary case b = 0, m = 0 that (R_m) uses as an input. Its
+   bounds hold except that U_7(1/z^n) has a constant term (the coefficient of
+   x^0, not of y x^0), which is only an integer; in (R_m) it occurs only
+   multiplied by a_0, and a_0(0) = 0.
 2. *Induction on m* by (R_m): each coefficient of x^l in a_j has
    v_7 >= floor((7l + j - 6)/9) (`test_step1_modular_equation_valuations`),
    which is exactly what `floor(A/9) - floor((A - t)/9) <= floor((t + 8)/9)`
-   with t = 7l - 14 + j needs for bounds of the form
-   max(0, floor((7r - m + eps)/9)); for m >= 4 (b = 0) and m >= 2 (b = 1) all
-   pi^(i) have this form, and Banerjee and Smoot's exceptional values for smaller
-   m are larger, which only helps.
+   with t = 7l - 14 + j needs when the inputs m' = m - 14 + j have bounds of
+   the form max(0, floor((7r - m' + eps)/9)). This is so for all inputs when
+   m >= 18 (then m' >= 4). For m = 14, ..., 17 some inputs have m' <= 3, where
+   Banerjee and Smoot's pi^(1) are not of that form, and for b = 1, m' = 0 two of
+   them are one *smaller* (pi^(1)_10(0, 8) = pi^(1)_11(0, 6) = 5, and these are
+   attained); there the floor bound on a_0 is not enough, but its actual
+   valuations are (v_7(a_0[2]) = 1, v_7(a_0[11]) = 9).
+   `test_step1_m_induction_small_inputs` checks the step for m = 14, ..., 17
+   with the actual valuations of all a_j (it fails with the floor bound
+   alone, exactly at those inputs). Both sides are floor-linear in r with slope
+   7/9 for r - l >= 12, so r < 60 covers all r.
 3. *Induction on n* by (R_n): w(7) and w(14) have unit constant terms (25398809
    and -1), the other w(k) have constant terms divisible by 7, and every
    coefficient of x^l, l >= 1, has v_7 >= floor((7l + 17)/9)
@@ -392,8 +401,10 @@ m >= 1 - b, r >= 1 - g, except exactly at g = 0, r = 1 and (b, m) in
 {(0, 1), (0, 2), (0, 3), (1, 0), (1, 1)}, where the left side is one short. In the
 U^(0) step, theta^(0)_b(m) + pi^(0)_(b g)(m, r) >= theta^(1)_g(r) always.
 
-*Proof.* For m >= 11, floor(a/9) + floor(b/9) - floor(d/9) >= floor((a + b - d - 16)/9)
-and the constants (C, eps >= -18, C <= 2) give a deficit of at least
+*Proof.* For m >= 11, floor(a/9) + floor(b/9) - floor(d/9) >= floor((a + b - d - 16)/9),
+and the constants (the source theta constant C >= -18, eps >= -18 for every pi
+of the general form, including Banerjee and Smoot's 0, 16, -2, 12, and the
+target theta constant C' <= 2) give a deficit of at least
 floor((6m - 54)/9) - 1 >= 0; a clamped theta'(r) = 0 is covered by
 theta(m) >= 1. For m < 30, every term is, for r >= 12, of the form
 floor((7r + const)/9), so the deficit is periodic in r with period 9, and
