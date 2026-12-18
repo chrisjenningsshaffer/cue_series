@@ -15,7 +15,8 @@ This module provides:
   prove it with :func:`cue_series.prove_U_identity`;
 - :class:`GenusZeroLocalization`: from a modular equation for x and the
   values of the operators on ``1, x, ..., x^(d-1)``, compute the operators on
-  any ``P(x) / z^n`` exactly.
+  any ``P(x) / z^n`` exactly; :class:`Localization` does the same on
+  ``Q[x] + y Q[x] + ...``, for curves of positive genus.
 """
 
 from __future__ import annotations
@@ -31,7 +32,7 @@ from .gamma0 import gamma0_cusps
 from .products import eta_quotient
 from .series import QSeries
 
-__all__ = ["u_polynomial", "GenusZeroLocalization"]
+__all__ = ["u_polynomial", "Localization", "GenusZeroLocalization"]
 
 
 def _expansion(f: EtaQuotient, prec: int) -> QSeries:
@@ -110,52 +111,48 @@ def _python(p: fmpq_poly) -> list:
     return out
 
 
-class GenusZeroLocalization:
-    """Operators ``U^(i)`` on ``Q[x]`` localized at powers of ``z = 1 + c x``.
+class Localization:
+    """Operators ``U^(i)`` on a module over ``Q[x]`` localized at ``z = 1 + c x``.
 
-    ``modular_equation`` is ``[a_0, ..., a_(d-1)]``, each a coefficient list
-    (or dict) of a polynomial, with
+    The module has generators ``1 = g_0, g_1, ..., g_(rank-1)`` (on a curve of
+    genus 1, ``1`` and y, as in Banerjee and Smoot), and its elements are
+    ``sum_b g_b P_b(x) / z^n``. ``modular_equation`` is ``[a_0, ..., a_(d-1)]``,
+    each a coefficient list (or dict) of a polynomial, with
 
         ``x^d + sum_j a_j(x(ell tau)) x^j = 0``.
 
-    ``fundamental`` maps each operator label i to the values
-    ``U^(i)(x^j) = P_j(x) / z^(k_j)`` for ``0 <= j < d``, given as pairs
-    ``(P_j, k_j)``. Every operator must satisfy ``U(f(ell tau) g) = f U(g)``,
-    as ``U_ell`` and ``U_ell(A * .)`` do. Substituting ``x = (z - 1)/c`` turns
-    the modular equation into one for z, ``sum_k B_k(z(ell tau)) z^k = 0``;
-    its constant term ``B_0`` must be ``+-z(ell tau)^e``, so that negative
-    powers of z can be reduced.
-
-    The operators are then computed on any ``P(x) / z^n`` by
-    :meth:`apply`, through the values ``U^(i)(z^k)`` for all integers k.
-    Results are pairs ``(coefficients, k)`` standing for
-    ``sum c_r x^r / z^k``.
-
-    Smoot's setting for ``d_2(n)`` modulo powers of 3 on Gamma_0(6), with
-    ``z = 1 + 9x``: ``U^(1)(x / z) = (10 x + 144 x^2 + 513 x^3) / z^3``.
-
-    >>> G = GenusZeroLocalization(
-    ...     9,
-    ...     [[0, -1, -18, -81], [0, -15, -279, -1296], [0, -57, -1080, -5184]],
-    ...     {1: [([1], 0), ([0, 19, 360, 1728], 0),
-    ...          ([0, 10, 1269, 41904, 585792, 3732480, 8957952], 0)]},
-    ... )
-    >>> G.apply(1, [0, 1], 1)
-    ([0, 10, 144, 513], 3)
+    ``fundamental`` maps each pair ``(i, b)`` to the values
+    ``U^(i)(g_b x^j)`` for ``0 <= j < d``, each a pair ``(components, k)``
+    standing for ``sum_c g_c P_c(x) / z^k``, components being the rank
+    coefficient lists of the ``P_c``. Every operator must satisfy
+    ``U(f(ell tau) g) = f U(g)``, as ``U_ell`` and ``U_ell(A * .)`` do, so the
+    operators are computed on any element using only multiplication by
+    polynomials in x. Substituting ``x = (z - 1)/c`` turns the modular equation
+    into one for z, ``sum_k B_k(z(ell tau)) z^k = 0``; its constant term
+    ``B_0`` must be ``+-z(ell tau)^e``, so that negative powers of z can be
+    reduced.
     """
 
-    def __init__(self, c, modular_equation, fundamental):
+    def __init__(self, c, modular_equation, fundamental, rank: int = 1):
         self.c = _fmpq(c)
         self.d = len(modular_equation)
+        self.rank = int(rank)
         if self.d < 1:
             raise ValueError("the modular equation must have degree at least 1")
         self.a = [_poly(aj) for aj in modular_equation]
         self.z = fmpq_poly([1, self.c])
         self.fundamental = {}
-        for i, relations in fundamental.items():
+        for key, relations in fundamental.items():
             if len(relations) != self.d:
-                raise ValueError(f"operator {i} needs U(x^j) for 0 <= j < {self.d}")
-            self.fundamental[i] = [(_poly(P), int(k)) for P, k in relations]
+                raise ValueError(f"{key!r} needs U(g x^j) for 0 <= j < {self.d}")
+            values = []
+            for components, k in relations:
+                if len(components) != self.rank:
+                    raise ValueError(
+                        f"{key!r}: each value needs {self.rank} components"
+                    )
+                values.append((tuple(_poly(P) for P in components), int(k)))
+            self.fundamental[key] = values
         self._z_equation()
         self._x_tables: dict = {}
         self._z_up: dict = {}
@@ -175,9 +172,7 @@ class GenusZeroLocalization:
                 rows[k] += c**d * powers[k] * coefficient_of[j]
         if rows[d] != 1:
             raise ValueError("the modular equation must be monic in x")
-        b0 = rows[0]
-        e = 0
-        quotient = b0
+        quotient, e = rows[0], 0
         while quotient.degree() > 0:
             q, r = divmod(quotient, self.z)
             if r != 0:
@@ -189,79 +184,71 @@ class GenusZeroLocalization:
         self.e = e
         self.b0_sign = int(quotient[0])
 
+    def _zero(self):
+        return (tuple(fmpq_poly() for _ in range(self.rank)), 0)
+
     def _add(self, u, v):
         (P, k), (Q, m) = u, v
         top = max(k, m)
-        return (P * self.z ** (top - k) + Q * self.z ** (top - m), top)
+        zk, zm = self.z ** (top - k), self.z ** (top - m)
+        return (tuple(p * zk + q * zm for p, q in zip(P, Q, strict=True)), top)
 
-    def _ux(self, i, j: int):
-        """``U^(i)(x^j)`` for ``j >= 0``, from the modular equation for x."""
-        table = self._x_tables.setdefault(i, list(self.fundamental[i]))
+    def _scale(self, u, factor):
+        P, k = u
+        return (tuple(factor * p for p in P), k)
+
+    def _ux(self, key, j: int):
+        """``U(g_b x^j)`` for ``j >= 0``, from the modular equation for x."""
+        table = self._x_tables.setdefault(key, list(self.fundamental[key]))
         while len(table) <= j:
             top = len(table)
-            acc = (fmpq_poly(), 0)
+            acc = self._zero()
             for t in range(self.d):
-                P, k = table[top - self.d + t]
-                acc = self._add(acc, (-self.a[t] * P, k))
+                acc = self._add(acc, self._scale(table[top - self.d + t], -self.a[t]))
             table.append(acc)
         return table[j]
 
-    def _uz(self, i, k: int):
-        """``U^(i)(z^k)`` for any integer k."""
+    def _uz(self, key, k: int):
+        """``U(g_b z^k)`` for any integer k."""
         if k >= 0:
-            table = self._z_up.setdefault(i, [])
+            table = self._z_up.setdefault(key, [])
             while len(table) <= k:
                 m = len(table)
-                acc = (fmpq_poly(), 0)
+                acc = self._zero()
                 for j in range(m + 1):
-                    P, e = self._ux(i, j)
-                    acc = self._add(acc, (math.comb(m, j) * self.c**j * P, e))
+                    term = self._scale(self._ux(key, j), math.comb(m, j) * self.c**j)
+                    acc = self._add(acc, term)
                 table.append(acc)
             return table[k]
         # z^k = -(1/B_0) sum_{t >= 1} B_t z^(k+t), with B_0 = sign * z^e; the
         # table holds U(z^-1), U(z^-2), ... in order.
-        table = self._z_down.setdefault(i, [])
+        table = self._z_down.setdefault(key, [])
         while len(table) < -k:
             m = -(len(table) + 1)
-            acc = (fmpq_poly(), 0)
+            acc = self._zero()
             for t in range(1, self.d + 1):
-                P, e = self._uz(i, m + t)
-                acc = self._add(acc, (self.B[t] * P, e))
-            P, e = acc
-            table.append((-self.b0_sign * P, e + self.e))
+                acc = self._add(acc, self._scale(self._uz(key, m + t), self.B[t]))
+            P, e = self._scale(acc, -self.b0_sign)
+            table.append((P, e + self.e))
         return table[-k - 1]
 
-    def _apply(self, i, P: fmpq_poly, n: int):
+    def _apply_one(self, key, P: fmpq_poly, n: int):
         Q = P(fmpq_poly([-1 / self.c, 1 / self.c]))  # P(x) = Q(z)
-        acc = (fmpq_poly(), 0)
+        acc = self._zero()
         for k in range(Q.degree() + 1):
             t = Q[k]
             if t:
-                R, m = self._uz(i, k - n)
-                acc = self._add(acc, (t * R, m))
+                acc = self._add(acc, self._scale(self._uz(key, k - n), t))
         return acc
 
-    def apply(self, i, numerator, n: int, denominator: int | None = None):
-        """``U^(i)(P(x) / z^n)`` as ``(coefficients, k)``.
-
-        ``numerator`` is the coefficient list (or dict) of P. With
-        ``denominator=K`` the result is written over ``z^K`` (a
-        ``ValueError`` if that is not possible); otherwise over the power of z
-        the computation produces.
-        """
-        if i not in self.fundamental:
-            raise KeyError(f"no operator {i!r}")
-        P, k = self._apply(i, _poly(numerator), int(n))
-        if denominator is not None:
-            P, k = self._over(P, k, int(denominator)), int(denominator)
-        return _python(P), k
-
-    def over(self, numerator, k: int, K: int) -> list:
-        """The numerator of ``P(x) / z^k`` written over ``z^K``.
-
-        A ``ValueError`` is raised if ``P(x) z^(K-k)`` is not a polynomial.
-        """
-        return _python(self._over(_poly(numerator), int(k), int(K)))
+    def _apply(self, i, components, n: int):
+        acc = self._zero()
+        for b, P in enumerate(components):
+            if P.degree() >= 0:
+                if (i, b) not in self.fundamental:
+                    raise KeyError(f"no values given for operator {i!r} on g_{b}")
+                acc = self._add(acc, self._apply_one((i, b), P, n))
+        return acc
 
     def _over(self, P, k, K):
         if K >= k:
@@ -271,9 +258,64 @@ class GenusZeroLocalization:
             raise ValueError(f"the result cannot be written over z^{K}")
         return q
 
-    def iterate(self, labels, numerator, n: int):
-        """Apply ``U^(i)`` for each i in ``labels`` in turn to ``P(x) / z^n``."""
-        P, k = _poly(numerator), int(n)
-        for i in labels:
-            P, k = self._apply(i, P, k)
-        return _python(P), k
+    def apply(self, i, components, n: int, denominator: int | None = None):
+        """``U^(i)(sum_b g_b P_b(x) / z^n)`` as ``(components, k)``.
+
+        ``components`` lists the coefficient lists (or dicts) of the P_b. With
+        ``denominator=K`` the result is written over ``z^K`` (a ``ValueError``
+        if that is not possible); otherwise over the power of z the
+        computation produces.
+        """
+        if len(components) != self.rank:
+            raise ValueError(f"expected {self.rank} components")
+        P, k = self._apply(i, tuple(_poly(c) for c in components), int(n))
+        if denominator is not None:
+            K = int(denominator)
+            P, k = tuple(self._over(p, k, K) for p in P), K
+        return [_python(p) for p in P], k
+
+    def over(self, components, k: int, K: int) -> list:
+        """The components of ``sum_b g_b P_b(x) / z^k`` written over ``z^K``."""
+        return [_python(self._over(_poly(c), int(k), int(K))) for c in components]
+
+
+class GenusZeroLocalization(Localization):
+    """:class:`Localization` with the single generator 1, for genus 0 curves.
+
+    ``fundamental`` maps each operator label i to the values
+    ``U^(i)(x^j) = P_j(x) / z^(k_j)`` for ``0 <= j < d``, given as pairs
+    ``(P_j, k_j)``, and :meth:`apply` takes and returns single coefficient
+    lists: results are pairs ``(coefficients, k)`` standing for
+    ``sum c_r x^r / z^k``.
+
+    Smoot's setting for ``d_2(n)`` modulo powers of 3 on Gamma_0(6), with
+    ``z = 1 + 9x``: ``U^(1)(x / z) = (10 x + 144 x^2 + 513 x^3) / z^3``.
+
+    >>> G = GenusZeroLocalization(
+    ...     9,
+    ...     [[0, -1, -18, -81], [0, -15, -279, -1296], [0, -57, -1080, -5184]],
+    ...     {1: [([1], 0), ([0, 19, 360, 1728], 0),
+    ...          ([0, 10, 1269, 41904, 585792, 3732480, 8957952], 0)]},
+    ... )
+    >>> G.apply(1, [0, 1], 1)
+    ([0, 10, 144, 513], 3)
+    """
+
+    def __init__(self, c, modular_equation, fundamental):
+        relations = {
+            (i, 0): [([P], k) for P, k in values] for i, values in fundamental.items()
+        }
+        super().__init__(c, modular_equation, relations, rank=1)
+
+    def apply(self, i, numerator, n: int, denominator: int | None = None):
+        """``U^(i)(P(x) / z^n)`` as ``(coefficients, k)``.
+
+        ``numerator`` is the coefficient list (or dict) of P. With
+        ``denominator=K`` the result is written over ``z^K``.
+        """
+        (P,), k = super().apply(i, [numerator], n, denominator)
+        return P, k
+
+    def over(self, numerator, k: int, K: int) -> list:
+        """The numerator of ``P(x) / z^k`` written over ``z^K``."""
+        return super().over([numerator], k, K)[0]

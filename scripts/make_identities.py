@@ -474,6 +474,13 @@ w(
     "a <= 4): `tests/test_localization.py`. One misprint: Corollary 3.8 states "
     "h_1(m, 3n+1, 1) = 0 mod 9, but the proof of Theorem 4.2 uses, and the "
     "computation gives, 1 mod 9.\n"
+    "- The computations of Banerjee and Smoot's genus 1 localization proof that "
+    "d_2(n) = 0 mod 7^floor(a/2) when 8n = 1 mod 7^a (arXiv:2306.15594) on "
+    "X_0(14): the modular equation of degree 14 and L_1 exactly as printed, the "
+    "56 fundamental relations (proved), their Theorem 3.1 for m, n <= 14 and "
+    "Theorem 3.4, the congruence ideal (its generators, Tables 3 and 4, and the "
+    "stability I(alpha+1) in I(alpha) as a statement about linear forms mod 49), "
+    "and their Theorem 1.3 for a <= 3: `tests/test_localization_genus1.py`.\n"
 )
 
 (ROOT / "IDENTITIES.md").write_text("\n".join(out))

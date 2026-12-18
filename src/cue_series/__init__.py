@@ -35,7 +35,7 @@ from .generalized_eta import (
     GeneralizedEtaQuotient,
     prove_gamma1_identity,
 )
-from .localization import GenusZeroLocalization, u_polynomial
+from .localization import GenusZeroLocalization, Localization, u_polynomial
 from .partitions import (
     conjugate,
     crank,
@@ -71,6 +71,7 @@ __all__ = [
     "prove_U_identity",
     "u_polynomial",
     "GenusZeroLocalization",
+    "Localization",
     "u_operator_order_bound",
     "EtaIdentityResult",
     "gamma0_cusps",

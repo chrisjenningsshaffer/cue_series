@@ -771,7 +771,7 @@ def u_operator_order_bound(f: EtaQuotient, ell: int, cusp, level: int) -> Fracti
 
 
 def prove_U_identity(
-    f: EtaQuotient,
+    f,
     ell: int,
     terms: Iterable[tuple[object, EtaQuotient]],
     level: int,
@@ -780,10 +780,11 @@ def prove_U_identity(
 
     ``U_ell`` sends ``sum a(n) q^n`` to ``sum a(ell * n) q^n``. ``f`` must be an
     eta quotient of weight 0 and trivial character on Gamma_0(ell * N), with
-    ell dividing ``level = N``; then ``U_ell(f)`` is a modular function on
-    Gamma_0(N). ``terms`` is a list of ``(coefficient, eta_quotient)`` pairs,
-    each of weight 0 and trivial character on Gamma_0(N); use
-    ``EtaQuotient()`` for a constant.
+    ell dividing ``level = N``, or a list of ``(coefficient, eta_quotient)``
+    pairs of such; then ``U_ell(f)`` is a modular function on Gamma_0(N).
+    ``terms`` is a list of ``(coefficient, eta_quotient)`` pairs, each of
+    weight 0 and trivial character on Gamma_0(N); use ``EtaQuotient()`` for a
+    constant.
 
     At each cusp other than infinity the difference has order at least the
     least of :func:`u_operator_order_bound` and the orders of the terms. A
@@ -803,17 +804,21 @@ def prove_U_identity(
     ell, level = _check_level(ell), _check_level(level)
     if level % ell:
         raise ValueError(f"ell = {ell} must divide the level {level}")
-    if not isinstance(f, EtaQuotient):
-        raise TypeError("f must be an EtaQuotient")
-    combined: dict[EtaQuotient, Fraction] = {}
-    for coefficient, g in terms:
-        if not isinstance(g, EtaQuotient):
-            raise TypeError("each term must be a pair (coefficient, EtaQuotient)")
-        if not isinstance(coefficient, Rational):
-            raise TypeError(f"coefficients must be rational, got {coefficient!r}")
-        combined[g] = combined.get(g, 0) + Fraction(coefficient)
-    combined = {g: c for g, c in combined.items() if c}
-    for g, where in [(f, ell * level)] + [(g, level) for g in combined]:
+
+    def collect(pairs):
+        out: dict[EtaQuotient, Fraction] = {}
+        for coefficient, g in pairs:
+            if not isinstance(g, EtaQuotient):
+                raise TypeError("each term must be a pair (coefficient, EtaQuotient)")
+            if not isinstance(coefficient, Rational):
+                raise TypeError(f"coefficients must be rational, got {coefficient!r}")
+            out[g] = out.get(g, 0) + Fraction(coefficient)
+        return {g: c for g, c in out.items() if c}
+
+    source = collect([(1, f)] if isinstance(f, EtaQuotient) else f)
+    combined = collect(terms)
+    checks = [(g, ell * level) for g in source] + [(g, level) for g in combined]
+    for g, where in checks:
         if g.weight != 0 or not g.is_modular(where) or g.character() != 1:
             raise ValueError(
                 f"{g} is not a modular function with trivial character on "
@@ -822,7 +827,7 @@ def prove_U_identity(
 
     cusp_orders = {}
     for cusp in gamma0_cusps(level):
-        orders = [u_operator_order_bound(f, ell, cusp, level)]
+        orders = [u_operator_order_bound(g, ell, cusp, level) for g in source]
         orders += [g.order_at_cusp(cusp, level=level) for g in combined]
         # The difference is a modular function: its orders are integers.
         cusp_orders[cusp] = Fraction(math.ceil(min(orders)))
@@ -830,12 +835,13 @@ def prove_U_identity(
 
     prec = math.floor(bound) + 1
     total = QSeries((), 0, prec)
-    leading = int(f.order_at_cusp(math.inf))
-    if ell * prec - leading >= 1:
-        expansion = QSeries([1], leading) * eta_quotient(
-            f._exponents, prec=ell * prec - leading
-        )
-        total += expansion.sift(ell)
+    for g, coefficient in source.items():
+        leading = int(g.order_at_cusp(math.inf))
+        if ell * prec - leading >= 1:
+            expansion = QSeries([coefficient], leading) * eta_quotient(
+                g._exponents, prec=ell * prec - leading
+            )
+            total += expansion.sift(ell)
     for g, coefficient in combined.items():
         lead = int(g.order_at_cusp(math.inf))
         if prec - lead >= 1:

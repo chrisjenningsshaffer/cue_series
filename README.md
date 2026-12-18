@@ -626,10 +626,19 @@ Hauptmodul x of Gamma_0(6):
 {1: 19, 2: 360, 3: 1728}
 ```
 
+`Localization` does the same on `Q[x] + y Q[x] + ...`, for curves of positive
+genus, and `prove_U_identity` also accepts a linear combination of eta
+quotients on the left, since there x and y are combinations of eta quotients.
+
 `tests/test_localization.py` reproduces the computations of Smoot's proof that
 `d_2(n) = 0 mod 3^(2 floor(a/2) + 1)` when `8n = 1 mod 3^a`: the modular
 equation, the six fundamental relations, the recurrence bounds of his
-Theorem 3.4 and the main theorem for `a <= 6`.
+Theorem 3.4 and the main theorem for `a <= 6`. `tests/test_localization_genus1.py`
+does the same for Banerjee and Smoot's genus 1 proof that
+`d_2(n) = 0 mod 7^floor(a/2)` when `8n = 1 mod 7^a` (arXiv:2306.15594), on
+X_0(14): the modular equation of degree 14, the 56 fundamental relations, their
+Theorems 3.1 and 3.4, the congruence ideal and its stability, and the main
+theorem for `a <= 3`.
 
 ## Partitions
 
