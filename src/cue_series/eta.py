@@ -15,6 +15,7 @@ from .gamma0 import (
     _check_level,
     _cusp_chart,
     _cusp_denominator,
+    _cusp_fraction,
     _eta_step,
     gamma0_cusp_width,
     gamma0_cusps,
@@ -24,7 +25,13 @@ from .products import eta_quotient
 from .series import QSeries
 from .symbolic import q, qpochhammer
 
-__all__ = ["EtaQuotient", "EtaIdentityResult", "prove_eta_identity"]
+__all__ = [
+    "EtaQuotient",
+    "EtaIdentityResult",
+    "prove_eta_identity",
+    "u_operator_order_bound",
+    "prove_U_identity",
+]
 
 
 def _jacobi(a: int, n: int) -> int:
@@ -720,6 +727,128 @@ def prove_eta_identity(
         level=level,
         weight=int(weight),
         character=character,
+        cusp_orders=cusp_orders,
+        bound=Fraction(bound),
+        order=order,
+    )
+
+
+def u_operator_order_bound(f: EtaQuotient, ell: int, cusp, level: int) -> Fraction:
+    """A lower bound for the order of ``U_ell(f)`` at a cusp of Gamma_0(N).
+
+    ``f`` is an eta quotient of weight 0 and trivial character on
+    Gamma_0(ell * N), with ell dividing N, so that ``U_ell(f)``, the series
+    ``sum a(ell * n) q^n`` for ``f = sum a(n) q^n``, is a modular function on
+    Gamma_0(N). The order is in the local uniformizer of Gamma_0(N).
+
+    Since ``U_ell(f)(tau) = (1/ell) * sum_r f((tau + r) / ell)``, the order at
+    a/c is at least the least order of the terms. Write
+    ``[[1, r], [0, ell]] * gamma = delta * [[g, B], [0, ell/g]]`` with gamma, delta
+    in SL_2(Z), gamma sending infinity to a/c and ``g = gcd(a + r*c, ell*c)``.
+    The r-th term is f near the cusp ``(a + r*c) / (ell*c)`` of
+    Gamma_0(ell * N), of width w_r there, and its order there scales by
+    ``g^2 * w / (ell * w_r)``, w the width of a/c on Gamma_0(N).
+
+    Ramanujan's ``sum p(5n + 4) q^n = 5 (q^5; q^5)^5 / (q; q)^6`` is
+    ``U_5(eta(25 tau) / eta(tau)) = 5 eta(5 tau)^6 / eta(tau)^6``; the right side has
+    order -1 at the cusp 0 of Gamma_0(5):
+
+    >>> u_operator_order_bound(EtaQuotient({1: -1, 25: 1}), 5, 0, 5)
+    Fraction(-1, 1)
+    """
+    ell, level = _check_level(ell), _check_level(level)
+    a, c = _cusp_fraction(cusp)
+    big = ell * level
+    width = gamma0_cusp_width((a, c), level)
+    bounds = []
+    for r in range(ell):
+        top, bottom = a + r * c, ell * c
+        g = math.gcd(top, bottom)
+        width_r = gamma0_cusp_width((top, bottom), big)
+        order = f.order_at_cusp((top, bottom), level=big)
+        bounds.append(order * Fraction(g * g * width, ell * width_r))
+    return min(bounds)
+
+
+def prove_U_identity(
+    f: EtaQuotient,
+    ell: int,
+    terms: Iterable[tuple[object, EtaQuotient]],
+    level: int,
+) -> EtaIdentityResult:
+    """Decide whether ``U_ell(f)`` equals a linear combination of eta quotients.
+
+    ``U_ell`` sends ``sum a(n) q^n`` to ``sum a(ell * n) q^n``. ``f`` must be an
+    eta quotient of weight 0 and trivial character on Gamma_0(ell * N), with
+    ell dividing ``level = N``; then ``U_ell(f)`` is a modular function on
+    Gamma_0(N). ``terms`` is a list of ``(coefficient, eta_quotient)`` pairs,
+    each of weight 0 and trivial character on Gamma_0(N); use
+    ``EtaQuotient()`` for a constant.
+
+    At each cusp other than infinity the difference has order at least the
+    least of :func:`u_operator_order_bound` and the orders of the terms. A
+    nonzero modular function has as many zeros as poles, so the difference is
+    zero if its q-expansion vanishes beyond the bound this gives at infinity.
+    The result is an :class:`EtaIdentityResult` with ``multiplier``
+    ``EtaQuotient()``.
+
+    Ramanujan's identity for ``p(5n + 4)``:
+
+    >>> result = prove_U_identity(
+    ...     EtaQuotient({1: -1, 25: 1}), 5, [(5, EtaQuotient({1: -6, 5: 6}))], 5
+    ... )
+    >>> result.holds, result.bound
+    (True, Fraction(1, 1))
+    """
+    ell, level = _check_level(ell), _check_level(level)
+    if level % ell:
+        raise ValueError(f"ell = {ell} must divide the level {level}")
+    if not isinstance(f, EtaQuotient):
+        raise TypeError("f must be an EtaQuotient")
+    combined: dict[EtaQuotient, Fraction] = {}
+    for coefficient, g in terms:
+        if not isinstance(g, EtaQuotient):
+            raise TypeError("each term must be a pair (coefficient, EtaQuotient)")
+        if not isinstance(coefficient, Rational):
+            raise TypeError(f"coefficients must be rational, got {coefficient!r}")
+        combined[g] = combined.get(g, 0) + Fraction(coefficient)
+    combined = {g: c for g, c in combined.items() if c}
+    for g, where in [(f, ell * level)] + [(g, level) for g in combined]:
+        if g.weight != 0 or not g.is_modular(where) or g.character() != 1:
+            raise ValueError(
+                f"{g} is not a modular function with trivial character on "
+                f"Gamma_0({where}) by Newman's conditions"
+            )
+
+    cusp_orders = {}
+    for cusp in gamma0_cusps(level):
+        orders = [u_operator_order_bound(f, ell, cusp, level)]
+        orders += [g.order_at_cusp(cusp, level=level) for g in combined]
+        # The difference is a modular function: its orders are integers.
+        cusp_orders[cusp] = Fraction(math.ceil(min(orders)))
+    bound = -sum(order for cusp, order in cusp_orders.items() if cusp != math.inf)
+
+    prec = math.floor(bound) + 1
+    total = QSeries((), 0, prec)
+    leading = int(f.order_at_cusp(math.inf))
+    if ell * prec - leading >= 1:
+        expansion = QSeries([1], leading) * eta_quotient(
+            f._exponents, prec=ell * prec - leading
+        )
+        total += expansion.sift(ell)
+    for g, coefficient in combined.items():
+        lead = int(g.order_at_cusp(math.inf))
+        if prec - lead >= 1:
+            total -= QSeries([coefficient], lead) * eta_quotient(
+                g._exponents, prec=prec - lead
+            )
+    order = None if total.is_zero() else int(total.valuation)
+    return EtaIdentityResult(
+        holds=order is None,
+        multiplier=EtaQuotient(),
+        level=level,
+        weight=0,
+        character=1,
         cusp_orders=cusp_orders,
         bound=Fraction(bound),
         order=order,

@@ -593,6 +593,44 @@ the group it is proved on, the test that proves it, and where it was looked
 for in the literature. That file is generated from the tests by
 `scripts/make_identities.py`.
 
+## U_ell and the localization method
+
+`prove_U_identity(f, ell, terms, N)` proves identities of the form
+`U_ell(f) = sum c_i g_i`, where `U_ell` sends `sum a(n) q^n` to
+`sum a(ell n) q^n` (it is `QSeries.sift(ell)`), f is an eta quotient of weight
+0 on Gamma_0(ell N) with ell dividing N, and the g_i are eta quotients of weight
+0 on Gamma_0(N). The order of `U_ell(f)` at each cusp of Gamma_0(N) is bounded
+below from the orders of f at the cusps above it
+(`u_operator_order_bound`), and the valence formula does the rest. Ramanujan's
+`sum p(5n + 4) q^n = 5 (q^5; q^5)^5 / (q; q)^6` is
+
+```python
+>>> from cue_series import prove_U_identity
+>>> prove_U_identity(
+...     EtaQuotient({1: -1, 25: 1}), 5, [(5, EtaQuotient({1: -6, 5: 6}))], 5
+... ).holds
+True
+```
+
+`cue_series.localization` adds the tools of Smoot's localization method for
+congruence families (arXiv:2111.07131). `u_polynomial` writes `U_ell(f)` as a
+polynomial in a Hauptmodul and proves it, and `GenusZeroLocalization` applies
+the operators `U_ell` and `U_ell(A * .)` to any `P(x) / (1 + c x)^n`, from a
+modular equation for x and their values on `1, x, ..., x^(d-1)`. For Smoot's
+Hauptmodul x of Gamma_0(6):
+
+```python
+>>> from cue_series import u_polynomial
+>>> x = EtaQuotient({1: -5, 2: 1, 3: -1, 6: 5})
+>>> u_polynomial(x, 3, x, 6)
+{1: 19, 2: 360, 3: 1728}
+```
+
+`tests/test_localization.py` reproduces the computations of Smoot's proof that
+`d_2(n) = 0 mod 3^(2 floor(a/2) + 1)` when `8n = 1 mod 3^a`: the modular
+equation, the six fundamental relations, the recurrence bounds of his
+Theorem 3.4 and the main theorem for `a <= 6`.
+
 ## Partitions
 
 ```python

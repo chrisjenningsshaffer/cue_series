@@ -465,6 +465,15 @@ w(
     "h = q (q, q^11; q^12)/(q^5, q^7; q^12) (Mahadeva Naika–Dharmendra–"
     "Shivashankara, Cent. Eur. J. Math. 2008, Thms 3.5, 3.6) were reproduced "
     "exactly by the same search, for 1/k and 1/h; these are not in the test suite.\n"
+    "- Ramanujan's `sum p(5n+4) q^n = 5 (q^5; q^5)^5 / (q; q)^6` as a U_5 "
+    "identity, and the computations of Smoot's localization proof that d_2(n) = 0 mod "
+    "3^(2 floor(a/2)+1) when 8n = 1 mod 3^a (J. Number Theory 2022, "
+    "arXiv:2111.07131) on X_0(6): the modular equation of degree 3, the six "
+    "fundamental relations of his Appendix II, the bounds of his Theorem 3.4 for "
+    "m, n <= 9, and his Theorem 1.3 for a <= 6 (with the power of 3 exact for "
+    "a <= 4): `tests/test_localization.py`. One misprint: Corollary 3.8 states "
+    "h_1(m, 3n+1, 1) = 0 mod 9, but the proof of Theorem 4.2 uses, and the "
+    "computation gives, 1 mod 9.\n"
 )
 
 (ROOT / "IDENTITIES.md").write_text("\n".join(out))

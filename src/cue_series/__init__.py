@@ -1,7 +1,13 @@
 """Exact q-series, integer partitions and modular forms in plain Python."""
 
 from .cyclotomic import CyclotomicNumber, CyclotomicSeries, sqrt_rational, twist, zeta
-from .eta import EtaIdentityResult, EtaQuotient, prove_eta_identity
+from .eta import (
+    EtaIdentityResult,
+    EtaQuotient,
+    prove_eta_identity,
+    prove_U_identity,
+    u_operator_order_bound,
+)
 from .gamma0 import (
     gamma0_cusp_map,
     gamma0_cusp_width,
@@ -29,6 +35,7 @@ from .generalized_eta import (
     GeneralizedEtaQuotient,
     prove_gamma1_identity,
 )
+from .localization import GenusZeroLocalization, u_polynomial
 from .partitions import (
     conjugate,
     crank,
@@ -61,6 +68,10 @@ __all__ = [
     "qpochhammer",
     "EtaQuotient",
     "prove_eta_identity",
+    "prove_U_identity",
+    "u_polynomial",
+    "GenusZeroLocalization",
+    "u_operator_order_bound",
     "EtaIdentityResult",
     "gamma0_cusps",
     "gamma0_cusp_width",
