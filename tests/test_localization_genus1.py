@@ -374,11 +374,15 @@ def polynomial_pairs(coefficients, generator):
     return out
 
 
-def fundamental_relation(alpha, beta, j, extra=30):
-    """U^(alpha)(y^beta x^j) = (Q_0(x) + y Q_1(x)) / z^k, found and proved."""
+def fundamental_relation(alpha, beta, j, extra=30, multiplier=None):
+    """U^(alpha)(y^beta x^j) = (Q_0(x) + y Q_1(x)) / z^k, found and proved.
+
+    U^(0) is U_7(multiplier * .), by default U_7(A * .).
+    """
     source = multiply(binomial_pairs(beta, y0, 8), binomial_pairs(j, z, 7))
     if alpha == 0:
-        source = {A * f: c for f, c in source.items()}
+        mult = A if multiplier is None else multiplier
+        source = {mult * f: c for f, c in source.items()}
     half = Fraction(1, 2)
     bound = min(u_operator_order_bound(f, 7, half, 14) for f in source)
     k = max(0, math.ceil(-bound / 2))  # z has order 2 at 1/2 and 0 at 1/7, oo

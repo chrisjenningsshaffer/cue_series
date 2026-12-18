@@ -640,8 +640,9 @@ X_0(14): the modular equation of degree 14, the 56 fundamental relations, their
 Theorems 3.1 and 3.4, the congruence ideal and its stability, and the main
 theorem for `a <= 3`.
 
-New congruence families proved with these tools, such as
-`d_1(n) = 0 mod 5^floor(a/2)` when `12n = 1 mod 5^a`, are written up in
+New congruence families proved with these tools,
+`d_1(n) = 0 mod 5^floor(a/2)` when `12n = 1 mod 5^a` and
+`d_1(n) = 0 mod 7^floor(a/2)` when `12n = 1 mod 7^a`, are written up in
 [LOCALIZATION_CONGRUENCES.md](LOCALIZATION_CONGRUENCES.md), with the tests that
 carry out their computations.
 
