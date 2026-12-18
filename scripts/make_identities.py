@@ -5,9 +5,9 @@ Run from the repository root:
     .venv/bin/python scripts/make_identities.py
 
 The identities themselves live in tests/test_generalized_eta.py,
-tests/test_gammaH.py, tests/test_genus2.py, tests/test_genus3to7.py and
-tests/test_genus8.py, which prove them; this script
-only formats them, together with notes on where they were looked for in the
+tests/test_gammaH.py, tests/test_genus2.py, tests/test_genus3to7.py,
+tests/test_genus8.py and tests/test_genus8_nonprimitive.py, which prove them;
+this script only formats them, together with notes on where they were looked for in the
 literature.
 """
 
@@ -27,6 +27,7 @@ import test_generalized_eta as ge  # noqa: E402
 import test_genus2 as g2  # noqa: E402
 import test_genus3to7 as g37  # noqa: E402
 import test_genus8 as g8  # noqa: E402
+import test_genus8_nonprimitive as g8np  # noqa: E402
 from cue_series import GeneralizedEtaQuotient  # noqa: E402
 
 u, v, x, y = sympy.symbols("u v x y")
@@ -365,46 +366,93 @@ def generators(N, H):
     return []
 
 
-def g8_title(key):
-    N, H, genus, least, bound = g8.GROUPS[key]
-    gs = ", ".join(str(a) for a in generators(N, H))
-    return f"Gamma_H({N}), H = ±<{gs}>, |H| = {len(H)}, genus {genus}"
+def least_degree_section(mod):
+    """The table and the identities of tests/test_genus8*.py (module mod)."""
+    lower = any(len(t) > 5 for t in mod.GROUPS.values())
+    searched = getattr(mod, "SEARCHED", {})
+
+    def order(k):
+        return (mod.GROUPS[k][0], len(mod.GROUPS[k][1]), k)
+
+    head = "| N | H | genus | Abramovich bound | least degree |"
+    w(head + (" Gamma_H(N) = Gamma_H'(M) ∩ Gamma_0(N) |" if lower else ""))
+    w("|---|---|---|---|---|" + ("---|" if lower else ""))
+    for key in sorted(mod.GROUPS, key=order):
+        N, H, genus, least, bound = mod.GROUPS[key][:5]
+        gs = ", ".join(str(a) for a in generators(N, H))
+        deg = least if least is not None else f"> {searched[key]}"
+        row = f"| {N} | ±<{gs}> ({len(H)}) | {genus} | {bound} | {deg} |"
+        if lower:
+            M, Hm = mod.GROUPS[key][5]
+            row += f" M = {M}, H' = {{{', '.join(map(str, Hm))}}} |"
+        w(row)
+    w("")
+    for key in sorted(mod.GROUPS, key=order):
+        if key not in mod.MODELS and key not in mod.MODULAR_EQUATIONS:
+            continue
+        N, H, genus = mod.GROUPS[key][:3]
+        gs = ", ".join(str(a) for a in generators(N, H))
+        title = f"Gamma_H({N}), H = ±<{gs}>, |H| = {len(H)}, genus {genus}"
+        if lower:
+            M, Hm = mod.GROUPS[key][5]
+            title += f"; = Gamma_H'({M}) ∩ Gamma_0({N}) with H' = {Hm}"
+        w(f"### {title}\n")
+        if key in mod.MODELS:
+            dx, xf, dy, yf, rel = mod.MODELS[key]
+            w(f"**Model**, x of degree {dx}, y of degree {dy}:\n")
+            w(f"- x = {describe(xf)}\n- y = {describe(yf)}\n")
+            w(block(rel, x, y) + "\n")
+        if key in mod.MODULAR_EQUATIONS:
+            dx, xf, eq = mod.MODULAR_EQUATIONS[key]
+            if key not in mod.MODELS:
+                w(f"x = {describe(xf)} (degree {dx})\n")
+            w(
+                f"**Degree 2 modular equation** for x, bidegree {bidegree(eq)}, "
+                f"{terms(eq)} terms, proved on Gamma_1({2 * N}):\n"
+            )
+            w(block(eq) + "\n")
 
 
-w("| N | H | genus | Abramovich bound | least degree |")
-w("|---|---|---|---|---|")
-for key in sorted(g8.GROUPS, key=lambda k: (g8.GROUPS[k][0], len(g8.GROUPS[k][1]), k)):
-    N, H, genus, least, bound = g8.GROUPS[key]
-    gs = ", ".join(str(a) for a in generators(N, H))
-    w(f"| {N} | ±<{gs}> ({len(H)}) | {genus} | {bound} | {least} |")
-w("")
-for key in sorted(g8.GROUPS, key=lambda k: (g8.GROUPS[k][0], len(g8.GROUPS[k][1]), k)):
-    if key not in g8.MODELS and key not in g8.MODULAR_EQUATIONS:
-        continue
-    N = g8.GROUPS[key][0]
-    w(f"### {g8_title(key)}\n")
-    if key in g8.MODELS:
-        dx, xf, dy, yf, rel = g8.MODELS[key]
-        w(f"**Model**, x of degree {dx}, y of degree {dy}:\n")
-        w(f"- x = {describe(xf)}\n- y = {describe(yf)}\n")
-        w(block(rel, x, y) + "\n")
-    if key in g8.MODULAR_EQUATIONS:
-        dx, xf, eq = g8.MODULAR_EQUATIONS[key]
-        if key not in g8.MODELS:
-            w(f"x = {describe(xf)} (degree {dx})\n")
-        w(
-            f"**Degree 2 modular equation** for x, bidegree {bidegree(eq)}, "
-            f"{terms(eq)} terms, proved on Gamma_1({2 * N}):\n"
-        )
-        w(block(eq) + "\n")
+least_degree_section(g8)
 w(
     "*Literature:* not checked. Gonalities of X_0(N), X_1(N) and some intermediate "
     "curves are known (Abramovich's bound; Najman–Orlić, Derickx–van Hoeij), but the "
     "least degree of an eta quotient only bounds the gonality from above.\n"
 )
 
-# -- 7. Known identities reproduced -------------------------------------------
-w("## 7. Known identities reproduced (validation)\n")
+# -- 7. Least degrees on non-primitive groups ---------------------------------
+w("## 7. Least degrees of eta quotients on non-primitive groups\n")
+np_found = [k for k, t in g8np.GROUPS.items() if t[3] is not None]
+np_small = [k for k in np_found if g8np.GROUPS[k][3] <= 8]
+w(
+    "Tested in `tests/test_genus8_nonprimitive.py` (most checks only with "
+    f"`--runslow`). The same search as in section 6, on the {len(g8np.GROUPS)} "
+    "non-primitive intermediate groups Gamma_H(N), N <= 100, of genus at least 8 "
+    "with Abramovich bound at most 4. Each is Gamma_H'(M) ∩ Gamma_0(N) for the "
+    "least proper divisor M of N given in the table. The least degree is exact for "
+    f"{len(np_found)} groups. For the other {len(g8np.GROUPS) - len(np_found)}, the "
+    "search was stopped after more than an hour each, and the table gives the "
+    "degree up to "
+    "which there is no eta quotient.\n"
+)
+w(
+    f"Of the {len(np_small)} groups of least degree at most 8, "
+    + ("all" if len(g8np.MODELS) == len(np_small) else f"{len(g8np.MODELS)}")
+    + " have a model, found as in section 6 but with x also chosen "
+    "of level N where possible, so that it does not come from level M. Modular "
+    f"equations of degree 2 are given for {len(g8np.MODULAR_EQUATIONS)} groups with "
+    "N <= 50. On these groups many modular equations have bidegree below the "
+    "generic one, and for four groups (at levels 75, 88 and 100) every eta "
+    "quotient of least degree is a function of q^k, k > 1.\n"
+)
+least_degree_section(g8np)
+w(
+    "*Literature:* not checked. These curves cover the curves of the lower levels "
+    "M, so their eta quotients include those pulled back from level M.\n"
+)
+
+# -- 8. Known identities reproduced -------------------------------------------
+w("## 8. Known identities reproduced (validation)\n")
 w(
     "- Alladi's identity and identities (4), (6), (7) of Hemmecke, Paule and Radu "
     "(RISC Report 25-09), on Gamma_1(32) and Gamma_1(16): "
