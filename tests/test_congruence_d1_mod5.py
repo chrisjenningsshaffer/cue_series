@@ -137,6 +137,15 @@ def expansion(f, prec):
     return QSeries([1], lead) * eta_quotient(f.exponents, prec=max(prec - lead, 1))
 
 
+def test_step0_lambda():
+    # 12 lambda_a - 1 = 7 * 5^a (a odd), 11 * 5^a (a even), so 0 < lambda_a < 5^a
+    lam = 3
+    for a in range(1, 40):
+        if a > 1:
+            lam += 4 * 5 ** (a - 1) if a % 2 == 0 else 2 * 5 ** (a - 1)
+        assert 12 * lam - 1 == (7 if a % 2 else 11) * 5**a and 0 < lam < 5**a
+
+
 def test_step0_L_alpha_matches_d1(G):
     P, k = G.apply(0, [1], 0)  # L_1 = U^(0)(1)
     xq, zq = expansion(x, 31), expansion(z, 31)
@@ -305,6 +314,7 @@ def omega_form(G, n):
     total = {p: Fraction(0) for p in params}
     for r in (1, 2, 3):
         t = t_form(r)
+        assert all(c.denominator % 5 != 0 for c in t.values()), (n, r)  # t(r) integral
         weight = sum(coeff(c0[r], w) for w in (1, 2, 3))  # theta1(w) = 0, w <= 3
         for p in params:
             total[p] += t[p] * weight

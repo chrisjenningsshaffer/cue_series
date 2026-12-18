@@ -36,7 +36,9 @@ case a = 2 here, and `d_1(125n + 23) = 0 (mod 25)` (Guadalupe), on a
 different progression. 'Not found' is not a claim of novelty.
 
 *Size of the power.* The exact power of 5 dividing the numerator of L_alpha
-(below) is 5^0, 5^1, 5^1, 5^2, 5^3 for alpha = 1, ..., 5. Over the first 25 to 40
+(below) is 5^0, 5^1, 5^1, 5^2, 5^3 for alpha = 1, ..., 5 (alpha <= 4 in
+`test_conclusion_small_alpha`; alpha = 5 computed once, in about 25 minutes, and
+not in the tests). Over the first 25 to 40
 values of each progression, the least power of 5 dividing d_1(n) is
 
 | a | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
@@ -63,8 +65,10 @@ x = q + O(q^2) has integer coefficients, z is a unit in Z[[q]] congruent to 1
 modulo 5. The operators are `U^(1) = U_5` and `U^(0)(f) = U_5(A f)`, where
 `U_5(sum a(n) q^n) = sum a(5n) q^n`. With `lambda_1 = 3`,
 `lambda_(2b) = lambda_(2b-1) + 4 * 5^(2b-1)` and
-`lambda_(2b+1) = lambda_(2b) + 2 * 5^(2b)` (so 12 lambda_a = 1 mod 5^a, and
-lambda_a < 5^a), let
+`lambda_(2b+1) = lambda_(2b) + 2 * 5^(2b)` (by induction, 12 lambda_a - 1 is
+7 * 5^a for odd a and 11 * 5^a for even a, since 7 * 5^(2b-1) + 48 * 5^(2b-1) =
+11 * 5^(2b) and 11 * 5^(2b) + 24 * 5^(2b) = 7 * 5^(2b+1); so 12 lambda_a = 1 mod
+5^a and 0 < lambda_a < 5^a; `test_step0_lambda`), let
 
 ```
 L_(2b-1) = (1 / D_1(q^5)) sum_{n >= 0} d_1(5^(2b-1) n + lambda_(2b-1)) q^(n+1),
@@ -141,7 +145,8 @@ coefficient of x^r has v_5 >= pi_i(m, r).
    P_(m-5+j,n). Each a_j has a_j(0) = 0 and its coefficient of x^l has
    v_5 >= floor((5l + j)/6) (`test_step1_modular_equation_valuations`). Since
    r_i(m - 5 + j) + 1 >= r_i(m), the lowest term is right. With
-   `A = 5r - m + eps`, the bound for x^(r-l) in P_(m-5+j,n) is
+   `A = 5r - m + eps` (eps = -1 for i = 1, eps = -10 for i = 0), the bound for
+   x^(r-l) in P_(m-5+j,n) is
    max(0, floor((A - 5l + 5 - j)/6)), and
    `floor(A/6) - floor((A - t)/6) <= floor((t + 5)/6)` with t = 5l - 5 + j
    gives pi_i(m, r) <= pi_i(m-5+j, r-l) + floor((5l + j)/6). (The clamp at 0
@@ -199,7 +204,8 @@ Omega(f) = 0, then U^(1)(f) / 5 is in V^(0)_(5n).
 sum_m s(m) h_1(m, n, r) 5^(theta_1(m) + pi_1(m, r)), and r >= r_1(m) >= 1. By
 Lemma B every term is divisible by 5^(theta_0(r) + 1), except for r = 1 and
 m <= 3, where the terms sum to sum_{m <= 3} s(m) c_1(m, n, 1). Now
-c_1(m, 2, 1) = 6, 1, 6 for m = 1, 2, 3 (`test_step3_deviant_coefficients`), so by
+c_1(m, 2, 1) = 131, -24, 6 for m = 1, 2, 3, all = 1 mod 5
+(`test_step3_deviant_coefficients`), so by
 Lemma C, c_1(m, n, 1) = 1 mod 5 for n = 2 mod 5, and the sum is
 Omega(f) = 0 mod 5. []
 
