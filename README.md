@@ -642,7 +642,8 @@ theorem for `a <= 3`.
 
 New congruence families proved with these tools,
 `d_1(n) = 0 mod 5^floor(a/2)` when `12n = 1 mod 5^a` and
-`d_1(n) = 0 mod 7^floor(a/2)` when `12n = 1 mod 7^a`, are written up in
+`d_1(n) = 0 mod 7^floor(a/2)` when `12n = 1 mod 7^a`, and computer-assisted
+families for `d_15`, `d_19` and `d_25` modulo powers of 5, are written up in
 [LOCALIZATION_CONGRUENCES.md](LOCALIZATION_CONGRUENCES.md), with the tests that
 carry out their computations.
 

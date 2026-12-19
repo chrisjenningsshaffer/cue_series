@@ -458,7 +458,379 @@ Unlike Banerjee and Smoot's d_2, no non-integral "anomalous" term appears, and
 the kernel condition is a single linear form modulo 7 rather than an ideal
 modulo 49.
 
-## 3. Candidates
+## 3. d_15, d_19 and d_25 modulo powers of 5
+
+**Theorem 3.** Let `n >= 0` and `a >= 1` with `24 n = 16 (mod 5^a)`. Then
+
+```
+d_15(n) = 0 (mod 5^floor((a+1)/2)).
+```
+
+**Theorem 4.** Let `n >= 0` and `a >= 1` with `24 n = 20 (mod 5^a)`. Then
+
+```
+d_19(n) = 0 (mod 5^floor((a-1)/2)).
+```
+
+**Theorem 5.** Let `n >= 0` and `a >= 1` with `24 n = 26 (mod 5^a)`. Then
+
+```
+d_25(n) = 0 (mod 5^(floor(a/2)+1)).
+```
+
+The conditions say 3n = 2, 6n = 5 and 12n = 13 (mod 5^a), so each is a single
+residue class modulo 5^a. The first five, with the modulus each theorem gives:
+
+| a | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| d_15: n = | 5N + 4 | 25N + 9 | 125N + 84 | 625N + 209 | 3125N + 2084 |
+| modulus | 5 | 5 | 25 | 25 | 125 |
+| d_19: n = | 5N | 25N + 5 | 125N + 105 | 625N + 105 | 3125N + 2605 |
+| modulus | 1 | 1 | 5 | 5 | 25 |
+| d_25: n = | 5N + 4 | 25N + 24 | 125N + 74 | 625N + 574 | 3125N + 1824 |
+| modulus | 5 | 25 | 25 | 125 | 125 |
+
+Since the exponent e(a) goes up only at every other a, every second case
+follows from the one before it by restriction to a sub-progression: the content
+of Theorems 3 and 4 is at odd a, and that of Theorem 5 at even a.
+
+Tested in `tests/test_congruence_dk_mod5.py` (all checks, about 15 seconds), which
+imports the curve data of `tests/test_congruence_d1_mod5.py`.
+
+*Status.* The proofs are computer-assisted, with the same standard and trust
+base as Theorem 1: the valence-formula proofs of `u_polynomial` and
+`prove_U_identity` (the modular equation and the fundamental relations), and
+exact integer arithmetic for everything else. The conditions and the constants
+below were found by computer search and then checked by a second, independent
+set of scripts before this write-up. Neither the argument nor this text has
+been refereed by a person.
+
+*Literature.* The first cases are published:
+
+- d_15(5n + 4) = 0 and d_25(5n + 4) = 0 (mod 5): da Silva–Hirschhorn–Sellers,
+  Discrete Math. 345 (2022), Cor. 4.5 (the cases j = 2 and j = 4 of
+  d_(5j+5)(5n + 4) = 0 mod 5). This is a = 1 of Theorems 3 and 5.
+- d_15(25n + 9) = 0 (mod 5): Banerjee–Smoot (Math. Z. 2025, arXiv:2208.07065),
+  Thm 1.5 (the case k = 15, l = 9 of their d_k(25n + l), k + l = 24). This is
+  a = 2 of Theorem 3. It is contained in the a = 1 case, since 25n + 9 =
+  5(5n + 1) + 4, and Banerjee and Smoot derive it from da Silva–Hirschhorn–Sellers.
+- d_25(25n + 24) = 0 (mod 25), d_19(125n + 105) = 0 (mod 5) and
+  d_15(125n + 84) = 0 (mod 25): Guadalupe (arXiv:2504.08627), Thms 1.2, 1.4 and
+  1.5. These are a = 2 of Theorem 5 and a = 3 of Theorems 4 and 3, and they
+  give a = 3, 4, 4 respectively by restriction.
+
+The infinite families were not found in the literature, nor were the first
+cases beyond these: d_15(n) = 0 (mod 125) on 3125N + 2084, d_19(n) = 0
+(mod 25) on 3125N + 2605, and d_25(625N + 574) = 0 (mod 125). Sources
+searched: those listed for Theorem 1, and Smoot's classification
+(arXiv:2403.10681). Banerjee and Smoot's family is for d_5 (4n = 1 mod 5^a);
+the lifting theorem of Baruah–Das–Talukdar (Thm 5.1) does not give these
+families; Guadalupe (§7) suggests the localization method for lifting such
+congruences but does not carry it out. 'Not found' is not a claim of novelty.
+
+*Size of the power.* Over n < 200000, the least power of 5 dividing d_k(n) on
+each progression is exactly 5^e(a), for every a <= 7 and each of the three k
+(`test_congruences_numerically`), so the exponents are sharp there; unlike
+d_1 at a = 5, no extra power occurs. The exact power of 5 dividing the
+numerator of L_a (below) is 5^1, 5^1, 5^2, 5^2, 5^3 for d_15 and 5^0, 5^0,
+5^1, 5^1, 5^2 for d_19 (a <= 5), and 5^1, 5^2, 5^2, 5^3 for d_25 (a <= 4);
+a <= 2 in `test_base_case` and `test_conclusion_L2`, the rest computed once,
+not in the tests.
+
+### 3.1 What is shared with Section 1
+
+Everything about the curve and U^(1) is unchanged, because U^(1) = U_5 does not
+depend on k: X_0(10), x, z = 1 + 5x, the modular equation, the relations
+U^(1)(x^j), the z-equation with B_0 = -z(5t)^5, the polynomials w(k), the
+recurrences (R_n) and (R_m), the valuations of the a_j and w(k)
+(`test_step1_modular_equation_valuations`, `test_step1_z_equation_valuations`),
+and Theorem A for U^(1) with pi_1 and r_1. What changes:
+
+1. A is replaced by A_k, which changes U^(0), kappa_0 = k + 1, pi_0 and r_0
+   (Section 3.2, 3.3).
+2. The spaces have new theta_i, and for d_15 and d_19 the power of 5 is gained
+   in the U^(0) step instead of the U^(1) step (Section 3.4).
+3. The single form Omega on V^(1) is replaced by forms on both spaces for d_15
+   and d_19, and by seven forms on V^(1) for d_25 (Section 3.5).
+4. Lemma C is replaced by an identity modulo 25, and Propositions D, E, F by a
+   finite F_5 row-span check, which holds for every n, not only on a class of n
+   (Sections 3.6, 3.7).
+
+For k = 1 all of the following specializes to Section 1 (kappa_0 = 2,
+eps_0 = -10, Phi_1 = {Omega}, Phi_0 empty), and the tests run d_1 through the
+same checks as a control.
+
+### 3.2 Setup and the link with d_k
+
+Let `D_k(q) = (q^2;q^2)^k / (q;q)^(3k+1)` and
+
+```
+A_k = eta(2t)^k eta(25t)^(3k+1) / (eta(t)^(3k+1) eta(50t)^k) = q^(k+1) D_k(q) / D_k(q^25),
+```
+
+a modular function on Gamma_0(50) with trivial character (`test_setup_A_k`).
+The operators are `U^(1) = U_5` and `U^(0)(f) = U_5(A_k f)`. The five
+fundamental relations
+
+```
+z^(k+1) U^(0)(x^j) = T_j(x) in Z[x],   0 <= j <= 4,
+```
+
+are proved by `u_polynomial` (U_5(A_k x^j z(5t)^(k+1)) has order >= 0 at every
+cusp of Gamma_0(10) other than 0; `fundamental_relation_0`). T_j has degree
+6k + 3 + 5j and lowest term x^ceil((j + k + 1)/5)
+(`test_setup_fundamental_relations`). They are too long to print; T_0 begins
+248030 x^4 + 11901932730 x^5 + ... (k = 15), x^4 + 7954730 x^5 + ... (k = 19)
+and 1658880 x^6 + ... (k = 25), whose leading coefficients are d_15(4), d_19(0)
+and d_25(4).
+
+With `s_a = (k+1) (25^(b+1) - 1) / 24`, b = floor((a-1)/2) (so s_1 = s_2 = k + 1
+and s_(2b+1) = s_(2b+2) = s_(2b) + 5^(2b) (k + 1)), let
+
+```
+L_(2b-1) = (1 / D_k(q^5)) sum_{N >= 0} d_k(5^(2b-1) N - s_(2b-1)) q^N,
+L_(2b)   = (1 / D_k(q))   sum_{N >= 0} d_k(5^(2b) N - s_(2b)) q^N,
+```
+
+with d_k(n) = 0 for n < 0. Then `L_1 = U^(0)(1)` and `L_(a+1) = U^(a mod 2)(L_a)`.
+Indeed, by `U_5(f(q^5) g(q)) = f(q) U_5(g(q))`,
+U_5(A_k) = U_5(q^(k+1) D_k(q)) / D_k(q^5) is L_1; U_5(L_(2b-1)) is L_(2b) since
+s_(2b) = s_(2b-1); and U_5(A_k L_(2b)) = (1 / D_k(q^5)) sum_M
+d_k(5^(2b) (5M - k - 1) - s_(2b)) q^M = L_(2b+1). Since
+-24 s_a = (k + 1) - (k + 1) 5^(2b+2) and 2b + 2 >= a, the numbers
+5^a N - s_a are exactly the n with 24n = k + 1 (mod 5^a), and the residue in
+the table above is -s_a mod 5^a (`test_step0_s_a`; checked against the values
+of d_k for a <= 2 in `test_step0_L_alpha_matches_dk`). The prefactors are units
+of Z[[q]].
+
+### 3.3 Theorem A for U^(0)
+
+Let
+
+```
+pi_0(m, r) = max(0, floor((5r - m - 6k - 4)/6)),   r_0(m) = ceil((m + k + 1)/5),   kappa_0 = k + 1.
+```
+
+**Theorem A_k.** For m >= 0 and n >= 1 there are integers h_0(m, n, r) with
+
+```
+U^(0)(x^m / z^n) = z^(-(5n + k + 1)) sum_{r >= r_0(m)} h_0(m, n, r) 5^(pi_0(m, r)) x^r.
+```
+
+Theorem A for U^(1) holds as stated in Section 1.2.
+
+*Proof.* Steps 2 and 3 of the proof in Section 1.2 apply verbatim with
+eps = -(6k + 4). They use only (R_m), (R_n), a_j(0) = 0, the valuations of the
+a_j and the w(k), the inequality r_0(m - 5 + j) + 1 >= r_0(m), and two floor
+inequalities that hold for every eps. Only step 1, the base cases
+0 <= m <= 4, 1 <= n <= 5, changes; they are computed exactly
+(`test_theoremA_base_cases`):
+
+| k | kappa_0 | eps_0 | r_0(m), m = 0..4 | largest eps the base cases allow |
+|---|---|---|---|---|
+| 1 | 2 | -10 | 1, 1, 1, 1, 2 | -10 |
+| 15 | 16 | -94 | 4, 4, 4, 4, 4 | -94 |
+| 19 | 20 | -118 | 4, 5, 5, 5, 5 | -118 |
+| 25 | 26 | -154 | 6, 6, 6, 6, 6 | -154 |
+
+So eps_0 = -(6k + 4) is the best possible constant of this form. []
+(`test_theoremA_spot_checks` checks the bound away from the base cases.)
+
+### 3.4 The spaces and the deviant lemma
+
+Let `theta_i(m) = max(0, floor((5m + C_i)/6))`, with V^(i)_n as in Section 1.3,
+and gains g_1, g_0:
+
+| | C_1 | C_0 | g_1 | g_0 | e(1) |
+|---|---|---|---|---|---|
+| d_15 | -105 | -23 | 0 | 1 | 1 |
+| d_19 | -130 | -28 | 0 | 1 | 0 |
+| d_25 | -163 | -40 | 1 | 0 | 1 |
+| d_1 (Section 1.3) | -13 | -10 | 1 | 0 | 0 |
+
+Write f = z^(-n) sum u(m) 5^(theta_1(m)) x^m for f in V^(1)_n and
+g = z^(-n) sum t(r) 5^(theta_0(r)) x^r for g in V^(0)_n. The step i (j = 1 - i)
+takes V^(i)_n to V^(j)_(5n + kappa_i), dividing by 5^(g_i). If f in V^(i)_n has
+coordinates u, the image U^(i)(f) / 5^(g_i) has coordinates
+
+```
+t(r) = sum_m E_i(m, r) u(m),   E_i(m, r) = 5^(theta_i(m) - g_i - theta_j(r)) c_i(m, n, r),
+```
+
+where c_i(m, n, r) is the coefficient of x^r in z^(5n + kappa_i) U^(i)(x^m / z^n).
+By Theorem A, v_5(E_i(m, r)) >= delta_i(m, r) =
+theta_i(m) + pi_i(m, r) - g_i - theta_j(r).
+
+**Lemma B_k (deviants).** For m >= 1 and r >= r_i(m), delta_i(m, r) >= -1.
+The pairs with delta_i(m, r) = -1, the *deviants*, occur in one step only:
+
+| | step | pairs | columns m | rows r |
+|---|---|---|---|---|
+| d_15 | U^(0) | 84 | 1..5 | 4..20 |
+| d_19 | U^(0) | 124 | 1..6 | 5..25 |
+| d_25 | U^(1) | 45 | 1..33 | 1..7 |
+| d_1 | U^(1) | 3 | 1..3 | 1 |
+
+*Proof.* As for Lemma B. Let eps = -1 for i = 1 and eps = -(6k + 4) for i = 0.
+By floor(a/6) + floor(b/6) >= floor((a + b - 5)/6) and max(0, t) >= t,
+theta_i(m) + pi_i(m, r) >= floor((5r + 4m + C_i + eps - 5)/6), which is at
+least g_i + floor((5r + C_j)/6) once 4m >= C_j - C_i - eps + 5 + 6 g_i; and if
+theta_j(r) = 0, then delta_i(m, r) >= theta_i(m) - g_i >= 0 once
+theta_i(m) >= g_i. So delta_i >= 0 for m >= m_hi, where m_hi = 22 and 6 (d_15,
+steps U^(1) and U^(0)), 27 and 7 (d_19), 34 and 9 (d_25). For each m < m_hi,
+once 5r >= m - eps and 5r >= -C_j no clamp is active and
+delta_i(m, r + 6) = delta_i(m, r), so the r below that point and one period
+after it decide everything; `test_deviant_lemma` lists them. []
+
+So 5E_i is integral everywhere, and E_i is integral except at the deviants. In a
+step without deviants, Theorem A and Lemma B_k alone give integrality of the
+image, as Proposition E does in Section 1.
+
+### 3.5 The conditions
+
+The forms, modulo 5, on the coordinates u of V^(1) (Phi_1) and t of V^(0)
+(Phi_0) are:
+
+```
+d_15:  Phi_0:  t(1) + 3t(2) + t(4)
+       Phi_1:  u(1) + u(2) + u(3) + 4u(4) + u(5) + 3u(6) + 3u(7) + 3u(8) + u(9) + 3u(10)
+               + 4u(14) + u(16) + u(17) + u(18) + 2u(19) + u(20)
+
+d_19:  Phi_0:  t(2) + 3t(3) + t(5)
+       Phi_1:  u(4) + 4u(6) + 4u(7) + 4u(8) + u(9) + 4u(10) + 2u(11) + 2u(12) + 2u(13)
+               + 4u(14) + 2u(15) + u(19) + 4u(21) + 4u(22) + 4u(23) + 3u(24) + 4u(25)
+
+d_25:  Phi_0:  none
+       Phi_1:  rho_r = 4u(5r-6) + u(5r-4) + u(5r-3) + u(5r-2) + 2u(5r-1) + u(5r),  1 <= r <= 7,
+```
+
+where in rho_r the terms with m <= 0 or m >= 34 are dropped (so
+rho_1 = u(1) + u(2) + u(3) + 2u(4) + u(5) and rho_7 = 4u(29) + u(31) + u(32) +
+u(33)); the test lists the seven forms in echelon form. Let
+
+```
+Lambda^(i)_n = { f in V^(i)_n : phi(f) = 0 (mod 5) for every phi in Phi_i }.
+```
+
+The forms are not a choice (`test_conditions_are_forced`):
+
+- d_15 and d_19: the 17 (21) deviant rows of the U^(0) step, read modulo 5 as
+  forms in t, are multiples of Phi_0, some of them zero; so Phi_0 is exactly
+  what the integrality of U^(0)(g)/5 requires. Pulling Phi_0 back through
+  U^(1) gives Phi_1 (d_15) or 4 Phi_1 (d_19), the same at every n. Pulling
+  Phi_1 back through U^(0) gives nothing new.
+- d_25: the seven deviant rows of the U^(1) step are rho_1, ..., rho_7 modulo 5,
+  at every n (`test_d25_conditions_closed_form`), and the U^(0) step pulls back
+  nothing.
+- d_1: the same procedure gives Omega on V^(1) and nothing on V^(0).
+
+A condition on one space only, as in Section 1, does not work for d_15 and d_19:
+without Phi_1 the U^(1) step fails to preserve Phi_0 (`test_negative_controls`).
+
+### 3.6 Periodicity in n
+
+**Lemma C_k.** For i in {0, 1}, m >= 0, n >= 1 and r >= 0,
+
+```
+c_i(m, n, r) = [x^r] (T_m - 5n T_(m+1))   (mod 25),   T_m = z^(kappa_i) U^(i)(x^m) in Z[x].
+```
+
+In particular c_i(m, n, r) mod 5 does not depend on n, and c_i(m, n, r) mod 25
+depends only on n mod 5.
+
+*Proof.* T_m is in Z[x] for m <= 4 by the fundamental relations, and for m >= 5
+by (R_m), which holds for n = 0 as well (it is the modular equation times
+x^(m-5)). In Z[[q]] = Z[[x]], z^(-n) = (1 + 5x)^(-n) = 1 - 5nx (mod 25) and
+z^(5n) = 1 (mod 25). U^(i) maps Z[[q]] to itself (A_k is in Z[[q]]) and is
+Z-linear, so it maps 25 Z[[q]] into itself, and
+z^(kappa_i) U^(i)(x^m z^(-n)) = T_m - 5n T_(m+1) (mod 25). Multiplying by
+z^(5n) = 1 (mod 25) gives the claim. [] (`test_period_identity`,
+`test_period_on_the_data_used`.)
+
+This is sharper than Lemma C of Section 1 (period 5, not 25, modulo 25) and
+does not use the recurrence (R_n).
+
+### 3.7 Propositions D_k, E_k, F_k
+
+**Proposition D_k (U^(1) step).** For every n >= 1, if f is in Lambda^(1)_n,
+then U^(1)(f) / 5^(g_1) is in V^(0)_(5n).
+
+**Proposition E_k (U^(0) step).** For every n >= 1, if g is in Lambda^(0)_n,
+then U^(0)(g) / 5^(g_0) is in V^(1)_(5n+k+1).
+
+**Proposition F_k (the conditions are kept).** In D_k and E_k, the images lie
+in Lambda^(0)_(5n) and Lambda^(1)_(5n+k+1).
+
+For d_15 and d_19, D_k needs no condition on f (there are no deviants in the
+U^(1) step), and for d_25, E_k needs none. Unlike Proposition D of Section 1,
+no condition on n mod 5 is needed.
+
+*Proof.* Fix the step i, j = 1 - i, n >= 1, and f in Lambda^(i)_n with
+coordinates u. The image has no constant term, since r_i(m) >= 1 for m >= 1.
+By Lemma B_k its coordinates t(r) are integers except possibly in the deviant
+rows R_i of the table, where 5t(r) is. What has to be shown is:
+
+- (I) for r in R_i, `sum_m 5E_i(m, r) u(m) = 0 (mod 5)`;
+- (II) for phi in Phi_j, `phi(t) = (1/5) sum_m psi_phi(m) u(m) = 0 (mod 5)`, with
+  `psi_phi(m) = sum_r phi(r) 5E_i(m, r)`.
+
+*Row-span criterion.* In coordinates, Lambda^(i)_n is the set of finitely
+supported integer vectors u with Phi_i(u) = 0 (mod 5); it contains 5e_m for
+every m. So, for an integer form l with finitely many entries nonzero mod 5,
+l(u) = 0 (mod 5) on Lambda^(i)_n if and only if l mod 5 lies in the F_5-row
+span of Phi_i (Lambda^(i)_n mod 5 is the kernel of Phi_i over F_5). Hence (I)
+holds if and only if each row (5E_i(m, r) mod 5)_m, r in R_i, is in that span,
+and (II) holds if and only if psi_phi = 0 (mod 5) (test on 5e_m) and
+psi_phi / 5 mod 5 is in that span.
+
+*Finitely many entries.* Rows: only r in R_i and in the supports of Phi_j
+occur, and on all of them theta_j(r) = 0 (`test_rows_and_columns`), so
+5E_i(m, r) = 5^(1 + theta_i(m) - g_i) c_i(m, n, r), with exponent >= 0.
+Columns: if theta_i(m) - g_i >= 1, then 5E_i(m, r) = 0 (mod 25) on these rows,
+and column m affects neither (I) nor (II). This holds for m > M_i, with
+
+| | M_1 (U^(1) step) | M_0 (U^(0) step) |
+|---|---|---|
+| d_15 | 22 | 6 |
+| d_19 | 27 | 7 |
+| d_25 | 34 | 9 |
+
+and the forms Phi_i are supported on m <= M_i. Values of n: (I) and (II) use
+5E_i modulo 25, that is c_i(m, n, r) modulo 25 or modulo 5, which by Lemma C_k
+depend only on n mod 5.
+
+So D_k, E_k and F_k for all n >= 1 amount to F_5 rank conditions on the
+matrices (5E_i(m, r) mod 25), m <= M_i, at n = 1, ..., 5.
+`test_propositions_DEF` computes these matrices exactly and finds that all the
+conditions hold. []
+
+Two further checks are not part of the proof. `test_basis_images` applies
+U^(1) and U^(0) to a basis of Lambda^(i) on m <= 40 at n = 1 and 5, and checks
+every row of each image. `test_negative_controls` confirms that the check fails
+without Phi_0 (at the U^(0) step for d_15 and d_19), without Phi_1 (at the
+U^(1) step), and with one coefficient of Phi_1 changed.
+
+### 3.8 Conclusion
+
+L_1 = U^(0)(1) = z^(-(k+1)) T_0(x), so L_1 / 5^e(1) is in Lambda^(1)_(k+1):
+its coordinates [x^m] T_0 / 5^(e(1) + theta_1(m)) are integers for every m (T_0
+has degree 93, 117, 153), they satisfy Phi_1, and 5^e(1) is the exact power
+(`test_base_case`). Let psi(1) = k + 1, psi(2b) = 5 psi(2b-1) and
+psi(2b+1) = 5 psi(2b) + k + 1, so that psi(2b-1) = (k+1)(5^(2b) - 1)/24 and
+L_a has denominator z^psi(a). Since e(a + 1) = e(a) + g_(a mod 2) (for d_15 and
+d_19 the exponent goes up at the U^(0) step, for d_25 at the U^(1) step),
+Propositions D_k, E_k and F_k give by induction
+
+```
+L_(2b-1) / 5^e(2b-1) in Lambda^(1)_(psi(2b-1)),     L_(2b) / 5^e(2b) in Lambda^(0)_(psi(2b)).
+```
+
+So `L_a = 5^e(a) z^(-psi(a)) P_a(x)` with P_a in Z[x]. Since z and the
+prefactor of L_a are units of Z[[q]], `d_k(5^a N - s_a) = 0 mod 5^e(a)` for all
+N, which is Theorems 3, 4 and 5. (`test_conclusion_L2` checks the case a = 2
+directly.)
+
+## 4. Candidates
 
 Other candidates from the same numerical scan, with only first-power
 congruences in the literature found: d_2 and d_11 modulo powers of 11, and d_3
