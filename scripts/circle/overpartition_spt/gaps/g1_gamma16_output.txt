@@ -1,0 +1,2 @@
+(a) gbar(gt)/(chi(g)(ct+d)^{3/2} gbar(t)) - 1, several g in Gamma_0(16): max 6.4e-29
+(b) S(1,-D,c,chi) = kappa sqrt(c) S_D(c) for 16|c<=384, n in {1..7,10,13,20}: kappa = (0.4999999999999996+0.5000000000000007j), max err 1.8e-12

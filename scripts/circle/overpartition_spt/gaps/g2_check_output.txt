@@ -1,0 +1,8 @@
+1. H(4n) = 2H(n) + r3(n)/12 for 0<=n<=5000: TRUE
+2. fbar(-q) = -16 sum H(n)q^n - theta^3/3 to q^2000: True
+3. (h0,h1)(-1/t) = e^{i pi/4} t^{3/2} 2^{-1/2} [[1,1],[1,-1]] (h0,h1)(t): max err 4.73e-42;  h1(t+1) = -i h1(t): 2.27e-42
+4. Hhat(-1/4t) = (-2it)^{3/2}(-Hhat - theta^3/24): max err 3.59e-42;  Phi(-1/4t) = -(-2it)^{3/2}Phi(t): max err 6.03e-41
+5. hhat_0 = 2 Hhat + theta^3/12 (as functions): max err 1.01e-41
+   value at the W4-fixed point t=i/2: Hhat(i/2) + theta(i/2)^3/48 = (1.08e-42 + 0.0j)
+6. Pbar(Ut) = e^{i pi/4}(2t+1)^{-1/2}Pbar(t): 2.57e-41;  fhat(Ut) = e^{i pi/4}(2t+1)^{3/2}fhat(t): 4.3e-41;  fhat(t) = Phi(t+1/2): 6.89e-41
+7. hbar|W16 = sqrt8 gbar: max err 9.62e-41;  fhat|W16 = 16 sqrt2 (sum H(8n-1)q^{8n-1} + N_H2): max rel err 2.27e-39

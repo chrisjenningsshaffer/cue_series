@@ -1,0 +1,12 @@
+(A) Shintani(S) vs (2.2): max diff 0.00e+00
+(A) rho(T^u g T^v) = rho(T)^u rho(g) rho(T)^v: max diff 5.51e-14
+(A) (ST)^3 = S^2: max diff 2.12e-15; S^2 e_h = c e_{-h} with c = (1.1277219526310682e-15+0.9999999999999999j)
+(B) V = <e0-e4, e1+e7, e3+e5> invariant under rho(S), rho(T): residual 1.05e-15
+    rho(T) on V (columns = images of v0, v1, v3): [[(1+0j), 0j, 0j], [0j, (0.92388-0.382683j), 0j], [0j, 0j, (-0.92388+0.382683j)]]
+    rho(S) on V (columns = images of v0, v1, v3): [[-0j, (0.5+0.5j), (0.5+0.5j)], [(0.5+0.5j), (0.353553+0.353553j), (-0.353553-0.353553j)], [(0.5+0.5j), (-0.353553-0.353553j), (0.353553+0.353553j)]]
+(C) Thm 2: X_n(c) = kappa sqrt(c) S_n(c) (c odd), 0 (c even); kappa = (1.414213562373095+3.384067513830002e-16j)
+    n in {1..7,11,12,23,30}, c <= 40: max |X - kappa sqrt c S_n(c)| (odd c) = 4.91e-12, max |X| (even c) = 4.08e-12, max |Im S_{al,be}| = 2.47e-12
+(D) Thm 3: Y_n(c) = kappa' sqrt(c) S_D(16c); kappa' = (0.3535533905932737+2.4027597271526433e-16j)
+    n in {1,...,6,10,12}, c <= 30: max |Y - kappa' sqrt c S_D(16c)| = 3.31e-12, max |Im S| = 3.31e+00
+    (index-compatible components other than be = +-r: max |S| = 0.00e+00)
+(F) S_{1,be} = S_{7,-be}: 2.0e-12;  c odd: S_{1,0} = -S_{1,4} = (sqrt2/4) sqrt(c) S_n(c): 1.2e-12;  c even: S_{1,0} = S_{1,4}: 1.1e-12

@@ -663,6 +663,11 @@ Modular combinations of rank-two Nahm sums for the family
 `A_g = [[8g, 4g-1],[4g-1, 2g]]`, including one of Storzer's open matrices, are proved
 in [NAHM_FAMILY.md](NAHM_FAMILY.md), checked by `tests/test_nahm_family.py`.
 
+Exact circle-method formulas for Cesana's false theta quotients at every `N`
+(including her excluded family `N = 6M^2`, and so the rank `N(m,n)` at fixed
+`m`), and for the overpartition spt functions, are in
+[CIRCLE_METHOD.md](CIRCLE_METHOD.md), checked by `tests/test_circle_method.py`.
+
 A corrected lower bound for the orders of Zwegers' mu~ at cusps (fixing
 Prop. 5.1 of arXiv:1601.06674 when `|{u} - {w}| > 1/2`) is in
 [MOCK_CUSP_ORDERS.md](MOCK_CUSP_ORDERS.md), checked in `tests/test_mock_cusp_orders.py`.
