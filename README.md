@@ -646,6 +646,10 @@ New congruence families proved with these tools,
 [LOCALIZATION_CONGRUENCES.md](LOCALIZATION_CONGRUENCES.md), with the tests that
 carry out their computations.
 
+A corrected lower bound for the orders of Zwegers' mu~ at cusps (fixing
+Prop. 5.1 of arXiv:1601.06674 when `|{u} - {w}| > 1/2`) is in
+[MOCK_CUSP_ORDERS.md](MOCK_CUSP_ORDERS.md), checked in `tests/test_mock_cusp_orders.py`.
+
 ## Partitions
 
 ```python
