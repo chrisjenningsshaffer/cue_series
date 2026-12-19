@@ -646,6 +646,10 @@ New congruence families proved with these tools,
 [LOCALIZATION_CONGRUENCES.md](LOCALIZATION_CONGRUENCES.md), with the tests that
 carry out their computations.
 
+The classes of the 5- and 7-dissections of the spt function that are modular
+forms (5n+1, 5n+2, 7n+1, 7n+3, 7n+4) have proved product formulas in
+[SPT_DISSECTIONS.md](SPT_DISSECTIONS.md), checked in `tests/test_spt_dissections.py`.
+
 A corrected lower bound for the orders of Zwegers' mu~ at cusps (fixing
 Prop. 5.1 of arXiv:1601.06674 when `|{u} - {w}| > 1/2`) is in
 [MOCK_CUSP_ORDERS.md](MOCK_CUSP_ORDERS.md), checked in `tests/test_mock_cusp_orders.py`.
