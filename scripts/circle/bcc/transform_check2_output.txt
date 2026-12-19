@@ -1,0 +1,22 @@
+(b') odd k, h' even: C^odd from two z values
+   h/k=1/3, h'=2: |C1-C2| = 1.45e-25,  |C| = 2.0,  arg(C/omega_hk)/(2pi) = -0.5
+   h/k=2/5, h'=2: |C1-C2| = 3.12e-25,  |C| = 2.0,  arg(C/omega_hk)/(2pi) = 0.4
+   h/k=3/7, h'=2: |C1-C2| = 4.37e-25,  |C| = 2.0,  arg(C/omega_hk)/(2pi) = 0.3571428571
+   h/k=4/9, h'=2: |C1-C2| = 1.56e-25,  |C| = 2.0,  arg(C/omega_hk)/(2pi) = 0.3333333333
+   h/k=2/11, h'=16: |C1-C2| = 7.4e-25,  |C| = 2.0,  arg(C/omega_hk)/(2pi) = 0.04545454545
+
+(c) xi((h+iz)/k) / (C_xi z^{1/2} e^{pi b/(kz)})  and  g2 / (C_g2 e^{pi b'/(kz)} e^{-pi z/(12k)}) at z = 0.1(1+0.5i)/k
+   h/k=0/1: b=1/16, xi ratio = (0.99999651 - 2.3656729e-26j);  b'=-5/48, g2 ratio = (0.99999651 - 2.9118909e-25j)
+   h/k=1/2: b=1/4, xi ratio = (1.0 - 1.7643512e-17j);  b'=1/3, g2 ratio = (1.0 - 9.8576725e-17j)
+   h/k=1/3: b=1/16, xi ratio = (1.0000017 + 3.0201376e-6j);  b'=-5/48, g2 ratio = (1.0000017 + 3.0201587e-6j)
+   h/k=1/4: b=0, xi ratio = (1.0 + 3.8117082e-17j);  b'=1/12, g2 ratio = (1.0 + 2.6448668e-17j)
+   h/k=3/4: b=0, xi ratio = (1.0 + 1.7938039e-16j);  b'=1/12, g2 ratio = (1.0 + 1.8598331e-16j)
+   h/k=1/6: b=1/4, xi ratio = (1.0 + 5.086105e-20j);  b'=1/3, g2 ratio = (1.0 - 2.8319089e-16j)
+   h/k=2/5: b=1/16, xi ratio = (1.0000028 + 2.04982e-6j);  b'=-5/48, g2 ratio = (1.0000028 + 2.0498431e-6j)
+   h/k=3/8: b=0, xi ratio = (1.0 + 7.8504622e-17j);  b'=1/12, g2 ratio = (1.0 - 3.9212546e-17j)
+   h/k=5/12: b=0, xi ratio = (1.0 - 2.0236968e-16j);  b'=1/12, g2 ratio = (1.0 - 2.4664389e-16j)
+
+(d) k = 2 mod 4, k < 400: max |C_xi C_f + C_g2| = 2.91e-11;  Dedekind identity max error = 7.60e-14 (8151 pairs)
+    4 | k, k < 400: set of |D_hk| = {2.0}
+
+run time 9.3 s

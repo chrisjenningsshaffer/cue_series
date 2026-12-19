@@ -1,0 +1,6 @@
+(R) Rademacher's formula with random integer lifts H, H' (K <= 60): 4408 tests, max error 1.8e-15
+(F) CRT factorisation with the predicted beta_M: 449 (k, multiplier) pairs, 6 <= k <= 240, k0>1, k1>1; max deviation from constancy on classes mod k0 = 1.4e-11 (at (232, 'C_xi*C_f'))
+    k0 = 1 (gcd(k,6)=1): beta_M reproduces Lemma B (-7, 5, 29 times inv96): True
+(B) 34653 twisted sums (k <= 100, k0 > 1, all twists B, n in {1,2,7}): max |sum| / (2 k0^(1/2) tau gcd^(1/2) k^(1/2)) = 0.3132 at (3, 'C_xi*C_odd', 1, 2)
+
+run time 2.0 s

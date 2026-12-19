@@ -1,6 +1,6 @@
 # Exact formulas by the circle method
 
-This folder records two exact-formula results for coefficients of mock and
+This folder records three exact-formula results for coefficients of mock and
 mixed false modular forms, obtained by the Hardy–Ramanujan–Rademacher circle
 method and its extensions. Each was checked by an independent referee, whose
 report is committed beside it. The headline claims below follow the referees'
@@ -12,10 +12,11 @@ verdicts, including where they found the significance modest.
 | [circle_method/cesana_family.md](circle_method/cesana_family.md) | Cesana's formula on the whole excluded family N = 6M², and for every N ≥ 2 |
 | [circle_method/overpartition_spt.md](circle_method/overpartition_spt.md) | exact formulas for the overpartition spt functions and M2spt |
 | [circle_method/overpartition_spt_gaps.md](circle_method/overpartition_spt_gaps.md) | closing the two gaps (G1), (G2) in the proof of Theorems 2–3 |
-| `circle_method/referee_*.md` | the four referee reports |
+| [circle_method/bcc.md](circle_method/bcc.md), [circle_method/bcc_gaps.md](circle_method/bcc_gaps.md) | asymptotic and exact formula for the Bringmann–Cossaboom–Craig function P̄(q²)φ(q) |
+| `circle_method/referee_*.md` | the referee reports (for the BCC result, a summary of three rounds) |
 | [circle_method/survey.md](circle_method/survey.md), [circle_method/notes.md](circle_method/notes.md) | literature survey of circle-method results for mock forms, and background notes |
 | `scripts/circle/` | the scripts behind every numerical claim |
-| `tests/test_circle_method.py` | runs the fast checks (about 30 s) |
+| `tests/test_circle_method.py` | runs the fast checks (about 90 s) |
 
 The write-ups call each other by their working names: "RESULTS" is the main
 write-up of each project (`rank_exact_N6.md`, `cesana_family.md`,
@@ -143,3 +144,58 @@ Numerical checks: Theorem 1 holds in exact arithmetic for n ≤ 1000. Theorems
   was not checked.
 - Ahlgren–Bringmann–Lovejoy 2011: ḡ(8τ) should be ḡ(τ) in the M2spt identity.
   This is a harmless typo, confirmed in the published PDF.
+
+## 3. An overpartition parity function of Bringmann–Cossaboom–Craig
+
+Bringmann–Cossaboom–Craig (arXiv:2507.16769; Can. Math. Bull. 69 (2026)),
+Thm 1.2(1), show that their modified overpartition parity function has
+generating function
+
+```
+F(q) = P̄(q²) φ(q) = Σ c(n) q^n,   P̄(q) = (−q;q)_∞/(q;q)_∞,   φ(q) = Σ q^(n²)/(−q²;q²)_n,
+```
+
+with φ Ramanujan's third-order mock theta function. F is a weight-0 mixed mock
+modular form. The published version of their paper asks for the asymptotics
+of these functions (§5, Question (1)).
+
+**Theorem A** (proved; `bcc.md`).
+
+```
+c(n) = (3 + (−1)^n)/(12n) · e^(π√(n/2)) · (1 + O(n^(−1/2))).
+```
+
+Only the cusps q = ±1 contribute to the leading term, and the ratio 2 : 1
+between even and odd n comes from φ(1⁻) = 2 and φ(−1⁺) = 2/3. Corollary C
+gives the full asymptotic expansion. It is checked against exact c(n) up to
+n = 6000.
+
+**Theorem B** (proved, modulo published results; `bcc.md`, `bcc_gaps.md`).
+c(n) is a single, absolutely convergent Rademacher-type series with three
+families of terms: odd k, k ≡ 2 mod 4, and 4 | k. The 4 | k terms are pure
+I-Bessel terms that come from the singularities of φ at q = ±i. The cited
+inputs are:
+- Andrews' 1966 transformation laws for the third-order mock theta functions;
+- Rademacher's formula for the eta multiplier;
+- Weil's bound and Estermann's device;
+- Bringmann–Mahlburg's Mordell-integral bounds.
+
+New here are a cancellation of spurious principal parts at k ≡ 2 mod 4 and a
+CRT lemma that reduces every Kloosterman sum to a classical one, giving
+twisted Weil bounds for all k. At K = 50 the partial sums round to c(n) for
+every n ≤ 500. At n = 2000, where c(n) ≈ 10³⁹, the error at K = 320 is below
+0.002.
+
+**How much this adds (from the referee).**
+- The result is new but routine: it applies the Bridges–Bringmann / Mauth /
+  Rausch extension of the circle method. Mauth's lower 1-run overpartition
+  function is F(q)(−q;q)_∞.
+- *The trivial formula.* c(n) = Σ p̄(m) a_φ(n−2m) is already an exact formula,
+  from Zuckerman's series for p̄ and the known formula for the coefficients of
+  φ. But it is a double sum, and the formula for a_φ converges only
+  conditionally. Theorem B's real advantages are absolute convergence and the
+  asymptotics.
+- BCC's printed Thm 1.2(2)–(4) disagree with brute-force counts under their own
+  definitions; see `bcc.md` §6. Our classification of those families is
+  numerical only.
+

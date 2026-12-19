@@ -1,0 +1,9 @@
+(K1) gcd(k,6)=1, 5<=k<160, n in {1,2,3,10,37,100}, all nu: 25272 sums, failures of K = +-S(A,B;k): 0
+
+(K2) general k: R = |K|/|S(A1,B1;k1)| (when S != 0); max R/k0 and max |K|/(k0^{1/2} tau(k) gcd^{1/2} k^{1/2})
+   15150 sums (k <= 120 with k0 > 1): max R/k0 = 0.9239;  max |K|/bound = 0.3132;  cases S=0 but K!=0: 0
+
+max_{nu} |K_k(nu,n)| / k^{1/2}  (n = 7) for selected k (shows square-root cancellation):
+   k=97:1.77, k=101:1.87, k=125:2.00, k=127:1.95, k=169:2.00, k=211:1.99, k=243:1.15, k=250:1.00, k=256:0.66, k=289:2.00, k=302:0.96, k=331:1.97, k=384:0.01, k=401:1.96, k=486:0.58, k=500:0.00
+
+run time 1.9 s

@@ -5,6 +5,7 @@ behind the results. Some of them write output files next to themselves, so each
 test runs on a copy of the scripts in a temporary directory.
 """
 
+import os
 import re
 import shutil
 import subprocess
@@ -88,3 +89,49 @@ def test_g2_modularity(scripts):
     errors = floats_after(out, "err")
     assert len(errors) >= 4
     assert max(errors) < 1e-35
+
+
+def test_bcc_identities(scripts):
+    out = run(scripts, "bcc/data.py")
+    assert "False" not in out
+    assert out.count(": True") >= 4
+
+
+def test_bcc_odd_k_law_and_lemma4(scripts):
+    out = run(scripts, "bcc/transform_check2.py")
+    (c,) = floats_after(out, "max |C_xi C_f + C_g2| =")
+    (d,) = floats_after(out, "Dedekind identity max error =")
+    assert c < 1e-9 and d < 1e-12
+
+
+def test_bcc_kloosterman(scripts):
+    out = run(scripts, "bcc/kloosterman_check.py")
+    assert "failures of K = +-S(A,B;k): 0" in out
+    ratio = float(re.search(r"max \|K\|/bound = ([\d.]+)", out).group(1))
+    assert ratio < 1
+
+
+def test_bcc_crt_lemma(scripts):
+    out = run(scripts, "bcc/crt_check.py")
+    assert "reproduces Lemma B (-7, 5, 29 times inv96): True" in out
+    (lifts,) = floats_after(out, "tests, max error")
+    (factor,) = floats_after(out, "max deviation from constancy on classes mod k0 =")
+    assert lifts < 1e-12 and factor < 1e-9
+    ratio = float(re.search(r"k\^\(1/2\)\) = ([\d.]+)", out).group(1))
+    assert ratio < 1
+
+
+def test_bcc_exact_formula_small(scripts):
+    path = scripts / "bcc" / "exact_formula.py"
+    env = dict(os.environ, NALL="30", KA="10", NOCONV="1")
+    out = subprocess.run(
+        [sys.executable, path.name],
+        cwd=path.parent,
+        capture_output=True,
+        text=True,
+        timeout=600,
+        env=env,
+    )
+    assert out.returncode == 0, out.stderr[-2000:]
+    assert "all 1 <= n <= 30" in out.stdout
+    assert "all round correctly: True" in out.stdout
