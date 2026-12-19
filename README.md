@@ -659,6 +659,10 @@ A proof that the tail of the colored Jones polynomial of the knot 8_5 is not
 modular, with its full asymptotic expansion and results for a pretzel family, is
 in [KNOT_TAILS.md](KNOT_TAILS.md), certified by `tests/test_knot_tails.py`.
 
+Modular combinations of rank-two Nahm sums for the family
+`A_g = [[8g, 4g-1],[4g-1, 2g]]`, including one of Storzer's open matrices, are proved
+in [NAHM_FAMILY.md](NAHM_FAMILY.md), checked by `tests/test_nahm_family.py`.
+
 A corrected lower bound for the orders of Zwegers' mu~ at cusps (fixing
 Prop. 5.1 of arXiv:1601.06674 when `|{u} - {w}| > 1/2`) is in
 [MOCK_CUSP_ORDERS.md](MOCK_CUSP_ORDERS.md), checked in `tests/test_mock_cusp_orders.py`.
