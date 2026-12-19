@@ -654,6 +654,10 @@ A list of mathematical typos in the author's arXiv articles, found and checked
 with this library, is in
 [THE_MANY_ERRORS_OF_JENNINGS_SHAFFER.md](THE_MANY_ERRORS_OF_JENNINGS_SHAFFER.md).
 
+A proof that the tail of the colored Jones polynomial of the knot 8_5 is not
+modular, with its full asymptotic expansion and results for a pretzel family, is
+in [KNOT_TAILS.md](KNOT_TAILS.md), certified by `tests/test_knot_tails.py`.
+
 A corrected lower bound for the orders of Zwegers' mu~ at cusps (fixing
 Prop. 5.1 of arXiv:1601.06674 when `|{u} - {w}| > 1/2`) is in
 [MOCK_CUSP_ORDERS.md](MOCK_CUSP_ORDERS.md), checked in `tests/test_mock_cusp_orders.py`.
