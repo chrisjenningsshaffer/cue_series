@@ -1,6 +1,6 @@
 """Proofs of the mock classes of the 5- and 7-dissections of
 a(n) = 12 spt(n) + (24n-1) p(n), and of the modular classes of the 13-dissection
-(SPT_DISSECTIONS.md, "Mock classes").
+(SPT_DISSECTIONS.md, "Mock classes"), and the mock classes of the 13-dissection.
 
 The scripts in scripts/spt_mock/ carry out the proofs: Hickerson-Mortenson
 reduction of the double-pole Appell sums, the theta identities that cancel their
@@ -56,3 +56,23 @@ def test_l13_modular_classes():
     lines = [ln for ln in out.splitlines() if ln.startswith("{")]
     assert len(lines) == 6
     assert all("'proved': True" in ln for ln in lines)
+
+
+def test_l13_mock_class_equations():
+    """Classes 13n + k, k = 0, 1, 4, 8, 11, 12: the six class equations hold, and the
+    normal form of each equation's Appell part matches its definition."""
+    out = run("l13m_checks.py")
+    lines = [ln for ln in out.splitlines() if ln.startswith("t = ")]
+    assert len(lines) == 6
+    assert all(ln.count("True") == 2 for ln in lines)
+
+
+@pytest.mark.slow
+def test_l13_mock_classes():
+    """The full proof on Gamma_H(507), H = {d = 1 mod 39} (about 9 minutes)."""
+    out = run("l13m_prove.py")
+    euler = next(ln for ln in out.splitlines() if ln.startswith("Euler 13-dissection"))
+    assert euler.count("(True,") == 7 and "False" not in euler
+    records = [ln for ln in out.splitlines() if ln.startswith("{")]
+    assert len(records) == 6
+    assert all('"proved": true' in ln for ln in records)

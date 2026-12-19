@@ -81,7 +81,9 @@ products, listed in `scripts/spt_mock/identities7.txt`. For `l = 13` the six
 modular classes satisfy `N_k G_k W_k = (polynomial in the weight-1 Eisenstein
 series E(q^r; q^13))`, with explicit generalized eta quotients `W_k`
 (`scripts/spt_mock/l13_integral.json`); these formulas are not pretty, as one
-expects in genus 2. The 13-dissection's mock classes are not done.
+expects in genus 2. The mock classes of the 13-dissection are proved too; see
+the section below. Every class of the 5-, 7- and 13-dissections now has a proved
+formula (13n+6 is Garvan's special class).
 
 **Proof of the mock classes.** Andrews' identity
 `(q;q)_oo sum a(n) q^n = 12 D(q) + 36 sigma(q) - 1` and Euler's pentagonal
@@ -108,3 +110,49 @@ series to O(q^200). Details: [spt_dissections/mock_classes_proof.md](spt_dissect
 and [spt_dissections/referee_report.md](spt_dissections/referee_report.md);
 tests in `tests/test_spt_mock_classes.py` (the `l = 7` proof takes about 9 minutes
 and is marked slow).
+
+## The mock classes of the 13-dissection
+
+For `k = 0, 1, 4, 8, 11, 12`,
+
+```
+G_k(q) = (lambda_1 q^(s_1) A_{b_1,c_1} + lambda_2 q^(s_2) A_{b_2,c_2}) / (q^13;q^13)_oo
+         + q^(-s0_k) P_k(e_1, ..., e_6) / (416 W_k),
+```
+
+where `e_r = 26 E(q^r; q^13)` are weight-1 Eisenstein series, `P_k` is an integer
+polynomial of degree 8 (about 140 terms, coefficients at most 97), and `W_k` is a
+generalized eta quotient; the data are in `scripts/spt_mock/l13m_integral.json`. The Appell parts are
+
+| k | Appell part |
+|---|---|
+| 0 | 12 A_{0,2} + 300 q^2 A_{13,2} |
+| 1 | q^4 (102 A_{13,8} - 210 A_{13,5}) |
+| 4 | q^4 (174 A_{13,6} - 138 A_{13,7}) |
+| 8 | q^3 (246 A_{13,4} - 66 A_{13,9}) |
+| 11 | -84 q^-1 A_{0,1} - 228 A_{13,1} |
+| 12 | q^2 (30 A_{13,10} - 282 A_{13,3}) |
+
+They sit at `c = +-2 c_0 (mod 13)` rather than `+-c_0` as for `l = 5, 7`: the
+level-3 splitting contributes `36 c^2` to the shadow, and `36 = 1` mod 5 and 7 but
+not mod 13.
+
+**Proof.** Euler's pentagonal 13-dissection (seven theta identities on
+Gamma_1(39)) and Andrews' identity give class equations for `t = 1, 3, 4, 9, 10, 12`;
+these avoid Garvan's class 13n+6, so no `E_2` terms appear, and the 6 x 6 system in
+the mock classes has determinant `-2q^2 + O(q^3)`. The reduction and cancellation
+work as for `l = 5, 7`, with canonical point `z_0 = q^13` in base `q^39`. The
+valence step runs on Gamma_H(507), `H = {d = 1 mod 39}`, of index 8736 (39 times
+smaller than Gamma_1(1014)): the weight-2 remainders vanish beyond bounds of
+7055 to 7485, with poles at the cusps counted.
+
+**Review.** An independent referee re-proved all 72 cancellation identities and
+the Euler dissection with separate code, recomputed Gamma_H(507) by coset
+enumeration (index, cusps, and that the generators generate it), checked every
+multiplier exactly and numerically, recomputed the valence bounds, and reran the
+proof; three wording fixes, no gaps. As for `l = 5, 7`, the reduction code is
+checked numerically (to 45 digits, including a non-degenerate bridge test) rather
+than re-derived. Details: [spt_dissections/mock_classes_13_proof.md](spt_dissections/mock_classes_13_proof.md)
+and [spt_dissections/referee_report_13.md](spt_dissections/referee_report_13.md).
+Tests: `tests/test_spt_mock_classes.py` (the class equations in seconds; the full
+proof, about 9 minutes, marked slow).

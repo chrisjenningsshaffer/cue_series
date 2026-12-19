@@ -1,0 +1,656 @@
+{
+ "1": {
+  "t": 1,
+  "appell_sums": 28,
+  "mock_coefficients": {
+   "('Dm', q^11, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 12"
+   ],
+   "('m', q^11, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 12"
+   ],
+   "('Dm', q^15, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^15, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('Dm', q^2, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^2, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('Dm', q^19, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 11"
+   ],
+   "('m', q^19, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 11"
+   ],
+   "('Dm', q^7, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^7, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('Dm', q^6, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^6, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('Dm', q^9, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^9, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('Dm', q^17, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 13"
+   ],
+   "('m', q^17, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 13"
+   ],
+   "('Dm', q^4, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^4, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ]
+  },
+  "mock_ok": true,
+  "remainder_terms": 772,
+  "distinct_eta_quotients": 31,
+  "weights_ok": true,
+  "multipliers_ok": true,
+  "index": 8736,
+  "cusps": 336,
+  "bound": "7476",
+  "need_orig": 7477,
+  "class_prec": 577,
+  "vanishes": true,
+  "proved": true,
+  "seconds": 65
+ },
+ "3": {
+  "t": 3,
+  "appell_sums": 30,
+  "mock_coefficients": {
+   "('Dm', q^15, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^15, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('Dm', q^11, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 13"
+   ],
+   "('m', q^11, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 13"
+   ],
+   "('Dm', q^2, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^2, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('Dm', q^16, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 10"
+   ],
+   "('m', q^16, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 10"
+   ],
+   "('Dm', q^10, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^10, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('Dm', q^3, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^3, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('Dm', q^8, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 11"
+   ],
+   "('m', q^8, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 11"
+   ],
+   "('Dm', q^18, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^18, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('Dm', q^5, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^5, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ]
+  },
+  "mock_ok": true,
+  "remainder_terms": 767,
+  "distinct_eta_quotients": 30,
+  "weights_ok": true,
+  "multipliers_ok": true,
+  "index": 8736,
+  "cusps": 336,
+  "bound": "7166",
+  "need_orig": 7167,
+  "class_prec": 553,
+  "vanishes": true,
+  "proved": true,
+  "seconds": 74
+ },
+ "4": {
+  "t": 4,
+  "appell_sums": 30,
+  "mock_coefficients": {
+   "('Dm', q^17, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 10"
+   ],
+   "('m', q^17, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 10"
+   ],
+   "('Dm', q^9, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^9, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('Dm', q^4, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^4, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('Dm', q^8, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 12"
+   ],
+   "('m', q^8, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 12"
+   ],
+   "('Dm', q^18, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^18, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('Dm', q^5, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^5, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('Dm', q^14, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 13"
+   ],
+   "('m', q^14, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 13"
+   ],
+   "('Dm', q^12, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^12, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('Dm', q^1, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^1, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ]
+  },
+  "mock_ok": true,
+  "remainder_terms": 770,
+  "distinct_eta_quotients": 30,
+  "weights_ok": true,
+  "multipliers_ok": true,
+  "index": 8736,
+  "cusps": 336,
+  "bound": "7466",
+  "need_orig": 7467,
+  "class_prec": 576,
+  "vanishes": true,
+  "proved": true,
+  "seconds": 67
+ },
+ "9": {
+  "t": 9,
+  "appell_sums": 28,
+  "mock_coefficients": {
+   "('Dm', q^14, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 11"
+   ],
+   "('m', q^14, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 11"
+   ],
+   "('Dm', q^12, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^12, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('Dm', q^1, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^1, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('Dm', q^19, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 13"
+   ],
+   "('m', q^19, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 13"
+   ],
+   "('Dm', q^6, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^6, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('Dm', q^7, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^7, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('Dm', q^8, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 10"
+   ],
+   "('m', q^8, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 10"
+   ],
+   "('Dm', q^18, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^18, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('Dm', q^5, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^5, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ]
+  },
+  "mock_ok": true,
+  "remainder_terms": 634,
+  "distinct_eta_quotients": 30,
+  "weights_ok": true,
+  "multipliers_ok": true,
+  "index": 8736,
+  "cusps": 336,
+  "bound": "7055",
+  "need_orig": 7056,
+  "class_prec": 544,
+  "vanishes": true,
+  "proved": true,
+  "seconds": 76
+ },
+ "10": {
+  "t": 10,
+  "appell_sums": 30,
+  "mock_coefficients": {
+   "('Dm', q^16, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 11"
+   ],
+   "('m', q^16, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 11"
+   ],
+   "('Dm', q^10, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^10, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('Dm', q^3, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^3, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('Dm', q^12, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^12, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('Dm', q^14, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 13"
+   ],
+   "('m', q^14, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 13"
+   ],
+   "('Dm', q^1, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^1, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('Dm', q^11, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 13"
+   ],
+   "('m', q^11, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 13"
+   ],
+   "('Dm', q^15, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^15, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('Dm', q^2, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^2, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ]
+  },
+  "mock_ok": true,
+  "remainder_terms": 770,
+  "distinct_eta_quotients": 31,
+  "weights_ok": true,
+  "multipliers_ok": true,
+  "index": 8736,
+  "cusps": 336,
+  "bound": "7485",
+  "need_orig": 7486,
+  "class_prec": 577,
+  "vanishes": true,
+  "proved": true,
+  "seconds": 71
+ },
+ "12": {
+  "t": 12,
+  "appell_sums": 28,
+  "mock_coefficients": {
+   "('Dm', q^19, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 11"
+   ],
+   "('m', q^19, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 11"
+   ],
+   "('Dm', q^6, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^6, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('Dm', q^7, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^7, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('Dm', q^9, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^9, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('Dm', q^17, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 12"
+   ],
+   "('m', q^17, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 12"
+   ],
+   "('Dm', q^4, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^4, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('Dm', q^16, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 11"
+   ],
+   "('m', q^16, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 11"
+   ],
+   "('Dm', q^10, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('m', q^10, q^39, q^13)": [
+    3,
+    true,
+    "valence formula on Gamma_1(39), bound 14"
+   ],
+   "('Dm', q^3, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ],
+   "('m', q^3, q^39, q^13)": [
+    0,
+    true,
+    ""
+   ]
+  },
+  "mock_ok": true,
+  "remainder_terms": 778,
+  "distinct_eta_quotients": 33,
+  "weights_ok": true,
+  "multipliers_ok": true,
+  "index": 8736,
+  "cusps": 336,
+  "bound": "7383",
+  "need_orig": 7384,
+  "class_prec": 569,
+  "vanishes": true,
+  "proved": true,
+  "seconds": 84
+ }
+}
