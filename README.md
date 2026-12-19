@@ -650,6 +650,26 @@ A corrected lower bound for the orders of Zwegers' mu~ at cusps (fixing
 Prop. 5.1 of arXiv:1601.06674 when `|{u} - {w}| > 1/2`) is in
 [MOCK_CUSP_ORDERS.md](MOCK_CUSP_ORDERS.md), checked in `tests/test_mock_cusp_orders.py`.
 
+## Mock theta functions
+
+`cue_series.mock` works with Appell-Lerch sums `m(x, q, z)`, Hecke-type double
+sums `f_{a,b,c}(x, y, q)` and theta products in the notation of Hickerson and
+Mortenson, and proves identities among them: it rewrites everything as
+canonical Appell-Lerch sums plus theta products, requires the Appell-Lerch sums
+to cancel, and proves the theta identities left over by the valence formula on
+Gamma_1(N). Ramanujan's identity for the third order `f(q)`:
+
+```python
+>>> from cue_series.mock import J, Mono, Term, appell_lerch, expand, jtheta, theta_const
+>>> rhs = [appell_lerch(Mono(-1, 1), Mono(1, 3), Mono(1, 1), theta_const(4)),
+...        Term(jtheta(Mono(1, 3), Mono(1, 6)) ** 2 / J(1))]
+>>> expand(rhs, 8)
+1 + q - 2*q^2 + 3*q^3 - 3*q^4 + 3*q^5 - 5*q^6 + 7*q^7 + O(q^8)
+```
+
+[MOCK_THETA.md](MOCK_THETA.md) describes the method and its proofs of six of
+the ten fifth order mock theta conjectures from Andrews' Hecke-type sums.
+
 ## Partitions
 
 ```python
