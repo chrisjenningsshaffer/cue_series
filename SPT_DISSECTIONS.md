@@ -64,5 +64,47 @@ derivatives, gives the corresponding formulas for `spt(ln + k)`.
    cusps. That bound is 17/5 and 16/5 for `l = 5`, and 7, 47/7, 53/7 for `l = 7`.
    The expansions vanish well beyond it, so `F = 0`.
 
-The mock classes need the completion of the double-pole Appell sums that carry
-their shadows. That is the next step, and it is not done here.
+## Mock classes, and the modular classes for l = 13
+
+Every class of the 5- and 7-dissections is now proved. With
+`G_k(q) = sum_n a(ln+k) q^n`, `Pi3 = (q^5;q^5)^10/(q;q)^7`, `R` as above and the
+double-pole Appell sums
+`A_{b,c}(q) = sum_m (-1)^m q^(l m(3m+1)/2 + bm) / (1 - q^(lm+c))^2`,
+
+```
+G_0 = Pi3 (-R^-9 + 909 q R^-4 + 1373 q^2 R - 273 q^3 R^6) + (114 q A_{5,1} - 6 q A_{5,4})/(q^5;q^5),
+G_3 = Pi3 (273 R^-6 + 1373 q R^-1 - 909 q^2 R^4 - q^3 R^9) + (-78 q A_{5,2} + 42 q A_{5,3})/(q^5;q^5).
+```
+
+For `l = 7` each mock class (7n, 7n+2, 7n+6) is two Appell sums plus nine
+products, listed in `scripts/spt_mock/identities7.txt`. For `l = 13` the six
+modular classes satisfy `N_k G_k W_k = (polynomial in the weight-1 Eisenstein
+series E(q^r; q^13))`, with explicit generalized eta quotients `W_k`
+(`scripts/spt_mock/l13_integral.json`); these formulas are not pretty, as one
+expects in genus 2. The 13-dissection's mock classes are not done.
+
+**Proof of the mock classes.** Andrews' identity
+`(q;q)_oo sum a(n) q^n = 12 D(q) + 36 sigma(q) - 1` and Euler's pentagonal
+dissection give one equation per residue class, tying the mock classes to the
+proved ones and to Appell sums; for `l = 7` the three equations in the three
+mock classes have determinant `-2q(q^7;q^7)^3`. Each `A_{b,c}` is
+`(1 + z d/dz)` of a level-3 Appell sum, which splits into Hickerson-Mortenson
+sums `m(x, q^(3l), z)` and their x-derivatives. Rewriting with HM's identities
+and their x-derivatives (identities of meromorphic functions) brings everything
+to canonical sums; the coefficient of each canonical sum is a theta identity
+proved by the valence formula, so the mock parts cancel. What remains is a
+weight-2 form on `Gamma_1(6 l^2)`, holomorphic on H (poles at cusps are allowed
+for, through the valence bound): it vanishes beyond the bounds 2525, 2520
+(`l = 5`, Gamma_1(150)) and about 12200 (`l = 7`, Gamma_1(294)).
+
+**Review.** An independent referee re-derived the class equations, the
+differentiated identities and the bounds, re-proved all 20 cancellation identities
+with separate code, checked the `l = 13` multipliers by a separate route, and
+reran the proofs: correct, with two wording fixes (made). The one part checked
+only numerically rather than independently re-derived is the symbolic
+rewriting code `scripts/spt_mock/dmock.py` (about 250 lines): each rule is a cited
+identity, the referee read it line by line, and its outputs match the defining
+series to O(q^200). Details: [spt_dissections/mock_classes_proof.md](spt_dissections/mock_classes_proof.md)
+and [spt_dissections/referee_report.md](spt_dissections/referee_report.md);
+tests in `tests/test_spt_mock_classes.py` (the `l = 7` proof takes about 9 minutes
+and is marked slow).

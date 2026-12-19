@@ -646,9 +646,10 @@ New congruence families proved with these tools,
 [LOCALIZATION_CONGRUENCES.md](LOCALIZATION_CONGRUENCES.md), with the tests that
 carry out their computations.
 
-The classes of the 5- and 7-dissections of the spt function that are modular
-forms (5n+1, 5n+2, 7n+1, 7n+3, 7n+4) have proved product formulas in
-[SPT_DISSECTIONS.md](SPT_DISSECTIONS.md), checked in `tests/test_spt_dissections.py`.
+Every class of the 5- and 7-dissections of the spt function, and the modular
+classes of its 13-dissection, has a proved formula in
+[SPT_DISSECTIONS.md](SPT_DISSECTIONS.md), checked in `tests/test_spt_dissections.py`
+and `tests/test_spt_mock_classes.py`.
 
 A list of mathematical typos in the author's arXiv articles, found and checked
 with this library, is in
