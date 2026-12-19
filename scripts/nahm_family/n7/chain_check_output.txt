@@ -1,0 +1,13 @@
+D1 == JS: OK  (to Q^600, i.e. q^300)
+D1 == indefinite (j,k) form with j≡k mod 4, sign (-1)^((k-j)/4), linear term k/2: OK  (to Q^600, i.e. q^300)
+JS == ((-Q;Q^2)+(Q;Q^2))/2: OK  (to Q^600, i.e. q^300)
+D1 == E1 (after inverting the half Bailey step and swapping sums): OK  (to Q^600, i.e. q^300)
+E1 == E2 (1phi1 symmetry): OK  (to Q^600, i.e. q^300)
+2*S2 == theta(Q)/(Q)_oo + (-Q;Q^2)_oo: OK  (to Q^600, i.e. q^300)
+D2a: P1 == 0: OK  (to Q^600, i.e. q^300)
+D2b: P3 == q^{-1/2}/(q;q^2)_oo: OK  (to Q^600, i.e. q^300)
+P(-Q) == P1 - P3: OK  (to Q^600, i.e. q^300)
+beta5 closed form (B2') OK for n<12 (series)
+P == F1 (after inverting the half Bailey step, a=q): OK  (to Q^600, i.e. q^300)
+F1 == F2 (1phi1 symmetry): OK  (to Q^600, i.e. q^300)
+ALL OK   time 14.1s

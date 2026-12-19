@@ -27,15 +27,15 @@ the proof here, the agent's numerically to `q^300`.
 The second line is the family agent's form. The equality of the two lines is a theta identity, proved by the valence
 formula on `Gamma_1(180)` with bound 624 (`theta6.py`).
 
-**Theorem (N = 7, reduced to two double-sum identities).**
+**Theorem (N = 7, proved).**
 
     (q)_oo F_7 = phi(-q^{1/7}) JS(q) + 2 q^{1/7} (q^{8/7};q^{8/7})_oo (-q, -q^{1/7}; q^{8/7})_oo / (q;q^2)_oo
                = [ (-q^{1/2};q)_oo phi(q^{1/14}) + (q^{1/2};q)_oo phi(-q^{1/14}) ] / 2,
 
 with `JS(q) = sum q^{2m^2}/(q)_{2m} = (-q^3,-q^5,q^8;q^8)_oo/(q^2;q^2)_oo` (Jackson-Slater, Slater (39)). The second
 equality is a theta identity proved by the valence formula on `Gamma_1(224)` with bound 1152 (`theta7.py`). The first
-equality is **proved conditionally** on two identities D1 and D2 (Section 5). Both are checked numerically
-(`verify7.py`), but I have no proof of them. This is the only gap in this file.
+equality reduces to two identities D1 and D2 (Section 5), which are proved in `proof_n7.md` (refereed in
+`referee_n7.md`).
 
 ## 1. Lemma 1 for gamma = 1/N
 
@@ -180,14 +180,11 @@ Class 1 is `l + floor(rho/2)` even, class 3 is odd. The remaining identities are
 Both are verified to `q^30` (`verify7.py`). With them, and with `T_0 - T_4 = phi(-q^{1/7})` and
 `2q^{1/16}T_3 = 2q^{1/7}(q^{8/7};q^{8/7})(-q,-q^{1/7};q^{8/7})`, the first line of the Theorem follows.
 
-**Why the method of [P3] stalls here.** The inner finite sums are not closed-form products, for example
-`sum_s (-1)^s q^{-s^2+s}[2L;L+2s]` and the `rho`-sums with `q^{(rho-rho^2)/4}` (`finite7.py`). So there is no Bailey
-pair with closed-form `beta`. By the `q -> 1/q` duality below, these are the duals of the `N = 1` (Andrews-van
-Ekeren-Heluani) sums. `scan7.py` found no linear shift that makes them close. That fits AvEH's need for computer
-algebra.
-
-Notably, D1 is the AvEH right-hand side `sum q^{2m^2}/(q)_{2m}`. Proving D1 and D2 (by a polynomial finitization
-plus a recurrence, as AvEH did, or by a Hecke-type argument) would finish `N = 7`.
+**Proof of D1 and D2.** See `proof_n7.md`. The inner finite sums, for example
+`sum_s (-1)^s q^{-s^2+s}[2L;L+2s]`, are not closed-form products (`finite7.py`), so the method of [P3] does not apply
+directly; these are the `q -> 1/q` duals of the `N = 1` (Andrews-van Ekeren-Heluani) sums. Inverting only a half step
+of Bailey's lemma instead reaches the closed-form pair (B1') used for `N = 5`, and the resulting double sum is evaluated
+in closed form.
 
 ## 6. Uniform structure
 

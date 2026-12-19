@@ -1,0 +1,15 @@
+(LA)  recurrence (1-q^(n+1-r))(1-q^(n+1+r)) S(n+1) = (1+q^(n+1/2)) S(n);  certificate R = w**2*x*(y - z)*(y*z - 1)/(z*(w**2*x - y))
+      symbolic check: True
+(LA') recurrence (1-q^(n+1-r))(1-q^(n+2+r)) S(n+1) = (1+q^(n+1)) S(n);  certificate R = q*x*(y - z)*(q*y*z - 1)/(z*(q*x - y))
+      symbolic check: True
+(G2)  recurrence S(n+2) + q^(-n-1) S(n) = 0 for n >= 1 (R has 1/(x-1)); initial values S(0)=1, S(1)=0, S(2)=-1/q checked directly below;  certificate R = -(-q + y**2)*(y - 1)*(q*x - 1)*(q*x + 1)/(q*(x - 1)*(q*x - y)*(q**2*x - y))
+      symbolic check: True
+(BS)  recurrence (1+q^(n+5/2)) V(n+2) = q^(-n-1/2)(1+q^(n+1/2)) V(n) for n >= 0, V(0)=1, V(1)=(1+q^(1/2))/(1+q^(3/2));
+      (G2), (BS): G = R*T is supported on 1 <= j <= n+2 (poles of R at j=n+1,n+2 cancel zeros of T; G(n,0)=0)
+      certificate R = -(y - 1)*(y + 1)*(w*y + 1)*(w**3*x - 1)*(w**3*x + 1)/((w**2*x - y)*(w**4*x - y))
+      symbolic check: True
+      closed forms of V(2m), V(2m+1) satisfy the recurrence (symbolic): True
+(B1') Bailey inversion: alpha_{2m} = (-1)^m q^(m^2)(q^m+q^-m), alpha_odd = 0  (symbolic): True
+(B2') Bailey inversion: alpha_r = (c_r + c_{-1-r})/(1-q) for r even and odd (symbolic): True True
+exact direct check of (LA), (LA'), (G2), (BS) for n < 9 (all r): True
+ALL SYMBOLIC CHECKS PASSED   time 596.2s

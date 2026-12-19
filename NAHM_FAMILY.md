@@ -34,10 +34,9 @@ Write t = q^(1/2), J_{a,m} = (q^a, q^(m-a), q^m; q^m)_oo and J_1 = (q;q)_oo.
 | 4 | sum_k q^(5k^2/4) / (q)_oo | proved |
 | 5 | an explicit sum of three theta products (Rogers' mod 14 and Rogers–Selberg identities) | proved |
 | 6 | (-t;t^2)_oo [J_{7,15} - q J_{2,15} + 2 q^(2/3) J_{3,15}] / J_1 | proved |
-| 7 | [(-t;t^2)_oo phi(q^(1/14)) + (t;t^2)_oo phi(-q^(1/14))] / (2 J_1) | reduced to two double-sum identities, verified to q^30 |
+| 7 | [(-t;t^2)_oo phi(q^(1/14)) + (t;t^2)_oo phi(-q^(1/14))] / (2 J_1) | proved |
 
-So F_{1/N} is modular for N = 1, ..., 6, and for N = 7 given the two
-remaining double-sum identities. For A = (1/3)[[8,1],[1,2]] a second combination
+So F_{1/N} is modular for every N = 1, ..., 7. For A = (1/3)[[8,1],[1,2]] a second combination
 is proved too:
 `f_{(-1/3,1/3)} + f_{(1/3,-1/3)} - f_{(2/3,1/3)} = [2 J_{9,21} + q^(2/3) J_{5,21} + q^(5/3) J_{2,21}] / J_1`.
 This answers Storzer's question for that matrix, in agreement with his guess.
@@ -74,6 +73,16 @@ A_g^(-1) is A_(g/(8g-1)) with the coordinates swapped. So c_eff(N) + c_eff(8-N) 
 Replacing q by 1/q in the finite sums maps case N to case 8 - N. This pairs
 3 with 5, 2 with 6 and 1 with 7, and explains why N = 1 and N = 7 are the hard cases.
 
+For N = 7 the method reduces the problem to two double-sum identities, D1 and D2
+(`proof_n567.md` §5), proved in `proof_n7.md`. Their inner sums are a Bailey pair
+whose finite sums do not factor, the q -> 1/q duals of the N = 1 sums. Inverting
+only a half step of Bailey's lemma reaches the pair already used for N = 5. Then
+Gauss's alternating sum, Cauchy's identity, the Jacobi triple product and Euler
+give D1 = (1/2)[(-q^(1/2);q)_oo + (q^(1/2);q)_oo], the Jackson–Slater sum. The
+moves are known (Bressoud–Ismail–Stanton; inverse Bailey lemmas); only their
+combination here appears new, and D1, D2 were not found in the sources checked
+(`literature_n7.md`).
+
 ## Review
 
 - **N = 3:** proved by one job and refereed independently. The identities were
@@ -87,11 +96,16 @@ Replacing q by 1/q in the finite sums maps case N to case 8 - N. This pairs
   correct, and D_2 was recomputed by an independent saddle-point expansion and by direct
   summation with extrapolation (12 digits). The referee did not audit the rigor of the
   interval enclosures themselves; its values agree with their midpoints.
+- **N = 7 (D1, D2):** refereed independently
+  ([nahm_family/referee_n7.md](nahm_family/referee_n7.md)). No errors. The referee
+  re-derived every step, verified the q-Zeilberger certificates as rational-function
+  identities with its own code, and checked the decomposition against the Nahm sums
+  to q^500. It did not re-audit the valence-formula bound of the N = 7 theta identity.
 
 ## Files
 
-- `nahm_family/`: the full proofs (`proof_n3.md`, `proof_n567.md`, `family.md`),
+- `nahm_family/`: the full proofs (`proof_n3.md`, `proof_n567.md`, `proof_n7.md`, `family.md`),
   the referee reports, and the search that found the combinations
   (`search_results.md`).
-- `scripts/nahm_family/`: the checking scripts (`n3/`, `n567/`, `family/`).
+- `scripts/nahm_family/`: the checking scripts (`n3/`, `n567/`, `n7/`, `family/`).
 - `tests/test_nahm_family.py`: runs them.

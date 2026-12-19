@@ -1,0 +1,3 @@
+(B1'), (B2'), (F1), (F2) exact for 0 <= n <= 60: True
+single-sum (positive-denominator) formula for B_L exact for L <= 60: True
+time 88.4s

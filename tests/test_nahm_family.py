@@ -5,6 +5,7 @@ and run the valence-formula proofs of the final theta identities. These tests
 run them and check their output.
 """
 
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -63,3 +64,36 @@ def test_non_modularity_certificates():
     out = run("family/nonmod.py")
     assert "nonzero (certified)" in out
     assert "not certified" not in out
+
+
+def run_n7(tmp_path, script, *args, timeout=1800):
+    """Run an N = 7 script on a copy, since the scripts write output files."""
+    work = tmp_path / "n7"
+    shutil.copytree(SCRIPTS / "n7", work, ignore=shutil.ignore_patterns("__pycache__"))
+    out = subprocess.run(
+        [sys.executable, script, *args],
+        cwd=work,
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+    )
+    assert out.returncode == 0, out.stderr[-2000:]
+    return out.stdout
+
+
+def test_n7_chain(tmp_path):
+    out = run_n7(tmp_path, "chain_check.py", "240")
+    assert "ALL OK" in out
+
+
+def test_n7_finite_identities(tmp_path):
+    out = run_n7(tmp_path, "finite_check.py", "25")
+    assert "(B1'), (B2'), (F1), (F2) exact for 0 <= n <= 25: True" in out
+    assert "exact for L <= 25: True" in out
+
+
+@pytest.mark.slow
+def test_n7_certificates(tmp_path):
+    out = run_n7(tmp_path, "certs.py")
+    assert "ALL SYMBOLIC CHECKS PASSED" in out
+    assert "False" not in out
