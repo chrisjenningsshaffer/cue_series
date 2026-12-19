@@ -1,0 +1,48 @@
+% Drop-in replacement for Prop. 5.1 of arXiv:1601.06674 (= Cor. 6.2 of the overpartition paper).
+% Only k(u,w) changes; the case |{u}-{w}| > 1/2 was missing.
+\begin{proposition}\label{PropTMuOrders}
+If $f(\tau)=q^{\alpha}\tmu(u_1\tau+u_2,w_1\tau+w_2;\tau)$ is a harmonic weak Maass form,
+with $u_i,w_i\in\mathbb{R}$, then the lowest power of $q$ appearing in the
+holomorphic part of $f(\tau)$ is at least $\alpha+\tilde{\nu}(u_1,w_1)$, where
+\begin{align*}
+\tilde{\nu}(u,w)
+  &= \tfrac12\left(\Floor{u}-\Floor{w}\right)^2
+   + \left(\Floor{u}-\Floor{w}\right)\left(\Fractional{u}-\Fractional{w}\right)
+   + k(\Fractional{u},\Fractional{w}),
+\\
+k(u,w) &=
+  \begin{cases}
+    \nu(u,w) & \text{if } |u-w| < \tfrac12,\\[2pt]
+    \tfrac12|u-w| - \tfrac18 & \text{if } |u-w| \ge \tfrac12,
+  \end{cases}
+\qquad
+\nu(u,w) =
+  \begin{cases}
+    \tfrac{u+w}{2}-\tfrac18 & \text{if } u+w\le 1,\\[2pt]
+    \tfrac78-\tfrac{u+w}{2} & \text{if } u+w > 1.
+  \end{cases}
+\end{align*}
+Equivalently, with $a=\Fractional{u}-\Fractional{w}$,
+\[
+\tilde{\nu}(u,w)=
+  \begin{cases}
+    \tfrac12(u-w)^2-\tfrac12 a^2+\nu(\Fractional{u},\Fractional{w}) & \text{if } |a|<\tfrac12,\\[2pt]
+    \tfrac12(u-w)^2-\tfrac12\left(|a|-\tfrac12\right)^2 & \text{if } |a|\ge\tfrac12.
+  \end{cases}
+\]
+\end{proposition}
+
+% Proof of the corrected k.  Reduce to 0 <= u, w < 1 by the elliptic shift
+% (Zwegers, Thm 1.11(1)); this produces the first two terms of nu~.
+% For 0 <= u, w < 1 the mu part has lowest exponent >= nu(u,w) (Prop. 6.1 of the
+% overpartition paper; this part is correct).  Put a = u - w in (-1,1).
+% By Zwegers, Lemma 1.8 and its proof, the holomorphic part of
+% (i/2) R(a tau + b; tau) is
+%   (i/2) sum_{nu in 1/2+Z} (sgn(nu) - sgn(nu + a)) (-1)^{nu-1/2} q^{-nu^2/2 - nu a} e^{-2 pi i nu b}.
+% Since |a| < 1, sgn(nu) != sgn(nu + a) only for nu = -sgn(a)/2 and only when
+% |a| >= 1/2 (with weight 1/2 when |a| = 1/2, from sgn 0 = 0).  That term is
+% q^{|a|/2 - 1/8}, a nonzero multiple of it.  So R contributes nothing when
+% |a| < 1/2 and contributes exponent |a|/2 - 1/8 when |a| >= 1/2.
+% When |a| >= 1/2, |a|/2 - 1/8 <= nu(u,w)   (the differences are min(u,w) and
+% 1 - max(u,w), both >= 0), so k = |a|/2 - 1/8 there.
+% The printed proof asserts R contributes only when a = +-1/2; that is the gap.

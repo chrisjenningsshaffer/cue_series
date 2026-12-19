@@ -7,7 +7,9 @@ it as Corollary 6.2 of Jennings-Shaffer, *Overpartition rank differences modulo
 7 by Maass forms*, J. Number Theory 163 (2016) 331–358. The printed bound is too
 large when `|{u₁} − {w₁}| > 1/2`. The test file
 [tests/test_mock_cusp_orders.py](tests/test_mock_cusp_orders.py) checks the
-corrected bound against q-expansions built from Zwegers' definitions.
+corrected bound against q-expansions built from Zwegers' definitions. A drop-in LaTeX
+version of the corrected proposition, with the proof of the `R` term in
+comments, is [MOCK_CUSP_ORDERS.tex](MOCK_CUSP_ORDERS.tex).
 
 Notation is Zwegers' thesis (*Mock theta functions*, Utrecht 2002):
 `μ̃(u, v; τ) = μ(u, v; τ) + (i/2) R(u − v; τ)` (Theorem 1.11), where `R` is defined
