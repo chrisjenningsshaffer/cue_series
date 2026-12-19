@@ -20,7 +20,7 @@ included.
    sums) or with high-precision arithmetic. A finding counts as *certain* when
    the printed formula fails a numerical check and a stated correction passes
    it, or when it is a direct algebraic slip. *Likely* findings are reported but
-   less sure. Each report in [errata/papers/](errata/papers) gives, for every
+   less sure. Each report in [errata/reports/](errata/reports) gives, for every
    finding, the TeX line, the text as printed, the correction, the evidence and
    the confidence. Each report ends with the results that were checked and found
    correct, so a clean report can be told apart from an unread paper.
@@ -75,35 +75,35 @@ linked reports. The statement-level errors above are among the certain ones.
 
 | arXiv | year | title | certain | likely |
 |---|---|---|---|---|
-| [1306.1521](errata/papers/1306.1521.md) | 2013 | Hecke-type congruences for Andrews' spt-function modulo 16 and 32 | 4 | 0 |
-| [1311.3680](errata/papers/1311.3680.md) | 2013 | The spt-crank for overpartitions | 8 | 3 |
-| [1402.5098](errata/papers/1402.5098.md) | 2014 | Higher order spt functions for overpartitions, ... | 5 | 4 |
-| [1404.1883](errata/papers/1404.1883.md) | 2014 | Rank and crank moments for partitions without repeated odd parts | 10 | 2 |
-| [1406.5458](errata/papers/1406.5458.md) | 2014 | Another proof of two modulo 3 congruences and another SPT crank ... | 3 | 0 |
-| [1408.5061](errata/papers/1408.5061.md) | 2014 | Congruences for partition pairs with conditions | 14 | 1 |
-| [1408.5395](errata/papers/1408.5395.md) | 2014 | Exotic Bailey-Slater SPT-functions I: Group A | 17 | 3 |
-| [1501.06843](errata/papers/1501.06843.md) | 2015 | Exotic Bailey-Slater SPT-functions II | 14 | 1 |
-| [1504.05120](errata/papers/1504.05120.md) | 2015 | Exotic Bailey-Slater SPT-functions III | 20 | 2 |
-| [1505.06467](errata/papers/1505.06467.md) | 2015 | Two partition functions with congruences modulo 3, 5, 7, and 13 | 8 | 1 |
-| [1506.05344](errata/papers/1506.05344.md) | 2015 | Some smallest parts functions from variations of Bailey's lemma | 9 | 1 |
-| [1506.05354](errata/papers/1506.05354.md) | 2015 | Ranks for two partition quadruple functions | 6 | 0 |
-| [1601.06671](errata/papers/1601.06671.md) | 2016 | Overpartition rank differences modulo 7 by Maass forms | 18 | 2 |
-| [1601.06674](errata/papers/1601.06674.md) | 2016 | The generating function of the M₂-rank ... as a mock modular form | 8 | 2 |
-| [1608.08132](errata/papers/1608.08132.md) | 2016 | Higher order smallest parts functions and rank-crank moment inequalities ... | 7 | 3 |
-| [1612.08219](errata/papers/1612.08219.md) | 2016 | On a modularity conjecture of Andrews, Dixit, Schultz, and Yee ... | 8 | 0 |
-| [1706.00521](errata/papers/1706.00521.md) | 2017 | Mock modularity of the M_d-rank of overpartitions | 17 | 1 |
-| [1711.07288](errata/papers/1711.07288.md) | 2017 | When fourth moments are enough | 3 | 0 |
-| [1803.02573](errata/papers/1803.02573.md) | 2018 | A note on Andrews' partitions with parts separated by parity | 3 (trivial) | 0 |
-| [1805.11319](errata/papers/1805.11319.md) | 2018 | Asymptotic formulas related to the M₂-rank ... | 17 | 1 |
-| [1806.03217](errata/papers/1806.03217.md) | 2018 | Peak positions of strongly unimodal sequences | 4 | 2 |
-| [1809.06089](errata/papers/1809.06089.md) | 2018 | Proofs and reductions of various conjectured partition identities of Kanade and Russell | 5 | 2 |
-| [1812.03709](errata/papers/1812.03709.md) | 2018 | Unimodal sequence generating functions arising from partition ranks | 4 | 1 |
-| [1907.01236](errata/papers/1907.01236.md) | 2019 | Some q-series identities extending work of Andrews, Crippa, and Simon ... | 2 | 0 |
-| [1910.03036](errata/papers/1910.03036.md) | 2019 | On a Tauberian theorem of Ingham and Euler-Maclaurin summation | about 13 | — |
-| [1910.10790](errata/papers/1910.10790.md) | 2019 | The asymptotic distribution of the rank for unimodal sequences | 3 | 1 |
-| [2001.11368](errata/papers/2001.11368.md) | 2020 | On q-series identities for false theta series | 2 | 2 |
-| [2005.13620](errata/papers/2005.13620.md) | 2020 | Further q-series identities and conjectures relating false theta functions and characters | 4 | 0 |
-| [2105.05660](errata/papers/2105.05660.md) | 2021 | Graph schemes, graph series, and modularity | 11 | 3 |
+| [1306.1521](errata/reports/1306.1521.md) | 2013 | Hecke-type congruences for Andrews' spt-function modulo 16 and 32 | 4 | 0 |
+| [1311.3680](errata/reports/1311.3680.md) | 2013 | The spt-crank for overpartitions | 8 | 3 |
+| [1402.5098](errata/reports/1402.5098.md) | 2014 | Higher order spt functions for overpartitions, ... | 5 | 4 |
+| [1404.1883](errata/reports/1404.1883.md) | 2014 | Rank and crank moments for partitions without repeated odd parts | 10 | 2 |
+| [1406.5458](errata/reports/1406.5458.md) | 2014 | Another proof of two modulo 3 congruences and another SPT crank ... | 3 | 0 |
+| [1408.5061](errata/reports/1408.5061.md) | 2014 | Congruences for partition pairs with conditions | 14 | 1 |
+| [1408.5395](errata/reports/1408.5395.md) | 2014 | Exotic Bailey-Slater SPT-functions I: Group A | 17 | 3 |
+| [1501.06843](errata/reports/1501.06843.md) | 2015 | Exotic Bailey-Slater SPT-functions II | 14 | 1 |
+| [1504.05120](errata/reports/1504.05120.md) | 2015 | Exotic Bailey-Slater SPT-functions III | 20 | 2 |
+| [1505.06467](errata/reports/1505.06467.md) | 2015 | Two partition functions with congruences modulo 3, 5, 7, and 13 | 8 | 1 |
+| [1506.05344](errata/reports/1506.05344.md) | 2015 | Some smallest parts functions from variations of Bailey's lemma | 9 | 1 |
+| [1506.05354](errata/reports/1506.05354.md) | 2015 | Ranks for two partition quadruple functions | 6 | 0 |
+| [1601.06671](errata/reports/1601.06671.md) | 2016 | Overpartition rank differences modulo 7 by Maass forms | 18 | 2 |
+| [1601.06674](errata/reports/1601.06674.md) | 2016 | The generating function of the M₂-rank ... as a mock modular form | 8 | 2 |
+| [1608.08132](errata/reports/1608.08132.md) | 2016 | Higher order smallest parts functions and rank-crank moment inequalities ... | 7 | 3 |
+| [1612.08219](errata/reports/1612.08219.md) | 2016 | On a modularity conjecture of Andrews, Dixit, Schultz, and Yee ... | 8 | 0 |
+| [1706.00521](errata/reports/1706.00521.md) | 2017 | Mock modularity of the M_d-rank of overpartitions | 17 | 1 |
+| [1711.07288](errata/reports/1711.07288.md) | 2017 | When fourth moments are enough | 3 | 0 |
+| [1803.02573](errata/reports/1803.02573.md) | 2018 | A note on Andrews' partitions with parts separated by parity | 3 (trivial) | 0 |
+| [1805.11319](errata/reports/1805.11319.md) | 2018 | Asymptotic formulas related to the M₂-rank ... | 17 | 1 |
+| [1806.03217](errata/reports/1806.03217.md) | 2018 | Peak positions of strongly unimodal sequences | 4 | 2 |
+| [1809.06089](errata/reports/1809.06089.md) | 2018 | Proofs and reductions of various conjectured partition identities of Kanade and Russell | 5 | 2 |
+| [1812.03709](errata/reports/1812.03709.md) | 2018 | Unimodal sequence generating functions arising from partition ranks | 4 | 1 |
+| [1907.01236](errata/reports/1907.01236.md) | 2019 | Some q-series identities extending work of Andrews, Crippa, and Simon ... | 2 | 0 |
+| [1910.03036](errata/reports/1910.03036.md) | 2019 | On a Tauberian theorem of Ingham and Euler-Maclaurin summation | about 13 | — |
+| [1910.10790](errata/reports/1910.10790.md) | 2019 | The asymptotic distribution of the rank for unimodal sequences | 3 | 1 |
+| [2001.11368](errata/reports/2001.11368.md) | 2020 | On q-series identities for false theta series | 2 | 2 |
+| [2005.13620](errata/reports/2005.13620.md) | 2020 | Further q-series identities and conjectures relating false theta functions and characters | 4 | 0 |
+| [2105.05660](errata/reports/2105.05660.md) | 2021 | Graph schemes, graph series, and modularity | 11 | 3 |
 
 About 270 certain findings in all.
 
