@@ -319,7 +319,7 @@ interval computations (Section 4.4). Contradiction. QED.
 2. The proof shows more precisely what a modular q^c Phi would have to satisfy: weight 1/2, c = d_1, and
    d_m = 0 for all m >= 2. The first of these is consistent (kappa = -1/2 is proved), the failure is at d_2.
 3. This is the method Vlasenko and Zwegers use to classify modular Nahm sums with 2 x 2 matrices (their
-   Lemma 3.1 and Corollary 3.1(iii): a modular Nahm sum must have e^{-gamma eps}(1 + sum c_p eps^p) = 1). It
+   Lemma 3.1 and Corollary 3.2(iii): a modular Nahm sum must have e^{-gamma eps}(1 + sum c_p eps^p) = 1). It
    needs only the real ray, where positivity makes the analysis elementary. It is weaker than routes (a) and (b)
    in one respect: it does not exclude mock modular forms, whose period integrals produce nonterminating power
    series in h; see Section 6.
@@ -469,7 +469,7 @@ applies verbatim (kappa = -1/2 is not even needed). QED.
 Numerically d_2(k,u) > 0 and increasing in k and u; I have no proof that d_2 != 0 for all k, u, so the statement
 for the whole family is open (but checkable case by case in seconds; `pretzel_table.py k u`).
 
-**Bloch elements.** For (2,3), (1,4), (3,3), findpoly at 700 digits found no minimal polynomial of degree <= 13
+**Bloch elements.** For (2,3), (1,4), (3,3), findpoly at 400 digits found no minimal polynomial of degree <= 15
 for the candidate primitive elements, so the Galois conjugates of the saddle, and hence the torsion question, were
 not determined (this does not affect Theorem C). In every case where the saddle field was identified, xi = -sum_j e_j [z_j] (z_j = x^{w_j}, the
 Pochhammer arguments; for 8_5 this is [X^2] - 4[X]) has D(xi) != 0 at a complex place, so xi is non-torsion

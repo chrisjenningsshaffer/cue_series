@@ -720,7 +720,7 @@ of the Ising vacuum character.
 
 \subsection{Non-modularity}\label{sub:nahm-nonmod}
 
-The argument is that of Vlasenko and Zwegers~\cite[Lemma~3.1 and Corollary~3.1]{VZ}: a modular
+The argument is that of Vlasenko and Zwegers~\cite[Lemma~3.1 and Corollary~3.2]{VZ}: a modular
 form has, on the ray $q=e^{-h}$, an expansion with no powers of $h$ beyond the first, while
 $\log F_\gamma(e^{-h})$ has an explicit asymptotic series in $h$, whose coefficient of $h^2$ we
 certify to be nonzero.
@@ -737,11 +737,10 @@ $M$,
   f_{A_\gamma,b}(e^{-h})=C\,Q^b\,e^{V/h}\bigl(1+c_1(b)h+\cdots+c_M(b)h^M+O(h^{M+1})\bigr)\qquad(h\to0^+),
 \]
 with $V=\Phi(\lambda^*)+\pi^2/3$ and the $c_m(b)$ given by a formal Gaussian integral at $\lambda^*$.
-This is Theorem~A of the write-up \nolinkurl{knot_tails/part2_nonmodularity.md} of this
-repository, which proves it for generalized Nahm sums with positive summands under a strict
-concavity hypothesis that holds here; it will be part of the section on tails of colored Jones
-polynomials, and expansions of this kind for Nahm sums go back to Zagier~\cite{Zagier} and
-Vlasenko and Zwegers~\cite{VZ}. The three sums of $F_\gamma$ have the same saddle, and $F_\gamma$ is
+This is Theorem~\ref{thm:knots-expansion} of Section~\ref{sec:knots}, which proves it for
+generalized Nahm sums with positive summands under a strict concavity hypothesis that, by what
+was just said, holds here; expansions of this kind for Nahm sums go back to Zagier~\cite{Zagier}
+and Vlasenko and Zwegers~\cite{VZ}. The three sums of $F_\gamma$ have the same saddle, and $F_\gamma$ is
 one Laplace integral with the amplitude $1-e^{-\lambda_1}+e^{-\lambda_1-\lambda_2}\ge1-e^{-\lambda_1}>0$. So
 \[
   \log F_\gamma(e^{-h})=\frac Vh+\log\bigl(C(1-Q_1+Q_1Q_2)\bigr)+D_1h+D_2h^2+\cdots+D_Mh^M+O(h^{M+1}),

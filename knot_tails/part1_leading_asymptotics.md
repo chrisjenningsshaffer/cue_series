@@ -110,7 +110,7 @@ done exactly over K = Q(X) in `perturbative.py`, gives:
   - d3 = 69199291/927653760 + (30449921/494748672) X + (97933153/2473743360) X^2 = 0.11976048276760011722...
   - d4 = 426808571/3628156928 + (1070606633/10884470784) X + (14533847/226759808) X^2 = 0.19006151890817589428...
 
-  The denominators involve only 2, 3, 5, 7 and powers of 11. Note 11^2 * 96 = 11616 and 44^3 = 85184, and 44 = abs(d_F).
+  The denominators involve only 2, 3, 5 and powers of 11. Note 11^2 * 96 = 11616 and 44^3 = 85184, and 44 = abs(d_F).
   This is the shape Garoufalidis and Zagier find for knot and Nahm-sum series.
 
 Numerical check (`real_ray.py`, `richardson.py`, `fit.py`). I summed Phi(e^{-1/n}) directly at 50 digits for n = 40, 50, ..., 240,
@@ -123,9 +123,11 @@ Numerics (`complex_check.py`, `stokes_check.py`). Let S_X(h) = C(X) h^{-1/2} e^{
 Galois conjugate of the real-ray series. Take V_{X2} = V2 = -4Li2(X2) + Li2(X2^2) - 2 log(X2)^2 - 4 pi i log(X2) + pi^2/6
 = -14.12793817204... + 3.17729327860... i, which is Osburn-Storzer (5.7)-(5.8). Then
 
-- along arg h = 0.45 pi, Phi(e^{-h}) / S_{X2}(h) -> -1 (-1.00000000151 at abs(h) = 0.04), so the X2 saddle carries
+- along arg h = 0.45 pi, Phi(e^{-h}) / S_{X2}(h) -> -1 (-1.00000000044 at abs(h) = 0.05 and -1.00000000012 at abs(h) = 0.04), so the X2 saddle carries
   **the conjugate series exactly**, with sign -1;
-- for theta in {0.2, 0.35, 0.40, 0.42, 0.43, 0.45} pi, Phi = S_{X1} - S_{X2} to about 1e-6 to 1e-9 at abs(h) = 0.05;
+- for theta in {0.2, 0.35, 0.40, 0.42, 0.43, 0.45} pi, Phi = S_{X1} - S_{X2} at abs(h) = 0.05 to 1.4e-7, 1.2e-7,
+  1.0e-5, 9.1e-5, 4.7e-7, 3.8e-10 (corrected: an earlier version said 1e-6 to 1e-9; the larger errors near the
+  anti-Stokes ray are real, stable at 120 digits, and may come from a third saddle, not investigated);
 - the two saddles have equal growth on the anti-Stokes ray theta = arctan((V1 - Re V2)/Im V2) = 0.42241 pi. Past it the
   X2 saddle dominates, and at 0.42 pi both terms are needed to get agreement.
 
