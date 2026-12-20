@@ -1,0 +1,10 @@
+# LaTeX build output
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.pdf
+*.synctex.gz
+# measured display widths: a cache, rebuilt in about a minute
+display_widths.json

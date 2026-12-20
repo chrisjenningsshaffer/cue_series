@@ -234,8 +234,9 @@ for N, (xf, yf, rel) in sorted(g2.MODELS.items()):
     w(block(rel, x, y) + "\n")
 w(
     "The models for Gamma_0(26) and Gamma_0(50) have the same shape, "
-    "`x^3 y - 2r x^2 y - M x^2 - x y^2 - 2r x y + y = 0` with (M, r) = (13, 2), "
-    "(25, 1), where `(eta(tau)/eta(M tau))^r` is the Hauptmodul of X_0(M).\n"
+    "`x^3 y - 2r x^2 y - c x^2 - x y^2 - 2r x y + y = 0` with (M, r, c) = "
+    "(13, 2, 13), (25, 1, 5), where `(eta(tau)/eta(M tau))^r` is the Hauptmodul "
+    "of X_0(M).\n"
 )
 w("### Modular equations of degree 2\n")
 for N, (xf, s) in sorted(g2.MODULAR_EQUATIONS.items()):

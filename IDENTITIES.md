@@ -301,7 +301,7 @@ x^3 y + x^2 (-y^2 + 3 y + 7) - 2 x (y^2 + 3 y - 7) - 8 y = 0
 x^3 y + x^2 (-2 y - 5) - x y (y + 2) + y = 0
 ```
 
-The models for Gamma_0(26) and Gamma_0(50) have the same shape, `x^3 y - 2r x^2 y - M x^2 - x y^2 - 2r x y + y = 0` with (M, r) = (13, 2), (25, 1), where `(eta(tau)/eta(M tau))^r` is the Hauptmodul of X_0(M).
+The models for Gamma_0(26) and Gamma_0(50) have the same shape, `x^3 y - 2r x^2 y - c x^2 - x y^2 - 2r x y + y = 0` with (M, r, c) = (13, 2, 13), (25, 1, 5), where `(eta(tau)/eta(M tau))^r` is the Hauptmodul of X_0(M).
 
 ### Modular equations of degree 2
 

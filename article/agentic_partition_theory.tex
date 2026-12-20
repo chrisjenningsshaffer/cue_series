@@ -1,0 +1,137 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+
+\allowdisplaybreaks
+
+% Captions of long tables in the same style as amsart's float captions
+% ("Table 3. ..."), not longtable's default ("Table 3: ...").
+\makeatletter
+\setlength{\LTcapwidth}{\textwidth}
+\def\LT@makecaption#1#2#3{%
+  \LT@mcol\LT@cols c{\hbox to\z@{\hss\parbox[t]\LTcapwidth{%
+    \@makecaption{#2}{#3}\vskip\abovecaptionskip}\hss}}}
+\makeatother
+
+\newcommand{\qp}[2]{(#1;#2)_\infty}
+
+\title{Agentic Partition Theory -- Ego Death}
+\author{Chris Jennings-Shaffer}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+\emph{[Placeholder: the introduction will be written last.]}
+
+\section{Modular equations}
+
+Each identity was found by linear algebra on $q$-expansions and proved by the
+valence formula on the group named, after exactly checking that every term is a
+modular function there. We also implemented Hemmecke, Paule and Radu's MultiSamba
+algorithm~\cite{HPR} and used it to reproduce known relations as a check.
+
+\input{sections/modular_equations}
+
+\appendix
+
+\section{Supplementary tables}\label{app:tables}
+
+\input{sections/modular_equations_tables}
+
+\begin{thebibliography}{99}
+
+\bibitem{Abramovich}
+D.~Abramovich, \emph{A linear lower bound on the gonality of modular curves},
+Internat. Math. Res. Notices \textbf{1996}, no.~20, 1005--1011.
+
+\bibitem{BanerjeeSmoot}
+K.~Banerjee and N.~A.~Smoot, \emph{$2$-elongated plane partitions and powers of
+$7$: the localization method applied to a genus $1$ congruence family}, Canad. J.
+Math., published online 2025; arXiv:2306.15594.
+
+\bibitem{Berndt}
+B.~C.~Berndt, \emph{Ramanujan's Notebooks, Part III}, Springer-Verlag, New York,
+1991.
+
+\bibitem{BDS}
+P.~Bruin, M.~Derickx and M.~Stoll, \emph{Elliptic curves with a point of order
+$13$ defined over cyclic cubic fields}, Funct. Approx. Comment. Math. \textbf{65}
+(2021), 191--197.
+
+\bibitem{Cooper}
+S.~Cooper, \emph{Ramanujan's Theta Functions}, Springer, Cham, 2017.
+
+\bibitem{CooperYe2014}
+S.~Cooper and D.~Ye, \emph{Explicit evaluations of a level $13$ analogue of the
+Rogers--Ramanujan continued fraction}, J. Number Theory \textbf{139} (2014),
+91--111.
+
+\bibitem{CooperYe2015}
+S.~Cooper and D.~Ye, \emph{The Rogers--Ramanujan continued fraction and its level
+$13$ analogue}, J. Approx. Theory \textbf{193} (2015), 99--127.
+
+\bibitem{DerickxvanHoeij}
+M.~Derickx and M.~van Hoeij, \emph{Gonality of the modular curve $X_1(N)$}, J.
+Algebra \textbf{417} (2014), 52--71.
+
+\bibitem{Duke}
+W.~Duke, \emph{Continued fractions and modular functions}, Bull. Amer. Math.
+Soc. (N.S.) \textbf{42} (2005), 137--162.
+
+\bibitem{Evans}
+R.~J.~Evans, \emph{Theta function identities}, J. Math. Anal. Appl. \textbf{147}
+(1990), 97--121.
+
+\bibitem{Gonzalez}
+J.~Gonz\'alez, \emph{Equations of hyperelliptic modular curves}, Ann. Inst.
+Fourier (Grenoble) \textbf{41} (1991), 779--795.
+
+\bibitem{HPR}
+R.~Hemmecke, P.~Paule and C.-S.~Radu, \emph{An algorithm to compute algebraic
+relations between modular functions}, RISC Report Series 25-09 (2025).
+
+\bibitem{LeePark2016}
+Y.~Lee and Y.~K.~Park, \emph{The level $13$ analogue of the Rogers--Ramanujan
+continued fraction and its modularity}, J. Number Theory \textbf{168} (2016),
+306--333.
+
+\bibitem{LeePark2020}
+Y.~Lee and Y.~K.~Park, \emph{Ramanujan's function $k(\tau)=r(\tau)r^2(2\tau)$ and
+its modularity}, Open Math. \textbf{18} (2020), 1727--1741.
+
+\bibitem{Liu}
+Z.-G.~Liu, \emph{On certain identities of Ramanujan}, J. Number Theory \textbf{83}
+(2000), 59--75.
+
+\bibitem{MNDS}
+M.~S.~Mahadeva Naika, B.~N.~Dharmendra and K.~Shivashankara, \emph{A continued
+fraction of order twelve}, Cent. Eur. J. Math. \textbf{6} (2008), 393--404.
+
+\bibitem{NajmanOrlic}
+F.~Najman and P.~Orli\'c, \emph{Gonality of the modular curve $X_0(N)$}, Math.
+Comp. \textbf{93} (2024), 863--886.
+
+\bibitem{Smoot}
+N.~A.~Smoot, \emph{A congruence family for $2$-elongated plane partitions: an
+application of the localization method}, J. Number Theory \textbf{242} (2023),
+112--153.
+
+\bibitem{Sutherland}
+A.~V.~Sutherland, \emph{Constructing elliptic curves over finite fields with
+prescribed torsion}, Math. Comp. \textbf{81} (2012), 1131--1147.
+
+\end{thebibliography}
+
+\end{document}
