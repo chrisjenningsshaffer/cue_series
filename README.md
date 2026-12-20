@@ -647,10 +647,11 @@ families for `d_15`, `d_19` and `d_25` modulo powers of 5, are written up in
 [LOCALIZATION_CONGRUENCES.md](LOCALIZATION_CONGRUENCES.md), with the tests that
 carry out their computations.
 
-Every class of the 5- and 7-dissections of the spt function, and the modular
-classes of its 13-dissection, has a proved formula in
-[SPT_DISSECTIONS.md](SPT_DISSECTIONS.md), checked in `tests/test_spt_dissections.py`
-and `tests/test_spt_mock_classes.py`.
+Every class of the 5-, 7- and 13-dissections of the spt function has a proved
+formula in [SPT_DISSECTIONS.md](SPT_DISSECTIONS.md), including Garvan's classes
+`5n+4`, `7n+5` and `13n+6`, which hold Andrews' congruences (a reproof of Garvan's
+results). They are checked in `tests/test_spt_dissections.py`,
+`tests/test_spt_mock_classes.py` and `tests/test_spt_garvan.py`.
 
 A list of mathematical typos in the author's arXiv articles, found and checked
 with this library, is in

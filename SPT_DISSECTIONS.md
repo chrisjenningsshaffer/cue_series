@@ -22,8 +22,8 @@ same projection of `A` keeps exactly the non-holomorphic terms with
 `m^2 = 1 - 24k (mod l)`. So when `-(24k-1)` is a non-residue mod `l`, the
 projection of `A` is `G_k` itself and `G_k` is holomorphic on H. For `l = 5`
 these are `k = 1, 2`; for `l = 7`, `k = 1, 3, 4`. The other classes are mock
-(`l = 5`: `k = 0, 3`; `l = 7`: `k = 0, 2, 6`) or Garvan's special class
-`24k = 1 (mod l)`.
+(`l = 5`: `k = 0, 3`; `l = 7`: `k = 0, 2, 6`) or Garvan's class
+`24k = 1 (mod l)` (`5n+4`, `7n+5`, `13n+6`), which holds Andrews' congruences.
 
 ## Theorem
 
@@ -83,7 +83,7 @@ series E(q^r; q^13))`, with explicit generalized eta quotients `W_k`
 (`scripts/spt_mock/l13_integral.json`); these formulas are not pretty, as one
 expects in genus 2. The mock classes of the 13-dissection are proved too; see
 the section below. Every class of the 5-, 7- and 13-dissections now has a proved
-formula (13n+6 is Garvan's special class).
+formula, including Garvan's classes `5n+4`, `7n+5` and `13n+6` (see the last section).
 
 **Proof of the mock classes.** Andrews' identity
 `(q;q)_oo sum a(n) q^n = 12 D(q) + 36 sigma(q) - 1` and Euler's pentagonal
@@ -156,3 +156,43 @@ than re-derived. Details: [spt_dissections/mock_classes_13_proof.md](spt_dissect
 and [spt_dissections/referee_report_13.md](spt_dissections/referee_report_13.md).
 Tests: `tests/test_spt_mock_classes.py` (the class equations in seconds; the full
 proof, about 9 minutes, marked slow).
+
+## Garvan's classes 5n+4, 7n+5, 13n+6 (a reproof of Garvan's results)
+
+For the class `24k = 1 (mod l)` (`k = 4, 5, 6` for `l = 5, 7, 13`), put
+`E_l = (l E_2(q^l) - E_2(q)) / (l - 1)` and `X_l = q (q^l;q^l)^e / (q;q)^e` with
+`e = 24/(l - 1)`. Then
+
+```
+q G_k(q) - chi_12(l) l sum a(n) q^(ln) = E_l / (q^l;q^l)_oo * Phi_l(X_l),
+Phi_5  = -5 + 5^4 X,
+Phi_7  = -7 + 3*7^3 X + 7^5 X^2,
+Phi_13 = 13 + 11*13^2 X + 108*13^3 X^2 + 190*13^4 X^3 + 140*13^5 X^4
+         + 54*13^6 X^5 + 11*13^7 X^6 + 13^8 X^7.
+```
+
+These identities, and the congruences below, are Garvan's (*Congruences for
+Andrews' spt-function modulo powers of 5, 7 and 13*, Trans. AMS 364 (2012),
+arXiv:1011.1955: Theorem 2.2, (2.23), and Theorems 3.1, 3.11, 3.20 with `a = 1`;
+arXiv numbering). Here they are reproved with the tools of the sections above.
+
+**Proof.** In this class the projection of Garvan's form `A` keeps exactly the
+non-holomorphic terms with `l | m`, and they cancel against `chi_12(l) l A(l tau)`
+(Garvan, Theorem 2.2(i)). So the difference of the two sides, times `eta(l tau)`,
+is a weight-2 form on Gamma_1(l) with trivial multiplier (checked exactly on
+generators). `E_l` is in M_2(Gamma_0(l)), holomorphic at the cusps, and away from
+infinity the left side has order at least `-l/24`. The valence formula on
+Gamma_1(l) (index 12, 24, 84) gives bounds 4, 10, 56, and the difference vanishes
+through 35, 41 and 87 coefficients.
+
+**Congruences.** Reducing mod `l` gives Andrews' `spt(5n+4) = 0 (mod 5)`,
+`spt(7n+5) = 0 (mod 7)`, `spt(13n+6) = 0 (mod 13)`. The terms `q^(lm)`, with
+`E_l = E_2 (mod l)`, give Garvan's `spt(25n-1) + 5 spt(n) = 0 (mod 25)`,
+`spt(49n-2) + 7 spt(n) = 0 (mod 49)` and `spt(169n-7) - 13 spt(n) = 0 (mod 169)`.
+
+**Review.** An independent referee re-derived the multipliers and checked them
+on its own generators, checked the cancellation numerically, confirmed the
+identities to q^3998, q^2855 and q^1537 with spt computed from its definition,
+checked the congruences to about 10^5, and checked every citation against
+Garvan's paper: no errors, minor wording fixes (made). Tests:
+`tests/test_spt_garvan.py` (about 5 s). In the article this is Section 4.2.9.

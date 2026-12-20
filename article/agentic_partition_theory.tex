@@ -36,7 +36,7 @@
 
 \emph{[Placeholder: the introduction will be written last.]}
 
-\section{Modular equations}
+\section{Modular equations}\label{sec:modular}
 
 Each identity was found by linear algebra on $q$-expansions and proved by the
 valence formula on the group named, after exactly checking that every term is a
@@ -48,6 +48,10 @@ algorithm~\cite{HPR} and used it to reproduce known relations as a check.
 \section{Congruences}\label{sec:congruences}
 
 \input{sections/congruences}
+
+\section{Cusp orders of \texorpdfstring{$\tilde\mu$}{mu} and the dissections of spt}\label{sec:spt}
+
+\input{sections/spt}
 
 \appendix
 
@@ -65,11 +69,19 @@ algorithm~\cite{HPR} and used it to reproduce known relations as a check.
 
 \input{sections/congruences_tables}
 
+\section{Supplementary data for Section~\ref{sec:spt}}\label{app:spt}
+
+\input{sections/spt_tables}
+
 \begin{thebibliography}{99}
 
 \bibitem{Abramovich}
 D.~Abramovich, \emph{A linear lower bound on the gonality of modular curves},
 Internat. Math. Res. Notices \textbf{1996}, no.~20, 1005--1011.
+
+\bibitem{Andrews08}
+G.~E.~Andrews, \emph{The number of smallest parts in the partitions of $n$}, J.
+Reine Angew. Math. \textbf{624} (2008), 133--142.
 
 \bibitem{AndrewsPauleXI}
 G.~E.~Andrews and P.~Paule, \emph{MacMahon's partition analysis XI: broken
@@ -98,6 +110,11 @@ plane partition diamonds}, Int. J. Number Theory \textbf{19} (2023), no.~9,
 \bibitem{Berndt}
 B.~C.~Berndt, \emph{Ramanujan's Notebooks, Part III}, Springer-Verlag, New York,
 1991.
+
+\bibitem{Bringmann08}
+K.~Bringmann, \emph{On the explicit construction of higher deformations of
+partition statistics}, Duke Math. J. \textbf{144} (2008), no.~2, 195--233;
+arXiv:0707.1717.
 
 \bibitem{BDS}
 P.~Bruin, M.~Derickx and M.~Stoll, \emph{Elliptic curves with a point of order
@@ -138,6 +155,15 @@ Soc. (N.S.) \textbf{42} (2005), 137--162.
 R.~J.~Evans, \emph{Theta function identities}, J. Math. Anal. Appl. \textbf{147}
 (1990), 97--121.
 
+\bibitem{FolsomOno08}
+A.~Folsom and K.~Ono, \emph{The spt-function of Andrews}, Proc. Natl. Acad. Sci.
+USA \textbf{105} (2008), no.~51, 20152--20156.
+
+\bibitem{Garvan12}
+F.~G.~Garvan, \emph{Congruences for Andrews' spt-function modulo powers of $5$,
+$7$ and $13$}, Trans. Amer. Math. Soc. \textbf{364} (2012), no.~9, 4847--4873;
+arXiv:1011.1955.
+
 \bibitem{Gonzalez}
 J.~Gonz\'alez, \emph{Equations of hyperelliptic modular curves}, Ann. Inst.
 Fourier (Grenoble) \textbf{41} (1991), 779--795.
@@ -149,6 +175,24 @@ powers of $5$}, preprint (2025); arXiv:2504.08627.
 \bibitem{HPR}
 R.~Hemmecke, P.~Paule and C.-S.~Radu, \emph{An algorithm to compute algebraic
 relations between modular functions}, RISC Report Series 25-09 (2025).
+
+\bibitem{HM}
+D.~R.~Hickerson and E.~T.~Mortenson, \emph{Hecke-type double sums, Appell--Lerch
+sums, and mock theta functions, I}, Proc. Lond. Math. Soc. (3) \textbf{109}
+(2014), no.~2, 382--422; arXiv:1208.1421.
+
+\bibitem{JSOverpartition}
+C.~Jennings-Shaffer, \emph{Overpartition rank differences modulo $7$ by Maass
+forms}, J. Number Theory \textbf{163} (2016), 331--358.
+
+\bibitem{JSM2}
+C.~Jennings-Shaffer, \emph{The generating function of the $M_2$-rank of
+partitions without repeated odd parts as a mock modular form}, Trans. Amer. Math.
+Soc. \textbf{371} (2019), no.~1, 249--277; arXiv:1601.06674.
+
+\bibitem{KubertLang}
+D.~S.~Kubert and S.~Lang, \emph{Modular Units}, Grundlehren der Mathematischen
+Wissenschaften, vol.~244, Springer-Verlag, New York--Berlin, 1981.
 
 \bibitem{LeePark2016}
 Y.~Lee and Y.~K.~Park, \emph{The level $13$ analogue of the Rogers--Ramanujan
@@ -171,6 +215,15 @@ fraction of order twelve}, Cent. Eur. J. Math. \textbf{6} (2008), 393--404.
 F.~Najman and P.~Orli\'c, \emph{Gonality of the modular curve $X_0(N)$}, Math.
 Comp. \textbf{93} (2024), 863--886.
 
+\bibitem{Ono11}
+K.~Ono, \emph{Congruences for the Andrews spt function}, Proc. Natl. Acad. Sci.
+USA \textbf{108} (2011), no.~2, 473--476.
+
+\bibitem{Robins}
+S.~Robins, \emph{Generalized Dedekind $\eta$-products}, The Rademacher legacy to
+mathematics (University Park, PA, 1992), Contemp. Math., vol.~166, Amer. Math.
+Soc., Providence, RI, 1994, pp.~119--128.
+
 \bibitem{Smoot}
 N.~A.~Smoot, \emph{A congruence family for $2$-elongated plane partitions: an
 application of the localization method}, J. Number Theory \textbf{242} (2023),
@@ -184,6 +237,10 @@ preprint (2024); arXiv:2403.10681.
 A.~V.~Sutherland, \emph{Constructing elliptic curves over finite fields with
 prescribed torsion}, Math. Comp. \textbf{81} (2012), 1131--1147.
 
+
+\bibitem{Zwegers}
+S.~P.~Zwegers, \emph{Mock theta functions}, Ph.D. thesis, Universiteit Utrecht,
+2002; arXiv:0807.4834.
 \end{thebibliography}
 
 \end{document}
