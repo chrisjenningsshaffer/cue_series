@@ -8,3 +8,4 @@
 *.synctex.gz
 # measured display widths: a cache, rebuilt in about a minute
 display_widths.json
+congruences_widths.json

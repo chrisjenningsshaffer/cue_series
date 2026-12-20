@@ -9,6 +9,7 @@
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
 
 \allowdisplaybreaks
 
@@ -44,11 +45,25 @@ algorithm~\cite{HPR} and used it to reproduce known relations as a check.
 
 \input{sections/modular_equations}
 
+\section{Congruences}\label{sec:congruences}
+
+\input{sections/congruences}
+
 \appendix
+
+% In the appendices, tables are numbered by section: Table A.1, B.1, ...
+\makeatletter
+\@addtoreset{table}{section}
+\makeatother
+\renewcommand{\thetable}{\thesection.\arabic{table}}
 
 \section{Supplementary tables}\label{app:tables}
 
 \input{sections/modular_equations_tables}
+
+\section{Supplementary data for Section~\ref{sec:congruences}}\label{app:congruences}
+
+\input{sections/congruences_tables}
 
 \begin{thebibliography}{99}
 
@@ -56,10 +71,29 @@ algorithm~\cite{HPR} and used it to reproduce known relations as a check.
 D.~Abramovich, \emph{A linear lower bound on the gonality of modular curves},
 Internat. Math. Res. Notices \textbf{1996}, no.~20, 1005--1011.
 
+\bibitem{AndrewsPauleXI}
+G.~E.~Andrews and P.~Paule, \emph{MacMahon's partition analysis XI: broken
+diamonds and modular forms}, Acta Arith. \textbf{126} (2007), no.~3, 281--294.
+
+\bibitem{AndrewsPauleXIII}
+G.~E.~Andrews and P.~Paule, \emph{MacMahon's partition analysis XIII: Schmidt
+type partitions and modular forms}, J. Number Theory \textbf{234} (2022),
+95--119.
+
 \bibitem{BanerjeeSmoot}
 K.~Banerjee and N.~A.~Smoot, \emph{$2$-elongated plane partitions and powers of
 $7$: the localization method applied to a genus $1$ congruence family}, Canad. J.
 Math., published online 2025; arXiv:2306.15594.
+
+\bibitem{BanerjeeSmoot5}
+K.~Banerjee and N.~A.~Smoot, \emph{The localization method applied to
+$k$-elongated plane partitions and divisibility by $5$}, Math. Z. \textbf{309}
+(2025), no.~3, Paper No.~46; arXiv:2208.07065.
+
+\bibitem{BaruahDasTalukdar}
+N.~D.~Baruah, H.~Das and P.~Talukdar, \emph{Congruences for $k$-elongated
+plane partition diamonds}, Int. J. Number Theory \textbf{19} (2023), no.~9,
+2121--2139; arXiv:2207.06264.
 
 \bibitem{Berndt}
 B.~C.~Berndt, \emph{Ramanujan's Notebooks, Part III}, Springer-Verlag, New York,
@@ -69,6 +103,11 @@ B.~C.~Berndt, \emph{Ramanujan's Notebooks, Part III}, Springer-Verlag, New York,
 P.~Bruin, M.~Derickx and M.~Stoll, \emph{Elliptic curves with a point of order
 $13$ defined over cyclic cubic fields}, Funct. Approx. Comment. Math. \textbf{65}
 (2021), 191--197.
+
+\bibitem{ChenXuYin}
+D.~Chen, T.~Xu and S.~Yin, \emph{Congruences modulo powers of $7$ for
+$k$-elongated plane partitions}, Ramanujan J. \textbf{71} (2026), no.~4,
+Paper No.~47; arXiv:2508.09723.
 
 \bibitem{Cooper}
 S.~Cooper, \emph{Ramanujan's Theta Functions}, Springer, Cham, 2017.
@@ -81,6 +120,11 @@ Rogers--Ramanujan continued fraction}, J. Number Theory \textbf{139} (2014),
 \bibitem{CooperYe2015}
 S.~Cooper and D.~Ye, \emph{The Rogers--Ramanujan continued fraction and its level
 $13$ analogue}, J. Approx. Theory \textbf{193} (2015), 99--127.
+
+\bibitem{daSilvaHirschhornSellers}
+R.~da~Silva, M.~D.~Hirschhorn and J.~A.~Sellers, \emph{Elementary proofs of
+infinitely many congruences for $k$-elongated partition diamonds}, Discrete
+Math. \textbf{345} (2022), no.~11, Paper No.~113021; arXiv:2112.06328.
 
 \bibitem{DerickxvanHoeij}
 M.~Derickx and M.~van Hoeij, \emph{Gonality of the modular curve $X_1(N)$}, J.
@@ -97,6 +141,10 @@ R.~J.~Evans, \emph{Theta function identities}, J. Math. Anal. Appl. \textbf{147}
 \bibitem{Gonzalez}
 J.~Gonz\'alez, \emph{Equations of hyperelliptic modular curves}, Ann. Inst.
 Fourier (Grenoble) \textbf{41} (1991), 779--795.
+
+\bibitem{Guadalupe}
+R.~Guadalupe, \emph{The $k$-elongated plane partition function modulo small
+powers of $5$}, preprint (2025); arXiv:2504.08627.
 
 \bibitem{HPR}
 R.~Hemmecke, P.~Paule and C.-S.~Radu, \emph{An algorithm to compute algebraic
@@ -126,7 +174,11 @@ Comp. \textbf{93} (2024), 863--886.
 \bibitem{Smoot}
 N.~A.~Smoot, \emph{A congruence family for $2$-elongated plane partitions: an
 application of the localization method}, J. Number Theory \textbf{242} (2023),
-112--153.
+112--153; arXiv:2111.07131.
+
+\bibitem{SmootClassification}
+N.~A.~Smoot, \emph{On the classification of modular congruence families},
+preprint (2024); arXiv:2403.10681.
 
 \bibitem{Sutherland}
 A.~V.~Sutherland, \emph{Constructing elliptic curves over finite fields with
