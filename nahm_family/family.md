@@ -195,9 +195,11 @@ a theorem, since F_{1/n} is proved modular.)
 
 **Observed (numerical, 20+ digits at 10 points): a perturbative duality.** With g' = g/(8g-1),
 
-    D_m(g') = D_m(g)  (m >= 2),        D_1(g) + D_1(g') = -1/12        (`sym.py`).
+    D_m(g') = (-1)^m D_m(g)  (m >= 2),        D_1(g) + D_1(g') = -1/12        (`sym.py`).
 
-So the normalized real-ray series of F_g and F_{g'} coincide. This explains the sign pattern of D_2, seen on a coarse scan of
+(Corrected: an earlier version had D_m(g') = D_m(g); the article's recomputation shows
+D_3(g') = -D_3(g), so the sign alternates. Checked for m = 2, 3.) So the normalized real-ray
+series of F_g and F_{g'} agree up to h -> -h. This explains the sign pattern of D_2, seen on a coarse scan of
 the curve (`curve.py`) and confirmed by the signs of all 872 certified values above: D_2 < 0 on (1/8, 1/7) and on (1, oo); > 0 on (1/7, 1/6) and (1/2, 1); < 0 on
 (1/6, 1/5) and (1/3, 1/2); > 0 on (1/5, 1/4) and (1/4, 1/3); with simple zeros at 1/7, 1/6, 1/5, 1/3, 1/2, 1 and a
 double zero at the fixed point 1/4 (where d g'/dg = -1, so the symmetry forces D_2'(1/4) = 0). D_3 has a simple
