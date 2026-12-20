@@ -1,0 +1,47 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\allowdisplaybreaks
+
+% Captions of long tables in the same style as amsart's float captions
+% ("Table 3. ..."), not longtable's default ("Table 3: ...").
+\makeatletter
+\setlength{\LTcapwidth}{\textwidth}
+\def\LT@makecaption#1#2#3{%
+  \LT@mcol\LT@cols c{\hbox to\z@{\hss\parbox[t]\LTcapwidth{%
+    \@makecaption{#2}{#3}\vskip\abovecaptionskip}\hss}}}
+\makeatother
+
+\newcommand{\qp}[2]{(#1;#2)_\infty}
+
+\title{Agentic Partition Theory -- Ego Death:\\ modular equations at levels above 50}
+\author{Chris Jennings-Shaffer}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Modular equations at levels above 50}\label{secx:large}
+
+\input{sections/modular_equations_large}
+
+\appendix
+
+\section{Supplementary tables}\label{appx:tables}
+
+\input{sections/modular_equations_large_tables}
+
+\input{sections/modular_equations_large_bib}
+
+\end{document}

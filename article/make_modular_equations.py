@@ -80,6 +80,11 @@ from cue_series import (  # noqa: E402
 ARTICLE = ROOT / "article"
 OUT = ARTICLE / "sections" / "modular_equations.tex"
 SUPP = ARTICLE / "sections" / "modular_equations_tables.tex"
+#: groups of level above this go to the separate supplement document
+LARGE_LEVEL = 50
+LARGE_OUT = ARTICLE / "sections" / "modular_equations_large.tex"
+LARGE_SUPP = ARTICLE / "sections" / "modular_equations_large_tables.tex"
+LARGE_BIB = ARTICLE / "sections" / "modular_equations_large_bib.tex"
 CACHE = ARTICLE / "modular_equations_data.json"
 
 #: The number of coefficients checked is at least this, and at least twice the
@@ -2210,8 +2215,9 @@ def intro_tex(key, data, sub, subs) -> str:
             " $7$ up to level $100$ (computed here). The search of"
             " \\texttt{tests/test\\_genus3to7.py} covered eta quotients of degree at"
             " most $4$ with poles at $\\infty$ and at most one other cusp; below are"
-            " all models and modular equations of degree $2$ it found (the latter for"
-            " $N\\le 50$). A group is called primitive when $H$ is not the full"
+            " the models and modular equations of degree $2$ it found that are proved"
+            f" on $\\Gamma_1(L)$ with $L\\le {LARGE_LEVEL}$; the others are in the separate"
+            " document. A group is called primitive when $H$ is not the full"
             " preimage of a subgroup $H'$ modulo a proper divisor $M$ of $N$;"
             " otherwise $\\Gamma_H(N)=\\Gamma_{H'}(M)\\cap\\Gamma_0(N)$. The primitive"
             " groups first, then the other intermediate groups, then $\\Gamma_1(N)$"
@@ -2223,10 +2229,11 @@ def intro_tex(key, data, sub, subs) -> str:
         rows = data["least"][tag]
         table, bad = least_table_tex(rows, tag)
         sub.setdefault("bad_rows", []).extend(bad)
-        n_models = sum(
-            1 for g in sub["groups"] for i in g.identities if i.kind == "model"
-        )
-        n_eqs = sum(1 for g in sub["groups"] for i in g.identities if i.kind == "modeq")
+        ids = [i for g in sub["groups"] for i in g.identities]
+        small = [i for i in ids if data["proofs"][i.id]["level"] <= LARGE_LEVEL]
+        n_models = sum(1 for i in small if i.kind == "model")
+        n_eqs = sum(1 for i in small if i.kind == "modeq")
+        n_big = len(ids) - len(small)
         which = (
             "primitive intermediate groups $\\Gamma_H(N)$, $N\\le 100$, of genus at"
             " least $8$ with Abramovich bound at most $4$, together with the primitive"
@@ -2251,8 +2258,16 @@ def intro_tex(key, data, sub, subs) -> str:
             + table
             + "\n\nFor the groups of least degree at most $8$ there follow"
             f" {n_models} models, with $x$ of least degree and $y$ an eta quotient"
-            " such that $x$ and $y$ generate the function field, and, for $N\\le 50$,"
-            f" {n_eqs} modular equations of degree $2$ for $x$."
+            " such that $x$ and $y$ generate the function field"
+            + (f", and {n_eqs} modular equations of degree $2$ for $x$" if n_eqs else "")
+            + f"; these are the identities proved on $\\Gamma_1(L)$ with"
+            f" $L\\le {LARGE_LEVEL}$. The other {n_big}, including every modular equation"
+            " of these groups, are in the separate document."
+            if not n_eqs else
+            f" such that $x$ and $y$ generate the function field, and {n_eqs} modular"
+            " equations of degree $2$ for $x$; these are the identities proved on"
+            f" $\\Gamma_1(L)$ with $L\\le {LARGE_LEVEL}$. The other {n_big} are in the"
+            " separate document."
         )
     if key == "KNOWN_INTRO":
         return (
@@ -2499,7 +2514,61 @@ def compress_displays(tex: str, slack: float = 1.0) -> tuple[str, int]:
     return ALIGN_RE.sub(sub, tex), n
 
 
-def render(subs, data) -> tuple[str, dict]:
+def main_section_number() -> str:
+    """The number of the article's modular-equations section, from its .aux
+    (for the separate supplement, which cannot \\ref into the article)."""
+    aux = ARTICLE / "agentic_partition_theory.aux"
+    if aux.exists():
+        m = re.search(r"\\newlabel\{sec:modular\}\{\{(\d+)\}", aux.read_text())
+        if m:
+            return m.group(1)
+    return "2"
+
+
+def resolve_article_refs(tex: str, own: str) -> str:
+    """In the separate document, replace \\ref to labels it does not define by the
+    numbers they have in the article (read from the article's .aux)."""
+    aux = ARTICLE / "agentic_partition_theory.aux"
+    labels = dict(re.findall(r"\\newlabel\{([^}]*)\}\{\{([^}]*)\}", aux.read_text())) if aux.exists() else {}
+    defined = set(re.findall(r"\\label\{([^}]*)\}", own))
+
+    def sub(m):
+        lab = m.group(1)
+        if lab in defined or lab not in labels:
+            return m.group(0)
+        return labels[lab] + " of the article"
+
+    return re.sub(r"\\ref\{([^}]*)\}", sub, tex)
+
+
+def bibliography_for(tex: str) -> str:
+    """The article's bibitems for the keys cited in tex, as a thebibliography."""
+    keys = []
+    for group in re.findall(r"\\cite(?:\[[^\]]*\])?\{([^}]*)\}", tex):
+        for k in group.split(","):
+            if k.strip() not in keys:
+                keys.append(k.strip())
+    main = (ARTICLE / "agentic_partition_theory.tex").read_text()
+    bib = main[main.index("\\begin{thebibliography}"):main.index("\\end{thebibliography}")]
+    items = re.split(r"(?=\\bibitem)", bib)
+    found = {re.match(r"\\bibitem(?:\[[^\]]*\])?\{([^}]*)\}", it).group(1): it.rstrip()
+             for it in items if it.startswith("\\bibitem")}
+    missing = [k for k in keys if k not in found]
+    assert not missing, f"no bibitem for {missing}"
+    return ("\\begin{thebibliography}{99}\n\n" + "\n\n".join(found[k] for k in keys)
+            + "\n\n\\end{thebibliography}\n")
+
+
+def render(subs, data, part="main") -> tuple[str, dict]:
+    """part 'main': groups of level at most LARGE_LEVEL, for the article;
+    part 'large': the groups above it, for the separate supplement."""
+    large = part == "large"
+
+    def keep_id(idt):
+        # by the level L of the group Gamma_1(L) the proof runs on
+        big = data["proofs"][idt.id]["level"] > LARGE_LEVEL
+        return big if large else not big
+
     PROOFS_WRITTEN[0] = 0
     CAPTIONS_WRITTEN[0] = 0
     POLY_REG.clear()
@@ -2510,9 +2579,27 @@ def render(subs, data) -> tuple[str, dict]:
     ws = supp.append
     w("% Generated by article/make_modular_equations.py; do not edit by hand.")
     w("")
+    app = "appx:tables" if large else "app:tables"
+    if large:
+        w(
+            f"This document collects the identities of Section~{main_section_number()} of"
+            " \\emph{Agentic Partition Theory -- Ego Death} whose proofs run on a group"
+            f" $\\Gamma_1(L)$ with $L>{LARGE_LEVEL}$. Notation, conventions and the method"
+            " are those of that section, which also contains the tables of least degrees"
+            " and the other identities for the groups below."
+        )
+        w("")
+    else:
+        w(
+            "Similar identities whose proofs run on a group $\\Gamma_1(L)$ with"
+            f" $L>{LARGE_LEVEL}$ (<<LARGE_COUNT>> identities, on <<LARGE_GROUPS>> groups) are"
+            " collected in a separate document, which is available to interested parties."
+            " Below are those with $L\\le 50$."
+        )
+        w("")
     w(
         "The proof data for every identity, one table per identity, are collected in"
-        " Appendix~\\ref{app:tables}. The first three proofs are written out in full;"
+        f" Appendix~\\ref{{{app}}}. The first three proofs are written out in full;"
         " the rest give only the number of monomials, the group, and the valence bound,"
         " and in each the $q$-expansion vanishes through that bound, as recorded in its"
         " table. In long products we write"
@@ -2547,15 +2634,23 @@ def render(subs, data) -> tuple[str, dict]:
     counts = {}
     seen_terms = {}
     flagged = []
+    nlarge, glarge = 0, 0
     for sub in subs:
+        kept = [g for g in sub["groups"] if any(keep_id(i) for i in g.identities)]
+        if large:
+            nlarge += sum(1 for g in kept for i in g.identities if keep_id(i))
+            glarge += len(kept)
+        if large and not kept:
+            continue
         w("")
-        w(f"\\subsection{{{sub['title']}}}\\label{{sub:{sub['key']}}}")
+        lab = f"subx:{sub['key']}" if large else f"sub:{sub['key']}"
+        w(f"\\subsection{{{sub['title']}}}\\label{{{lab}}}")
         w("")
-        if sub["intro"]:
+        if sub["intro"] and not large:
             w(intro_tex(sub["intro"], data, sub, subs))
             w("")
         n = 0
-        for grp in sub["groups"]:
+        for grp in kept:
             facts = data["groups"][grp.key]
             if grp.title:
                 w(
@@ -2568,7 +2663,7 @@ def render(subs, data) -> tuple[str, dict]:
             if d:
                 w(d)
                 w("")
-            for idt in grp.identities:
+            for idt in [i for i in grp.identities if keep_id(i)]:
                 p = proofs[idt.id]
                 if failed(p):
                     flagged.append((idt.id, failed(p)))
@@ -2619,7 +2714,7 @@ def render(subs, data) -> tuple[str, dict]:
             if grp.title:
                 w("\\FloatBarrier")
                 w("")
-        for e in sub["extra"]:
+        for e in ([] if large else sub["extra"]):
             if e == "COVERS_REMARK":
                 w(covers_remark(subs))
             elif e == "GENUS2_REMARK":
@@ -2629,7 +2724,7 @@ def render(subs, data) -> tuple[str, dict]:
             else:
                 w(e)
             w("")
-        if sub["literature"]:
+        if sub["literature"] and not large:
             w(literature_tex(sub["literature"]))
             w("")
         w("\\FloatBarrier")
@@ -2639,7 +2734,8 @@ def render(subs, data) -> tuple[str, dict]:
     ws("\\FloatBarrier")
     return (
         "\n".join(out) + "\n",
-        {"counts": counts, "flagged": flagged, "supp": "\n".join(supp) + "\n"},
+        {"counts": counts, "flagged": flagged, "supp": "\n".join(supp) + "\n",
+         "nlarge": nlarge, "glarge": glarge},
     )
 
 
@@ -2672,16 +2768,30 @@ def main():
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     data = compute(subs, cache, args.recompute, args.jobs, partial=bool(args.only))
     CACHE.write_text(json.dumps(data, indent=1) + "\n")
-    tex, summary = render(subs, data)
+    def finish(tex):
+        tex = wrap_equations(tex)
+        tex = wrap_products(tex)
+        tex, ncomp = compress_displays(tex)
+        tex, nent = compress_entries(tex)
+        print(f"definition entries put on one line: {nent}; displays: {ncomp}")
+        return tex
+
     OUT.parent.mkdir(exist_ok=True)
-    tex = wrap_equations(tex)
-    tex = wrap_products(tex)
-    tex, ncomp = compress_displays(tex)
-    tex, nent = compress_entries(tex)
-    print(f"definition entries put on one line: {nent}")
-    print(f"displays put on one line: {ncomp}")
-    OUT.write_text(tex)
+    # the groups of level above LARGE_LEVEL: a separate document
+    ltex, lsum = render(subs, data, part="large")
+    ltex = finish(ltex)
+    own = ltex + lsum["supp"]
+    LARGE_OUT.write_text(resolve_article_refs(ltex, own))
+    LARGE_SUPP.write_text(resolve_article_refs(lsum["supp"], own))
+    LARGE_BIB.write_text(bibliography_for(own))
+    tex, summary = render(subs, data, part="main")
+    tex = tex.replace("<<LARGE_COUNT>>", str(lsum["nlarge"]))
+    tex = tex.replace("<<LARGE_GROUPS>>", str(lsum["glarge"]))
+    OUT.write_text(finish(tex))
     SUPP.write_text(summary["supp"])
+    summary["flagged"] += lsum["flagged"]
+    print(f"wrote {LARGE_OUT.relative_to(ROOT)}: {lsum['nlarge']} identities on"
+          f" {lsum['glarge']} groups of level above {LARGE_LEVEL}")
     total = sum(summary["counts"].values())
     print(f"wrote {OUT.relative_to(ROOT)}: {total} identities")
     for k, n in summary["counts"].items():
