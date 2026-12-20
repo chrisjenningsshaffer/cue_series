@@ -1,0 +1,20 @@
+(1) eta vs theta multiplier on Gamma(24): 8 elements, max |ratio - 1| = 4.41e-45
+    contrast Gamma(12): max |ratio - 1| = 2.0 (nonzero: Gamma(12) does not suffice)
+(2) theta(tau/2) vs eta^3/(c tau+d) on Gamma(8): 8 elements, max |ratio - 1| = 3.6e-36
+(3) c=3: mu~ torsion functions h_x, 12 points x 3 elements of Gamma(8c^2): max |ratio/j_theta - 1| = 3.59e-40
+(3) c=5: mu~ torsion functions h_x, 12 points x 3 elements of Gamma(8c^2): max |ratio/j_theta - 1| = 3.36e-82
+(4) c=3: 9 slots x 2 elements of Gamma(16c^2): max |ratio/j_theta - 1| = 4.36e-114
+    contrast gamma=(1, 0, 72, 1) in Gamma(8c^2)\Gamma(16c^2): deviations by slot type: E(0, 1):2.0, E(1, 0):2.0, E(1, 1):2.0, E(1, 2):2.0, O(0, 1):1.5e-72, O(1, 0):2.6e-84, O(1, 1):1.4e-72, O(1, 2):1.4e-72, Op(0, 1):2.0
+(4) c=5: 9 slots x 2 elements of Gamma(16c^2): max |ratio/j_theta - 1| = 3.64e-241
+    contrast gamma=(1201, -7200, 200, -1199) in Gamma(8c^2)\Gamma(16c^2): deviations by slot type: E(0, 1):2.0, E(0, 2):2.0, E(1, 0):2.0, E(1, 1):2.0, E(1, 2):2.0, E(1, 3):2.0, E(1, 4):2.0, O(0, 1):7.5e-168, O(0, 2):6.5e-135
+(5) u=4: M_u(gamma) = I on Gamma(2u^2): 0 failures in 300 (point, gamma) pairs; on Gamma(u^2): 25 of 25 elements give M_u != I
+(5) u=5: M_u(gamma) = I on Gamma(2u^2): 0 failures in 600 (point, gamma) pairs; on Gamma(u^2): 0 of 25 elements give M_u != I
+(5) u=6: M_u(gamma) = I on Gamma(2u^2): 0 failures in 600 (point, gamma) pairs; on Gamma(u^2): 25 of 25 elements give M_u != I
+(5) u=8: M_u(gamma) = I on Gamma(2u^2): 0 failures in 1200 (point, gamma) pairs; on Gamma(u^2): 25 of 25 elements give M_u != I
+(5) u=9: M_u(gamma) = I on Gamma(2u^2): 0 failures in 1800 (point, gamma) pairs; on Gamma(u^2): 0 of 25 elements give M_u != I
+(5) u=10: M_u(gamma) = I on Gamma(2u^2): 0 failures in 1800 (point, gamma) pairs; on Gamma(u^2): 25 of 25 elements give M_u != I
+(5) u=12: M_u(gamma) = I on Gamma(2u^2): 0 failures in 2400 (point, gamma) pairs; on Gamma(u^2): 25 of 25 elements give M_u != I
+(5) u=46: M_u(gamma) = I on Gamma(2u^2): 0 failures in 39600 (point, gamma) pairs; on Gamma(u^2): 25 of 25 elements give M_u != I
+(6) u=4: fhat_x, 6 points x 2 elements of Gamma(96): max |ratio/j_theta - 1| = 8.34e-53
+(6) u=6: fhat_x, 6 points x 2 elements of Gamma(72): max |ratio/j_theta - 1| = 4.42e-63
+(6) u=5 (Gamma(600), ~480 digits) not run to completion: stopped for time.

@@ -135,3 +135,46 @@ def test_bcc_exact_formula_small(scripts):
     assert out.returncode == 0, out.stderr[-2000:]
     assert "all 1 <= n <= 30" in out.stdout
     assert "all round correctly: True" in out.stdout
+
+
+# Dyson's rank at every modulus u, the overpartition M2-rank at odd c, and the
+# unitary-representation proof both rest on (CIRCLE_METHOD.md sections 4-6).
+
+
+def test_dyson_rank_representation(scripts):
+    out = run(scripts, "rank_composite/rho_check.py")
+    assert "failures: 0" in out
+    assert not re.search(r"failures: [1-9]", out)
+
+
+def test_dyson_rank_no_theta_correction(scripts):
+    out = run(scripts, "rank_composite/g3_classes.py")
+    assert "violations 0" in out
+    assert not re.search(r"violations [1-9]", out)
+    assert "False" not in out
+
+
+@pytest.mark.slow
+def test_dyson_rank_closed_form(scripts):
+    out = run(scripts, "rank_composite/g1_closedform.py")
+    assert "support mismatches 0" in out
+    assert not re.search(r"(mismatches|violations) [1-9]", out)
+
+
+def test_m2_rank_weil_embedding(scripts):
+    out = run(scripts, "overpartition_rank/shadow_embedding.py")
+    assert "all injective: True" in out
+
+
+def test_m2_rank_realness(scripts):
+    out = run(scripts, "overpartition_rank/realness_check.py")
+    (diff,) = floats_after(out, "112 cases, max difference")
+    assert diff < 1e-12
+
+
+def test_unitary_kloosterman_sums(scripts):
+    out = run(scripts, "unitary_aa/rho_u_plus_sums.py")
+    errors = floats_after(out, "|G_k - S_Q(-k)| <=")
+    errors += floats_after(out, "T_k(rc.kterm)|/max(1,|T_k|) =")
+    assert len(errors) >= 8
+    assert max(errors) < 1e-20

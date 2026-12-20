@@ -1,0 +1,26 @@
+(a) Lemma PP against the exact holomorphic q-expansion
+    u =   7: 48 points; support mismatches 0; max coefficient deviation 4.73e-41; max number of polar terms 1
+    u =  12: 96 points; support mismatches 0; max coefficient deviation 1.64e-40; max number of polar terms 1
+    u =  35: 576 points; support mismatches 0; max coefficient deviation 2.51e-40; max number of polar terms 2
+    u =  46: 528 points; support mismatches 0; max coefficient deviation 8.09e-40; max number of polar terms 2
+    u =  60: 461 points; support mismatches 0; max coefficient deviation 3.39e-40; max number of polar terms 3
+    u =  90: 432 points; support mismatches 0; max coefficient deviation 3.1e-40; max number of polar terms 4
+    u = 120: 401 points; support mismatches 0; max coefficient deviation 4.59e-40; max number of polar terms 5
+
+(b) closed-form c_A (Lemma PP + Prop. 1.3) against Theorem A, all cusps k <= 120
+    u =   8: 8772 cusps (k <= 120), 3671 terms, 0 cusps with >= 2 terms; support mismatches 0; max |c_closed - c_ThmA| = 7.0e-40; Dedekind identity violations 0
+    u =   9: 13158 cusps (k <= 120), 4446 terms, 0 cusps with >= 2 terms; support mismatches 0; max |c_closed - c_ThmA| = 6.25e-40; Dedekind identity violations 0
+    u =  10: 8772 cusps (k <= 120), 2959 terms, 0 cusps with >= 2 terms; support mismatches 0; max |c_closed - c_ThmA| = 6.26e-40; Dedekind identity violations 0
+    u =  12: 8772 cusps (k <= 120), 3689 terms, 0 cusps with >= 2 terms; support mismatches 0; max |c_closed - c_ThmA| = 1.27e-36; Dedekind identity violations 0
+    u =  15: 17544 cusps (k <= 120), 6264 terms, 0 cusps with >= 2 terms; support mismatches 0; max |c_closed - c_ThmA| = 9.3e-40; Dedekind identity violations 0
+    u =  18: 13158 cusps (k <= 120), 4998 terms, 0 cusps with >= 2 terms; support mismatches 0; max |c_closed - c_ThmA| = 1.33e-36; Dedekind identity violations 0
+    u =  35: 52632 cusps (k <= 120), 19494 terms, 3150 cusps with >= 2 terms; support mismatches 0; max |c_closed - c_ThmA| = 1.69e-39; Dedekind identity violations 0
+    u =  46: 48246 cusps (k <= 120), 18738 terms, 2757 cusps with >= 2 terms; support mismatches 0; max |c_closed - c_ThmA| = 1.6e-39; Dedekind identity violations 0
+    u =  60: 8816 cusps (k <= 60), 3926 terms, 459 cusps with >= 2 terms; support mismatches 0; max |c_closed - c_ThmA| = 2.8e-37; Dedekind identity violations 0
+    u =  90: 13224 cusps (k <= 60), 5742 terms, 682 cusps with >= 2 terms; support mismatches 0; max |c_closed - c_ThmA| = 1.89e-38; Dedekind identity violations 0
+    u = 120: 17632 cusps (k <= 60), 8402 terms, 985 cusps with >= 2 terms; support mismatches 0; max |c_closed - c_ThmA| = 3.19e-38; Dedekind identity violations 0
+
+(c) T_k^vec(n) (from hol_terms) against T_k(n), u = 46, 90, k <= 30
+    u = 46: 120 terms: max |T_vec - T_k|/max(1,|T_k|) = 3.99e-40
+    u = 90: 180 terms: max |T_vec - T_k|/max(1,|T_k|) = 7.38e-40
+run time 59.4 s

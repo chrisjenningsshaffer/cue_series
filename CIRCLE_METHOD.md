@@ -1,6 +1,6 @@
 # Exact formulas by the circle method
 
-This folder records three exact-formula results for coefficients of mock and
+This folder records exact-formula results for coefficients of mock and
 mixed false modular forms, obtained by the Hardy–Ramanujan–Rademacher circle
 method and its extensions. Each was checked by an independent referee, whose
 report is committed beside it. The headline claims below follow the referees'
@@ -13,10 +13,13 @@ verdicts, including where they found the significance modest.
 | [circle_method/overpartition_spt.md](circle_method/overpartition_spt.md) | exact formulas for the overpartition spt functions and M2spt |
 | [circle_method/overpartition_spt_gaps.md](circle_method/overpartition_spt_gaps.md) | closing the two gaps (G1), (G2) in the proof of Theorems 2–3 |
 | [circle_method/bcc.md](circle_method/bcc.md), [circle_method/bcc_gaps.md](circle_method/bcc_gaps.md) | asymptotic and exact formula for the Bringmann–Cossaboom–Craig function P̄(q²)φ(q) |
+| [circle_method/dyson_rank.md](circle_method/dyson_rank.md), [circle_method/dyson_rank_gaps.md](circle_method/dyson_rank_gaps.md) | Dyson's rank at every modulus u: principal parts, asymptotics, and the exact formula for every u ≥ 2 |
+| [circle_method/m2_rank.md](circle_method/m2_rank.md), [circle_method/m2_rank_gaps.md](circle_method/m2_rank_gaps.md) | the overpartition M₂-rank modulo odd c: asymptotics and the exact formula |
+| [circle_method/unitary_proof.md](circle_method/unitary_proof.md), [circle_method/unitary_audit.md](circle_method/unitary_audit.md) | Andersen–Anderson-type cancellation, Poincaré series at s = 3/4 and Bruinier–Funke vanishing for any unitary representation; audit of the citations it replaces |
 | `circle_method/referee_*.md` | the referee reports (for the BCC result, a summary of three rounds) |
 | [circle_method/survey.md](circle_method/survey.md), [circle_method/notes.md](circle_method/notes.md) | literature survey of circle-method results for mock forms, and background notes |
 | `scripts/circle/` | the scripts behind every numerical claim |
-| `tests/test_circle_method.py` | runs the fast checks (about 90 s) |
+| `tests/test_circle_method.py` | runs the fast checks (about 2 min; one more with `--runslow`) |
 
 The write-ups call each other by their working names: "RESULTS" is the main
 write-up of each project (`rank_exact_N6.md`, `cesana_family.md`,
@@ -198,4 +201,106 @@ every n ≤ 500. At n = 2000, where c(n) ≈ 10³⁹, the error at K = 320 is be
 - BCC's printed Thm 1.2(2)–(4) disagree with brute-force counts under their own
   definitions; see `bcc.md` §6. Our classification of those families is
   numerical only.
+
+## 4. Kloosterman-sum cancellation for unitary representations
+
+Sections 5 and 6 need three analytic inputs for vector-valued harmonic Maass
+forms of weight ±1/2 whose representation is unitary but not a Weil
+representation. The literature states them for Weil representations, and the
+citations originally used do not cover the case needed (`unitary_audit.md`):
+- Whalen's preprint proves only the case of two positive indices.
+- The L² continuation arguments do not apply to Poincaré series that grow.
+- Andersen–Anderson's §5 (arXiv:2509.02777, an unrefereed preprint) is a sketch.
+
+`unitary_proof.md` proves them for every finite-dimensional unitary ρ of
+Mp₂(Z) with ρ(Z) = e(−k/2), k = ±1/2:
+- **Theorem A.** For indices of opposite sign, Σ_{c≤x} S_ρ(m,n,c)/c is a
+  finite sum of terms x^{2s_j−1} with s_j < 3/4, plus O(x^{1/3+ε}). The term from
+  the eigenvalue 3/16 vanishes. Only the trivial bound |S| ≤ c is used. For a
+  non-congruence ρ the power saving exists but is not effective.
+- **Theorem B.** The harmonic Maass–Poincaré series with a negative principal
+  part continues to s = 3/4 with no pole, and its coefficients are the
+  Kloosterman–Bessel series.
+- **Theorem C.** A Bruinier–Funke-type vanishing.
+
+The theta-correction step in sections 5 and 6 also needs a congruence kernel;
+§5 of the file proves that both representations have one. Refereed in two
+rounds (`referee_unitary.md`, `referee_unitary_2.md`), with verdict "accepted".
+
+## 5. Dyson's rank at every modulus
+
+Let A(l/u; n) be the coefficients of R(ζ_u^l; q), the rank generating function at
+a root of unity. Exact Rademacher-type formulas were known for u = 2
+(Bringmann–Ono), u = 3 and primes (Sun), and u = 4, 6 (Andersen–Anderson).
+
+**Theorem C** (`dyson_rank.md`, `dyson_rank_gaps.md`). For every u ≥ 2, l prime to u
+and n ≥ 1, A(l/u; n) = Σ_{k≥1} T_k(n), with T_k the explicit closed form of
+`dyson_rank.md` §2.1. The series converges in order of increasing k. This
+includes the formerly open moduli 8, 9, 10, 12, 14, 15, … and the formerly
+exceptional ones 46, 69, 92, 94, 95, 115, 119, ….
+
+The proof has three parts:
+- **G1.** The completed rank functions at all u-torsion points form one
+  vector-valued harmonic Maass form for an explicit monomial representation
+  ρ_u⁺, induced from Garvan's character on Γ₁(u) and restricted to the
+  (−i)-eigenspace.
+- **Analytic input.** Section 4 applied to ρ_u⁺. The circle-method sums are
+  exactly the Kloosterman sums of ρ_u⁺.
+- **G3.** A new argument, via Serre–Stark and Shimura's theta inversion, shows
+  M_{1/2}(ρ_u⁺) = 0, so there is no theta correction for any u.
+
+T_k^vec = T_k is proved by algebra, so the closed form does not depend on the
+unwritten steps of Theorem A. The proof is modulo cited results: Zwegers'
+transformation law, Shimura, Serre–Stark, Bruinier's constant, Roelcke and
+Duke–Friedlander–Iwaniec (listed in `dyson_rank_gaps.md` §6). Also proved:
+- principal parts at every cusp;
+- corrected signs in Bringmann's 2009 formula for even u, as an extension of her
+  odd-modulus theorem (one sign factor is proved, the other only checked);
+- Weil-type bounds.
+
+Theorem B, the asymptotic expansion with error O(n^{1/4} log n), is still a
+sketch.
+
+Numerics:
+- For u ∈ {4, 6, 8, 9, 10, 12}, all l and n ≤ 300, the partial sums at K = 2000
+  are within 0.14 of A.
+- At n ≤ 3000, where A ≈ 10³⁴, they are within 0.045.
+- The principal parts agree with Theorem A at 210,726 cusps, for u ≤ 120.
+
+Refereed in two rounds (`referee_dyson_rank.md`, `referee_dyson_rank_2.md`),
+with no mathematical gap found. No exact formula for composite u other than 4
+and 6 was found in the literature through December 2026.
+
+## 6. The overpartition M₂-rank modulo odd c
+
+The generating function of the overpartition M₂-rank at a root of unity is a
+single weight-1/2 Appell–Lerch sum; the theta quotient cancels.
+- **Theorem 2.** Principal parts at every cusp.
+- **Theorem 3** (now unconditional). An asymptotic expansion with error
+  O(n^{1/4}). Its missing lemma is proved by an exact period-integral
+  representation of the non-holomorphic remainder. This error is weaker than
+  what Ciolan's method gives for odd c.
+- **Theorem 4** (`m2_rank.md`, `m2_rank_gaps.md`). The exact Rademacher-type
+  formula for N̄₂(a, c; n) holds for every odd c ≥ 3.
+
+The proof of Theorem 4 rests on four steps:
+- The completed functions form one harmonic Maass form for a monomial
+  representation ρ_V.
+- ρ_V embeds in the Weil representation of the lattice L(4c²), via an injective
+  shadow map. This gives level 16c², and it is proved independently in
+  `unitary_proof.md` §5.
+- Andersen–Anderson's Theorem 5.1 then applies as stated, for the real parts of
+  basis-pair sums. The combinations used are real.
+- A Serre–Stark argument excludes a theta correction.
+
+Even c and an O(n^ε) error term remain open.
+
+Numerics: for c = 3, …, 15 and n ≤ 300, the partial sums converge to the exact
+values. At n ≤ 2000, where the values reach about 10⁶¹, the errors are ≤ 0.24.
+
+Refereed in two rounds (`referee_m2_rank.md`, `referee_m2_rank_2.md`). No
+secondary-term asymptotics or exact formula for the overpartition M₂-rank (or
+Dyson rank) was found in the literature. Some scripts in
+`scripts/circle/overpartition_rank/` read `data_mod.json`; regenerate it first
+with `data_mod.py`.
 

@@ -1,0 +1,27 @@
+(1) Zwegers laws for Ahat_3 (Bringmann 2018 Thm 2.4, ell = 3)
+    max relative error over 4 random (z1,z2,tau), 5 elliptic + 4 modular laws: 2.78e-37
+(2) holomorphic part of Phi(alpha; tau) = q^{-1/24} R(zeta;q)/(zeta^{1/2}-zeta^{-1/2})
+    l/u = 1/8: |Phi - (-zeta^-1 Ahat_3(.,-tau)/eta)| = 1.38e-40; |Phi - q^(-1/24)R/(zeta^1/2-zeta^-1/2) - nonhol| = 8.9e-41
+    l/u = 3/8: |Phi - (-zeta^-1 Ahat_3(.,-tau)/eta)| = 3.5e-41; |Phi - q^(-1/24)R/(zeta^1/2-zeta^-1/2) - nonhol| = 3.55e-41
+    l/u = 2/9: |Phi - (-zeta^-1 Ahat_3(.,-tau)/eta)| = 5.4e-41; |Phi - q^(-1/24)R/(zeta^1/2-zeta^-1/2) - nonhol| = 4.65e-41
+    l/u = 3/10: |Phi - (-zeta^-1 Ahat_3(.,-tau)/eta)| = 6.75e-41; |Phi - q^(-1/24)R/(zeta^1/2-zeta^-1/2) - nonhol| = 7.52e-41
+    l/u = 5/12: |Phi - (-zeta^-1 Ahat_3(.,-tau)/eta)| = 5.89e-41; |Phi - q^(-1/24)R/(zeta^1/2-zeta^-1/2) - nonhol| = 3.73e-41
+    l/u = 1/6: |Phi - (-zeta^-1 Ahat_3(.,-tau)/eta)| = 1.0e-40; |Phi - q^(-1/24)R/(zeta^1/2-zeta^-1/2) - nonhol| = 9.41e-41
+    R(zeta;q) Appell form vs sum A(l/u;n) q^n, l/u = 1/8: 2.36e-41
+    R(zeta;q) Appell form vs sum A(l/u;n) q^n, l/u = 5/12: 2.3e-41
+(3) vector-valued law fhat_x(g tau) = e(t) (c tau+d)^{1/2} fhat_y(tau), (y, t) = rho_entry(x, g)
+    u =  8: 42 checks (6 points x 7 matrices), max rel. error 8.65e-40
+    u =  9: 42 checks (6 points x 7 matrices), max rel. error 2.06e-39
+    u = 10: 42 checks (6 points x 7 matrices), max rel. error 1.63e-39
+    u = 12: 42 checks (6 points x 7 matrices), max rel. error 1.48e-39
+    u =  6: 42 checks (6 points x 7 matrices), max rel. error 6.48e-40
+(3b) exact holomorphic part hol_terms(a,b) (q-series, incl. the sgn-mismatch pieces of S):
+     fhat_x - hol_x - nonhol_x = 0, nonhol_x from erfc pieces only
+    u =  8: 7 points, max |fhat - hol - nonhol| = 4.37e-41
+    u =  9: 7 points, max |fhat - hol - nonhol| = 3.49e-41
+    u = 10: 7 points, max |fhat - hol - nonhol| = 1.03e-40
+    u = 12: 7 points, max |fhat - hol - nonhol| = 4.86e-41
+(4) harmonicity: Delta_{1/2} fhat_x = 0 (central differences, step 1e-8, 40 digits)
+    u =  8: 5 points, max |Delta_1/2 fhat|/|fhat| = 6.47e-17
+    u = 12: 5 points, max |Delta_1/2 fhat|/|fhat| = 1.67e-16
+run time 7.9 s (mp.dps = 40)

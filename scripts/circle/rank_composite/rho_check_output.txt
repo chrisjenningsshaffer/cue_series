@@ -1,0 +1,15 @@
+u =  8: |X_u| = 48; 60 random pairs (g1, g2): M(g1 g2) = M(g1)M(g2) failures: 0; metaplectic cocycle failures: 0
+u =  9: |X_u| = 72; 60 random pairs (g1, g2): M(g1 g2) = M(g1)M(g2) failures: 0; metaplectic cocycle failures: 0
+u = 10: |X_u| = 72; 60 random pairs (g1, g2): M(g1 g2) = M(g1)M(g2) failures: 0; metaplectic cocycle failures: 0
+u = 12: |X_u| = 96; 60 random pairs (g1, g2): M(g1 g2) = M(g1)M(g2) failures: 0; metaplectic cocycle failures: 0
+u = 46: |X_u| = 1584; 60 random pairs (g1, g2): M(g1 g2) = M(g1)M(g2) failures: 0; metaplectic cocycle failures: 0
+
+(iii) multiplier of fhat_{(0,l/u)} on Gamma_1(u) against mu(c,d,l,u) psi^{-1}
+u =  5: mismatches with mu (Gamma_1(u)): 0;  nontrivial character on Gamma_1(2u^2): 0/160
+u =  7: mismatches with mu (Gamma_1(u)): 0;  nontrivial character on Gamma_1(2u^2): 0/240
+u =  8: mismatches with mu (Gamma_1(u)): 0;  nontrivial character on Gamma_1(2u^2): 0/160
+u =  9: mismatches with mu (Gamma_1(u)): 0;  nontrivial character on Gamma_1(2u^2): 0/240
+u = 10: mismatches with mu (Gamma_1(u)): 0;  nontrivial character on Gamma_1(2u^2): 0/160
+u = 12: mismatches with mu (Gamma_1(u)): 0;  nontrivial character on Gamma_1(2u^2): 0/160
+u = 46: mismatches with mu (Gamma_1(u)): 0;  nontrivial character on Gamma_1(2u^2): 0/880
+run time 13.9 s

@@ -1,0 +1,9 @@
+(a) identity 1 residual: 0
+(a) identity 2 residual: 0
+(b) residual: 0
+(c) residual: 0
+(d) k=0.5 s=0.75 n=1.667: |(Delta_k+s(1-s))u| = 1.11e-33
+(d) k=0.5 s=0.75 n=-1.667: |(Delta_k+s(1-s))u| = 1.84e-34
+(d) k=-0.5 s=(0.6 + 2.0j) n=0.875: |(Delta_k+s(1-s))u| = 3.45e-33
+(d) k=0.5 s=0.7 n=-0.04167: |(Delta_k+s(1-s))u| = 2.47e-32
+(e) W_{1/4,1/4}(4 pi n y) / ((4 pi n y)^{1/4} e^{-2 pi n y}) = 1.0

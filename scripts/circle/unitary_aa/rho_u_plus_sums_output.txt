@@ -1,0 +1,20 @@
+u=8, l=1: 2 principal exponents; (a) max|rho(Z)Q + iQ| = 8.99e-31, max|rho(T)Q - e(m)Q| = 4.56e-31
+    (b) max over n in [1, 7], k <= 24, m~: |G_k - S_Q(k)|, |G_k - S_Q(-k)| <= 1.88e-29
+    (c) the factor-2 version: min |2 S_Q(k) - G_k|/|G_k| = 1.0 (so G_k != 2 S_Q)
+    (d) max |T_k^vec(from S_Q) - T_k(rc.kterm)|/max(1,|T_k|) = 7.57e-31
+u=8, l=3: 2 principal exponents; (a) max|rho(Z)Q + iQ| = 8.99e-31, max|rho(T)Q - e(m)Q| = 4.56e-31
+    (b) max over n in [1, 7], k <= 24, m~: |G_k - S_Q(k)|, |G_k - S_Q(-k)| <= 7.35e-30
+    (c) the factor-2 version: min |2 S_Q(k) - G_k|/|G_k| = 1.0 (so G_k != 2 S_Q)
+    (d) max |T_k^vec(from S_Q) - T_k(rc.kterm)|/max(1,|T_k|) = 1.75e-30
+u=9, l=2: 2 principal exponents; (a) max|rho(Z)Q + iQ| = 1.74e-30, max|rho(T)Q - e(m)Q| = 1.05e-30
+    (b) max over n in [1, 7], k <= 24, m~: |G_k - S_Q(k)|, |G_k - S_Q(-k)| <= 3.03e-29
+    (c) the factor-2 version: min |2 S_Q(k) - G_k|/|G_k| = 1.0 (so G_k != 2 S_Q)
+    (d) max |T_k^vec(from S_Q) - T_k(rc.kterm)|/max(1,|T_k|) = 1.74e-30
+u=12, l=5: 2 principal exponents; (a) max|rho(Z)Q + iQ| = 2.62e-30, max|rho(T)Q - e(m)Q| = 1.22e-30
+    (b) max over n in [1, 7], k <= 16, m~: |G_k - S_Q(k)|, |G_k - S_Q(-k)| <= 2.43e-29
+    (c) the factor-2 version: min |2 S_Q(k) - G_k|/|G_k| = 1.0 (so G_k != 2 S_Q)
+    (d) max |T_k^vec(from S_Q) - T_k(rc.kterm)|/max(1,|T_k|) = 3.09e-30
+u=5, l=1: 1 principal exponents; (a) max|rho(Z)Q + iQ| = 5.49e-31, max|rho(T)Q - e(m)Q| = 9.86e-32
+    (b) max over n in [1, 7], k <= 24, m~: |G_k - S_Q(k)|, |G_k - S_Q(-k)| <= 5.26e-30
+    (c) the factor-2 version: min |2 S_Q(k) - G_k|/|G_k| = 1.0 (so G_k != 2 S_Q)
+    (d) max |T_k^vec(from S_Q) - T_k(rc.kterm)|/max(1,|T_k|) = 5.46e-31

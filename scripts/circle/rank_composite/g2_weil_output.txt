@@ -1,0 +1,9 @@
+(D) 17468 sums D_{k,r}(n) (u <= 30, all l, k <= 120, n in {1, 29}, all r with delta > 0): max |D - (-1)^M A_k(n, m0)| = 6.02e-11
+(B) 4066 pairs (l/u, k), u <= 30, u | k <= 240: max |W(h) - W(h+d)| = 8.05e-10; max |B_k(29) - sum_r w^(r) A_k(29, rk/d)| = 1.64e-09
+
+Weil scale: max over n <= 60 of |sum| / (sqrt(k) tau(k)), tau = number of divisors
+u =  8, k <= 360: max |B_k| sin(pi/u)/(sqrt k tau(k)) = 0.245 at (l,k,n) = (1, 8, 25); max |D_k,0|/(sqrt k tau(k)) = 1.000 at (1, 1, 1)
+u =  9, k <= 360: max |B_k| sin(pi/u)/(sqrt k tau(k)) = 0.375 at (l,k,n) = (2, 9, 55); max |D_k,0|/(sqrt k tau(k)) = 1.000 at (1, 1, 1)
+u = 10, k <= 360: max |B_k| sin(pi/u)/(sqrt k tau(k)) = 0.234 at (l,k,n) = (3, 50, 43); max |D_k,0|/(sqrt k tau(k)) = 1.000 at (1, 1, 1)
+u = 12, k <= 360: max |B_k| sin(pi/u)/(sqrt k tau(k)) = 0.114 at (l,k,n) = (5, 348, 10); max |D_k,0|/(sqrt k tau(k)) = 1.000 at (1, 1, 1)
+run time 34.5 s

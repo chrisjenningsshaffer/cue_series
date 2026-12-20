@@ -666,7 +666,8 @@ in [NAHM_FAMILY.md](NAHM_FAMILY.md), checked by `tests/test_nahm_family.py`.
 
 Exact circle-method formulas for Cesana's false theta quotients at every `N`
 (including her excluded family `N = 6M^2`, and so the rank `N(m,n)` at fixed
-`m`), and for the overpartition spt functions, are in
+`m`), for the overpartition spt functions, for Dyson's rank at every modulus and
+for the overpartition M2-rank at odd moduli, are in
 [CIRCLE_METHOD.md](CIRCLE_METHOD.md), checked by `tests/test_circle_method.py`.
 
 A corrected lower bound for the orders of Zwegers' mu~ at cusps (fixing

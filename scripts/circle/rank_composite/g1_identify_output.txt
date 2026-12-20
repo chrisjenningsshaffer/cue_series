@@ -1,0 +1,11 @@
+u = 8: l in [1, 3]; 2204 cusps h/k, k <= 60; 913 principal-part terms (0 constant terms): max |c_vec - c_ThmA| = 2.99e-30; delta -> delta + k changes nothing (k <= 12): 1.89e-30
+u = 9: l in [1, 2, 4]; 3306 cusps h/k, k <= 60; 1070 principal-part terms (0 constant terms): max |c_vec - c_ThmA| = 4.71e-30; delta -> delta + k changes nothing (k <= 12): 1.94e-30
+u = 10: l in [1, 3]; 2204 cusps h/k, k <= 60; 753 principal-part terms (0 constant terms): max |c_vec - c_ThmA| = 3.94e-30; delta -> delta + k changes nothing (k <= 12): 1.08e-30
+u = 12: l in [1, 5]; 2204 cusps h/k, k <= 60; 933 principal-part terms (274 constant terms): max |c_vec - c_ThmA| = 3.4e-27; delta -> delta + k changes nothing (k <= 12): 1.95e-30
+
+(b) T_k^vec(n) against Theorem C T_k(n) (rc.kterm, 30 digits)
+u = 8: 480 pairs (l, n, k), n in [1, 7, 50, 300], k <= 60: max |T_vec - T_k|/max(1,|T_k|) = 5.57e-28
+u = 9: 720 pairs (l, n, k), n in [1, 7, 50, 300], k <= 60: max |T_vec - T_k|/max(1,|T_k|) = 2.08e-28
+u = 10: 480 pairs (l, n, k), n in [1, 7, 50, 300], k <= 60: max |T_vec - T_k|/max(1,|T_k|) = 5.18e-28
+u = 12: 480 pairs (l, n, k), n in [1, 7, 50, 300], k <= 60: max |T_vec - T_k|/max(1,|T_k|) = 2.19e-28
+run time 5.6 s

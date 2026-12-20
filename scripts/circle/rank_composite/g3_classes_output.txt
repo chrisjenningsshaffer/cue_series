@@ -1,0 +1,26 @@
+(a) exponent classes of y = (l/u, 0)
+    u =   8: 86 exponents checked, violations 0; -36 l^2 != 0 mod p for p in []: True
+    u =   9: 140 exponents checked, violations 0; -36 l^2 != 0 mod p for p in []: True
+    u =  10: 106 exponents checked, violations 0; -36 l^2 != 0 mod p for p in [5]: True
+    u =  12: 116 exponents checked, violations 0; -36 l^2 != 0 mod p for p in []: True
+    u =  35: 1068 exponents checked, violations 0; -36 l^2 != 0 mod p for p in [5, 7]: True
+    u =  46: 1042 exponents checked, violations 0; -36 l^2 != 0 mod p for p in [23]: True
+    u =  95: 4058 exponents checked, violations 0; -36 l^2 != 0 mod p for p in [5, 19]: True
+(b) S-transform of unary theta series (Shimura)
+    t = 23, r = 12 (12): ratio theta(-1/w)/(sqrt(w) theta_1(w/(4 r^2 t))) = (0.030096463 - 0.030096463j), spread over 3 w: 2.19e-30
+    t = 23, r = 24 (24): ratio theta(-1/w)/(sqrt(w) theta_1(w/(4 r^2 t))) = (0.021281413 - 0.021281413j), spread over 3 w: 3.52e-31
+    t = 23, r = 60 (60): ratio theta(-1/w)/(sqrt(w) theta_1(w/(4 r^2 t))) = (0.013459548 - 0.013459548j), spread over 3 w: 8.47e-31
+    t = 47, r = 12 (12): ratio theta(-1/w)/(sqrt(w) theta_1(w/(4 r^2 t))) = (0.021053798 - 0.021053798j), spread over 3 w: 1.69e-30
+(c) candidates at the formerly exceptional u <= 150
+    u =  46: (t, r) pairs allowed by level and exponents: 1; v_p(E) - 2 v_p(m) for p | t0 takes the values [1]
+    u =  69: (t, r) pairs allowed by level and exponents: 1; v_p(E) - 2 v_p(m) for p | t0 takes the values [1]
+    u =  92: (t, r) pairs allowed by level and exponents: 3; v_p(E) - 2 v_p(m) for p | t0 takes the values [1]
+    u =  94: (t, r) pairs allowed by level and exponents: 1; v_p(E) - 2 v_p(m) for p | t0 takes the values [1]
+    u =  95: (t, r) pairs allowed by level and exponents: 1; v_p(E) - 2 v_p(m) for p | t0 takes the values [1]
+    u = 115: (t, r) pairs allowed by level and exponents: 3; v_p(E) - 2 v_p(m) for p | t0 takes the values [1]
+    u = 119: (t, r) pairs allowed by level and exponents: 1; v_p(E) - 2 v_p(m) for p | t0 takes the values [1]
+    u = 138: (t, r) pairs allowed by level and exponents: 1; v_p(E) - 2 v_p(m) for p | t0 takes the values [1]
+    u = 141: (t, r) pairs allowed by level and exponents: 1; v_p(E) - 2 v_p(m) for p | t0 takes the values [1]
+    u = 142: (t, r) pairs allowed by level and exponents: 1; v_p(E) - 2 v_p(m) for p | t0 takes the values [1]
+    u = 143: (t, r) pairs allowed by level and exponents: 1; v_p(E) - 2 v_p(m) for p | t0 takes the values [1]
+run time 1.1 s
