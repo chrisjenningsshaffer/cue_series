@@ -1,0 +1,31 @@
+# search E: mode=all range=[2,1500] B=6 H=2h  wall=96s  cpu=960s
+# K values: 1499; classes: 206074; patterns (2^(free-1) summed): 4083170; DFS nodes: 875072
+# ntheta=1 classes not searched (both patterns are single JTP products): 119017
+# hits by ntheta: {1: 0, 2: 31474, 4: 26, 8: 0}; unresolved leaves: 0
+# hits with ntheta >= 3 (K b signs period max|e|):
+K=210 b=1 signs=++++---- L=140 max|e|=1
+K=210 b=11 signs=++++---- L=140 max|e|=1
+K=210 b=13 signs=+++-+--- L=140 max|e|=1
+K=210 b=17 signs=++-+-+-- L=140 max|e|=1
+K=210 b=19 signs=++-+-+-- L=140 max|e|=1
+K=210 b=23 signs=+-++--+- L=140 max|e|=1
+K=240 b=1 signs=+++-+--- L=40 max|e|=1
+K=240 b=1 signs=++----++ L=80 max|e|=1
+K=240 b=7 signs=++++---- L=40 max|e|=1
+K=240 b=7 signs=+-+--+-+ L=80 max|e|=1
+K=240 b=11 signs=++----++ L=80 max|e|=1
+K=240 b=11 signs=+-+-+-+- L=40 max|e|=1
+K=240 b=13 signs=++-+-+-- L=40 max|e|=1
+K=240 b=13 signs=+-+--+-+ L=80 max|e|=1
+K=420 b=1 signs=++++---- L=70 max|e|=1
+K=420 b=11 signs=++++---- L=70 max|e|=1
+K=420 b=13 signs=+++-+--- L=70 max|e|=1
+K=420 b=17 signs=++-+-+-- L=70 max|e|=1
+K=420 b=19 signs=++-+-+-- L=70 max|e|=1
+K=420 b=23 signs=+-++--+- L=70 max|e|=1
+K=840 b=1 signs=++++---- L=35 max|e|=1
+K=840 b=11 signs=++++---- L=35 max|e|=1
+K=840 b=13 signs=+++-+--- L=35 max|e|=1
+K=840 b=17 signs=++-+-+-- L=35 max|e|=1
+K=840 b=19 signs=++-+-+-- L=35 max|e|=1
+K=840 b=23 signs=+-++--+- L=35 max|e|=1

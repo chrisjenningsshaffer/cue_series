@@ -1,0 +1,15 @@
+# Part 1: two-variable check, x-,u-exponents <= 200, k <= 8
+k=1: 9 j-pieces; expansion == -D'_k: True; negatives: 0; terms outside m'_k*Z[[x,u]]: 0; coeff of m'_k = 1 (16.0s)
+k=2: 8 j-pieces; expansion == -D'_k: True; negatives: 0; terms outside m'_k*Z[[x,u]]: 0; coeff of m'_k = 1 (5.0s)
+k=3: 7 j-pieces; expansion == -D'_k: True; negatives: 0; terms outside m'_k*Z[[x,u]]: 0; coeff of m'_k = 1 (2.2s)
+k=4: 7 j-pieces; expansion == -D'_k: True; negatives: 0; terms outside m'_k*Z[[x,u]]: 0; coeff of m'_k = 1 (2.3s)
+k=5: 6 j-pieces; expansion == -D'_k: True; negatives: 0; terms outside m'_k*Z[[x,u]]: 0; coeff of m'_k = 1 (1.4s)
+k=6: 5 j-pieces; expansion == -D'_k: True; negatives: 0; terms outside m'_k*Z[[x,u]]: 0; coeff of m'_k = 1 (1.0s)
+k=7: 4 j-pieces; expansion == -D'_k: True; negatives: 0; terms outside m'_k*Z[[x,u]]: 0; coeff of m'_k = 1 (0.8s)
+k=8: 3 j-pieces; expansion == -D'_k: True; negatives: 0; terms outside m'_k*Z[[x,u]]: 0; coeff of m'_k = 1 (0.6s)
+Part 1 ALL OK: True
+# Part 2: Lemma 2.3, 4 <= C <= 30, total degree <= 50 in (u,v,z) with deg z = 1, deg u = deg v = 1
+Part 2 Lemma 2.3 positivity (within truncation) OK: True
+# Part 3: q-series from the definition, R <= 12, all 1 <= S < R, k <= 8, exponents <= 1500
+Part 3: 1056 cases (D' and D), 1002264 nonzero coefficients in total, all signs as conjectured: True
+# total time 81.3s

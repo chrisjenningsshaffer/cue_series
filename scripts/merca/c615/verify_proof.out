@@ -1,0 +1,11 @@
+# D=150 (x- and u-exponents <= D), k <= 8
+k=1: j=0..7 used, 31 positive pieces; expansion == G_k: True; G_k negatives: 0  (3.5s)
+k=2: j=0..6 used, 21 positive pieces; expansion == G_k: True; G_k negatives: 0  (2.3s)
+k=3: j=0..6 used, 21 positive pieces; expansion == G_k: True; G_k negatives: 0  (2.4s)
+k=4: j=0..5 used, 18 positive pieces; expansion == G_k: True; G_k negatives: 0  (1.6s)
+k=5: j=0..4 used, 15 positive pieces; expansion == G_k: True; G_k negatives: 0  (1.2s)
+k=6: j=0..3 used, 12 positive pieces; expansion == G_k: True; G_k negatives: 0  (0.9s)
+k=7: j=0..2 used, 9 positive pieces; expansion == G_k: True; G_k negatives: 0  (0.7s)
+k=8: j=0..1 used, 6 positive pieces; expansion == G_k: True; G_k negatives: 0  (0.5s)
+ALL OK: True
+# time 13.1s

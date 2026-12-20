@@ -670,6 +670,11 @@ Exact circle-method formulas for Cesana's false theta quotients at every `N`
 for the overpartition M2-rank at odd moduli, are in
 [CIRCLE_METHOD.md](CIRCLE_METHOD.md), checked by `tests/test_circle_method.py`.
 
+Results on truncated theta series around Merca's conjectures (including
+Conjecture 6.15(iii) for all `1 <= S < R` and Ding–Sun's Conjecture 7.1) and on the
+"second class" of Krattenthaler–Merca–Radu product formulae are in
+[MERCA_SERIES.md](MERCA_SERIES.md), checked by `tests/test_merca_series.py`.
+
 A corrected lower bound for the orders of Zwegers' mu~ at cusps (fixing
 Prop. 5.1 of arXiv:1601.06674 when `|{u} - {w}| > 1/2`) is in
 [MOCK_CUSP_ORDERS.md](MOCK_CUSP_ORDERS.md), checked in `tests/test_mock_cusp_orders.py`.

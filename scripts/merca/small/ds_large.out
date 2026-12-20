@@ -1,0 +1,26 @@
+form C R=3 S=1 k=4 l=2 N=20000: #neg=1094 last neg=1100 | n=5000: Y/main=0.3992, n=10000: Y/main=0.5456, n=20000: Y/main=0.6627 | 0.3 s
+form A R=3 S=1 k=4 l=2 N=20000: #neg=957 last neg=957 | 0.3 s
+form C R=5 S=2 k=4 l=2 N=20000: #neg=1816 last neg=1827 | n=5000: Y/main=0.2738, n=10000: Y/main=0.4404, n=20000: Y/main=0.5789 | 0.2 s
+form A R=5 S=2 k=4 l=2 N=20000: #neg=1567 last neg=1568 | 0.2 s
+form C R=3 S=1 k=3 l=1 N=20000: #neg=192 last neg=193 | n=5000: Y/main=0.6894, n=10000: Y/main=0.7722, n=20000: Y/main=0.8346 | 0.3 s
+form A R=3 S=1 k=3 l=1 N=20000: #neg=134 last neg=132 | 0.3 s
+form C R=5 S=1 k=5 l=3 N=20000: #neg=6015 last neg=6041 | n=5000: Y/main=-0.0545, n=10000: Y/main=0.1452, n=20000: Y/main=0.3322 | 0.2 s
+form A R=5 S=1 k=5 l=3 N=20000: #neg=5670 last neg=5681 | 0.2 s
+lemma check form C R=3 S=1 k=4 l=2: P(1)=0, P'(1)=-2 (predicted -2) | n=2500: Y/(-P'(1)Phi)=0.2258, n=10000: Y/(-P'(1)Phi)=0.5456, n=40000: Y/(-P'(1)Phi)=0.7530
+lemma check form A R=3 S=1 k=4 l=2: P(1)=0, P'(1)=-8 (predicted -8) | n=2500: Y/(-P'(1)Phi)=0.2391, n=10000: Y/(-P'(1)Phi)=0.5431, n=40000: Y/(-P'(1)Phi)=0.7482
+lemma check P=1-q^S R=3 S=1: [q^40000]/(S Phi) = 0.9907
+lemma check form C R=5 S=2 k=4 l=2: P(1)=0, P'(1)=-4 (predicted -4) | n=2500: Y/(-P'(1)Phi)=0.0867, n=10000: Y/(-P'(1)Phi)=0.4404, n=40000: Y/(-P'(1)Phi)=0.6886
+lemma check form A R=5 S=2 k=4 l=2: P(1)=0, P'(1)=-14 (predicted -14) | n=2500: Y/(-P'(1)Phi)=0.1143, n=10000: Y/(-P'(1)Phi)=0.4424, n=40000: Y/(-P'(1)Phi)=0.6841
+lemma check P=1-q^S R=5 S=2: [q^40000]/(S Phi) = 0.9875
+lemma check form C R=7 S=3 k=5 l=1: P(1)=0, P'(1)=-12 (predicted -12) | n=2500: Y/(-P'(1)Phi)=0.0536, n=10000: Y/(-P'(1)Phi)=0.3584, n=40000: Y/(-P'(1)Phi)=0.6199
+lemma check form A R=7 S=3 k=5 l=1: P(1)=0, P'(1)=-40 (predicted -40) | n=2500: Y/(-P'(1)Phi)=0.0795, n=10000: Y/(-P'(1)Phi)=0.3632, n=40000: Y/(-P'(1)Phi)=0.6164
+lemma check P=1-q^S R=7 S=3: [q^40000]/(S Phi) = 0.9849
+lemma check form C R=7 S=5 k=5 l=3: P(1)=0, P'(1)=-10 (predicted -10) | n=2500: Y/(-P'(1)Phi)=-0.2979, n=10000: Y/(-P'(1)Phi)=0.0531, n=40000: Y/(-P'(1)Phi)=0.4177
+lemma check form A R=7 S=5 k=5 l=3: P(1)=0, P'(1)=-24 (predicted -24) | n=2500: Y/(-P'(1)Phi)=-0.2430, n=10000: Y/(-P'(1)Phi)=0.0783, n=40000: Y/(-P'(1)Phi)=0.4223
+lemma check P=1-q^S R=7 S=5: [q^40000]/(S Phi) = 0.9802
+lemma check form C R=2 S=1 k=3 l=1: P(1)=0, P'(1)=-2 (predicted -2) | n=2500: Y/(-P'(1)Phi)=0.6462, n=10000: Y/(-P'(1)Phi)=0.8094, n=40000: Y/(-P'(1)Phi)=0.9010
+lemma check form A R=2 S=1 k=3 l=1: P(1)=0, P'(1)=-6 (predicted -6) | n=2500: Y/(-P'(1)Phi)=0.6382, n=10000: Y/(-P'(1)Phi)=0.8003, n=40000: Y/(-P'(1)Phi)=0.8949
+lemma check P=1-q^S R=2 S=1: [q^40000]/(S Phi) = 0.9914
+lemma check form C R=5 S=3 k=2 l=1: P(1)=0, P'(1)=-9 (predicted -9) | n=2500: Y/(-P'(1)Phi)=0.8565, n=10000: Y/(-P'(1)Phi)=0.9243, n=40000: Y/(-P'(1)Phi)=0.9611
+lemma check form A R=5 S=3 k=2 l=1: P(1)=0, P'(1)=-24 (predicted -24) | n=2500: Y/(-P'(1)Phi)=0.8223, n=10000: Y/(-P'(1)Phi)=0.9038, n=40000: Y/(-P'(1)Phi)=0.9498
+lemma check P=1-q^S R=5 S=3: [q^40000]/(S Phi) = 0.9850

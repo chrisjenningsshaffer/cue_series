@@ -1,0 +1,48 @@
+q->-q image of Thm 7: K=240 b=1 H=240 RHS period 40; 4 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(120), bound 148; checked to t^149; 192 cusps; 0.3s
+KMR Thm 7 (240m+1): K=240 b=1 H=240 RHS period 80; 4 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(240), bound 592; checked to t^593; 448 cusps; 1.9s
+q->-q image (240m+49): K=240 b=7 H=240 RHS period 40; 4 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(120), bound 148; checked to t^149; 192 cusps; 0.0s
+KMR (240m+49): K=240 b=7 H=240 RHS period 80; 4 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(240), bound 592; checked to t^593; 448 cusps; 0.2s
+KMR (240m+121): K=240 b=11 H=240 RHS period 80; 4 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(240), bound 592; checked to t^593; 448 cusps; 0.2s
+q->-q image (240m+121): K=240 b=11 H=240 RHS period 40; 4 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(120), bound 148; checked to t^149; 192 cusps; 0.0s
+q->-q image (240m+169): K=240 b=13 H=240 RHS period 40; 4 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(120), bound 148; checked to t^149; 192 cusps; 0.0s
+KMR (240m+169): K=240 b=13 H=240 RHS period 80; 4 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(240), bound 592; checked to t^593; 448 cusps; 0.2s
+first class K=15: K=15 b=1 H=30 RHS period 10; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(30), bound 6; checked to t^7; 32 cusps; 0.0s
+first class K=15: K=15 b=1 H=30 RHS period 20; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(60), bound 24; checked to t^25; 80 cusps; 0.0s
+first class K=21: K=21 b=1 H=42 RHS period 14; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(42), bound 12; checked to t^13; 48 cusps; 0.0s
+first class K=21: K=21 b=1 H=42 RHS period 28; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(84), bound 48; checked to t^49; 120 cusps; 0.1s
+first class K=33: K=33 b=1 H=66 RHS period 22; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(66), bound 30; checked to t^31; 80 cusps; 0.0s
+first class K=33: K=33 b=1 H=66 RHS period 44; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(132), bound 120; checked to t^121; 200 cusps; 0.3s
+first class K=120: K=120 b=1 H=60 RHS period 5; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(15), bound 2; checked to t^3; 16 cusps; 0.0s
+first class K=120: K=120 b=1 H=60 RHS period 10; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(30), bound 6; checked to t^7; 32 cusps; 0.0s
+first class K=168: K=168 b=1 H=84 RHS period 7; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(21), bound 4; checked to t^5; 24 cusps; 0.0s
+first class K=168: K=168 b=1 H=84 RHS period 14; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(42), bound 12; checked to t^13; 48 cusps; 0.0s
+first class K=264: K=264 b=1 H=132 RHS period 11; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(33), bound 10; checked to t^11; 40 cusps; 0.0s
+first class K=264: K=264 b=1 H=132 RHS period 22; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(66), bound 30; checked to t^31; 80 cusps; 0.0s
+first class K=48: K=48 b=1 H=48 RHS period 8; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(24), bound 4; checked to t^5; 24 cusps; 0.0s
+first class K=48: K=48 b=1 H=48 RHS period 16; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(48), bound 16; checked to t^17; 56 cusps; 0.0s
+first class K=96: K=96 b=1 H=96 RHS period 16; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(48), bound 16; checked to t^17; 56 cusps; 0.0s
+first class K=96: K=96 b=1 H=96 RHS period 32; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(96), bound 64; checked to t^65; 128 cusps; 0.1s
+first class K=192: K=192 b=1 H=192 RHS period 32; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(96), bound 64; checked to t^65; 128 cusps; 0.0s
+first class K=192: K=192 b=1 H=192 RHS period 64; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(192), bound 256; checked to t^257; 288 cusps; 1.0s
+sign period 4h, K=3: K=3 b=1 H=12 RHS period 12; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(48), bound 16; checked to t^17; 56 cusps; 0.0s
+sign period 4h, K=3: K=3 b=1 H=12 RHS period 24; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(24), bound 4; checked to t^5; 24 cusps; 0.0s
+sign period 4h, K=3: K=3 b=1 H=12 RHS period 24; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(24), bound 4; checked to t^5; 24 cusps; 0.0s
+sign period 4h, K=3: K=3 b=1 H=12 RHS period 6; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(48), bound 16; checked to t^17; 56 cusps; 0.0s
+sign period 4h, K=5: K=5 b=1 H=20 RHS period 20; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(80), bound 48; checked to t^49; 112 cusps; 0.1s
+sign period 4h, K=5: K=5 b=1 H=20 RHS period 40; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(40), bound 12; checked to t^13; 48 cusps; 0.0s
+sign period 4h, K=5: K=5 b=1 H=20 RHS period 40; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(40), bound 12; checked to t^13; 48 cusps; 0.0s
+sign period 4h, K=5: K=5 b=1 H=20 RHS period 10; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(80), bound 48; checked to t^49; 112 cusps; 0.0s
+sign period 4h, K=7: K=7 b=1 H=28 RHS period 28; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(112), bound 96; checked to t^97; 168 cusps; 0.2s
+sign period 4h, K=7: K=7 b=1 H=28 RHS period 56; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(56), bound 24; checked to t^25; 72 cusps; 0.0s
+sign period 4h, K=7: K=7 b=1 H=28 RHS period 56; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(56), bound 24; checked to t^25; 72 cusps; 0.0s
+sign period 4h, K=7: K=7 b=1 H=28 RHS period 14; 2 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(112), bound 96; checked to t^97; 168 cusps; 0.0s
+sign period 4h, K=15: K=15 b=1 H=60 RHS period 40; 4 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(120), bound 144; checked to t^145; 192 cusps; 0.0s
+sign period 4h, K=15: K=15 b=1 H=60 RHS period 10; 4 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(240), bound 576; checked to t^577; 448 cusps; 0.1s
+sign period 4h, K=15: K=15 b=1 H=60 RHS period 40; 4 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(120), bound 144; checked to t^145; 192 cusps; 0.0s
+sign period 4h, K=15: K=15 b=1 H=60 RHS period 20; 4 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(240), bound 576; checked to t^577; 448 cusps; 0.1s
+sign period 4h, K=21: K=21 b=1 H=84 RHS period 56; 4 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(168), bound 288; checked to t^289; 288 cusps; 0.7s
+sign period 4h, K=21: K=21 b=1 H=84 RHS period 14; 4 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(336), bound 1152; checked to t^1153; 672 cusps; 5.2s
+sign period 4h, K=21: K=21 b=1 H=84 RHS period 56; 4 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(168), bound 288; checked to t^289; 288 cusps; 0.1s
+sign period 4h, K=21: K=21 b=1 H=84 RHS period 28; 4 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(336), bound 1152; checked to t^1153; 672 cusps; 0.2s
+KMR Thm 5 (840m+1): K=840 b=1 H=420 RHS period 35; 4 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(105), bound 148; checked to t^149; 192 cusps; 0.2s
+q->-q image of Thm 5 (840m+1), sign period 4h: K=840 b=1 H=840 RHS period 140; 8 theta terms (t=q^(1/1)); holds=True; valence formula on Gamma_1(420), bound 2036; checked to t^2037; 960 cusps; 10.4s

@@ -1,0 +1,13 @@
+# search C: mode=all range=[2,2000] B=6 H=4h  wall=8s  cpu=75s
+# K values: 1999; classes: 1999; patterns (2^(free-1) summed): 10746012494; DFS nodes: 43204
+# ntheta=1 classes not searched (both patterns are single JTP products): 0
+# hits by ntheta: {1: 2730, 2: 1076, 4: 8, 8: 0}; unresolved leaves: 0
+# hits with ntheta >= 3 (K b signs period max|e|):
+K=210 b=1 signs=++++--------++++ L=140 max|e|=1
+K=210 b=1 signs=+-+++-+-+-+---+- L=560 max|e|=2
+K=240 b=1 signs=+++-+------+-+++ L=40 max|e|=1
+K=240 b=1 signs=++----++++----++ L=80 max|e|=1
+K=420 b=1 signs=++++--------++++ L=70 max|e|=1
+K=420 b=1 signs=+-+++-+-+-+---+- L=280 max|e|=2
+K=840 b=1 signs=++++--------++++ L=35 max|e|=1
+K=840 b=1 signs=+-+++-+-+-+---+- L=140 max|e|=2

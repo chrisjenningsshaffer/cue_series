@@ -1,0 +1,12 @@
+(L1) a^3 Q g_(m-1)(aQ) = -a(1+a)Q^m g_m(a), m=1..8: True
+(L1) H_m - H_(m+1) = (1+a(1+a)Q^m) g_m, m=0..8: True;  g_0 + H_1 = 1 - a: True
+(L1') G(a;Q) = sum a^(3m) Q^(m(3m-1)/2)(1-aQ^m), all a^i Q^j with i,j <= 60: True
+(P) pairing identity, j=0..5: True
+(T) tail = q^alpha[G(a_-) - z^(6K+5) G(a_+)] (monomial multisets), K=0..24: True
+(S) Lemma 2 (subset expansion), M=1..4, symbolic z^L: True
+(W1) W_C(U,Uv) = [C](1-Y) + U[C+2](1-v) + Y[C-2]: True
+(W0) U=Xz: W_C = [C] - X(1+z^(C+3)): True;  W_C = (1-X)(1-Y)J_C: True
+(J0) J_1 = 1 - Q^4/E: True; J_3 split: True; J_5, J_3 general split: True; final formula (3.17): True
+(M) denominator exponents / B-membership: asserted inside verify_proof.py (see verify_proof.out)
+ALL OK: True
+# time 73.6s

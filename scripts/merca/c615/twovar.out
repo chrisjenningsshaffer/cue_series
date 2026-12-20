@@ -1,0 +1,33 @@
+# D=200 (box: x-exp <= D, u-exp <= D), k <= 8
+k=1: negatives=0 below_m_k=0 coeff(m_k)=1 m_k=x^-1 u^1 |Z|=6636 (a+b<=198)
+   k=1, b=0: isolated zeros a in [], all a >= 5 (to a+b<=198)
+   k=1, b=1: isolated zeros a in [0, 1], all a >= 5 (to a+b<=198)
+   k=1, b=2: isolated zeros a in [0], all a >= 8 (to a+b<=198)
+   k=1, b=3: isolated zeros a in [0, 1], all a >= 9 (to a+b<=198)
+   k=1, b=4: isolated zeros a in [0], all a >= 12 (to a+b<=198)
+   k=1, b=5: isolated zeros a in [0], all a >= 14 (to a+b<=198)
+   k=1, b=6: isolated zeros a in [0], all a >= 16 (to a+b<=198)
+   k=1, b=7: isolated zeros a in [0], all a >= 18 (to a+b<=198)
+   k=1, b=8: isolated zeros a in [0], all a >= 20 (to a+b<=198)
+   k=1, b=9: isolated zeros a in [0], all a >= 22 (to a+b<=198)
+   k=1, b=10: isolated zeros a in [0], all a >= 24 (to a+b<=198)
+   k=1, b=11: isolated zeros a in [0], all a >= 26 (to a+b<=198)
+   k=1, b>=4: Z = {a=0} u {a>=2b+4}: True
+k=2: negatives=0 below_m_k=0 coeff(m_k)=1 m_k=x^0 u^5 |Z|=5735 (a+b<=194)  Z == {a>=6k-1+2b}: True  coeff=1 on edges a=0 and a=6k-2+2b: True
+k=3: negatives=0 below_m_k=0 coeff(m_k)=1 m_k=x^4 u^12 |Z|=4959 (a+b<=187)  Z == {a>=6k-1+2b}: True  coeff=1 on edges a=0 and a=6k-2+2b: True
+k=4: negatives=0 below_m_k=0 coeff(m_k)=1 m_k=x^11 u^22 |Z|=4082 (a+b<=177)  Z == {a>=6k-1+2b}: True  coeff=1 on edges a=0 and a=6k-2+2b: True
+k=5: negatives=0 below_m_k=0 coeff(m_k)=1 m_k=x^21 u^35 |Z|=3151 (a+b<=164)  Z == {a>=6k-1+2b}: True  coeff=1 on edges a=0 and a=6k-2+2b: True
+k=6: negatives=0 below_m_k=0 coeff(m_k)=1 m_k=x^34 u^51 |Z|=2223 (a+b<=148)  Z == {a>=6k-1+2b}: True  coeff=1 on edges a=0 and a=6k-2+2b: True
+k=7: negatives=0 below_m_k=0 coeff(m_k)=1 m_k=x^50 u^70 |Z|=1365 (a+b<=129)  Z == {a>=6k-1+2b}: True  coeff=1 on edges a=0 and a=6k-2+2b: True
+k=8: negatives=0 below_m_k=0 coeff(m_k)=1 m_k=x^69 u^92 |Z|=651 (a+b<=107)  Z == {a>=6k-1+2b}: True  coeff=1 on edges a=0 and a=6k-2+2b: True
+G_k == H_k/(Qx,Q/x;Q) for k=1..8 in the box: True
+symmetric quintuple identity holds in the box: True
+(x,Q)-form k=1: Q-degree<=60: symmetric x<->1/x: True; coefficients of each Q^N nonincreasing in |t| and >=0: True
+(x,Q)-form k=2: Q-degree<=60: symmetric x<->1/x: True; coefficients of each Q^N nonincreasing in |t| and >=0: True
+(x,Q)-form k=3: Q-degree<=60: symmetric x<->1/x: True; coefficients of each Q^N nonincreasing in |t| and >=0: True
+(x,Q)-form k=4: Q-degree<=60: symmetric x<->1/x: True; coefficients of each Q^N nonincreasing in |t| and >=0: True
+(x,Q)-form k=5: Q-degree<=60: symmetric x<->1/x: True; coefficients of each Q^N nonincreasing in |t| and >=0: True
+(x,Q)-form k=6: Q-degree<=60: symmetric x<->1/x: True; coefficients of each Q^N nonincreasing in |t| and >=0: True
+(x,Q)-form k=7: Q-degree<=60: symmetric x<->1/x: True; coefficients of each Q^N nonincreasing in |t| and >=0: True
+(x,Q)-form k=8: Q-degree<=60: symmetric x<->1/x: True; coefficients of each Q^N nonincreasing in |t| and >=0: True
+# time 5.3s

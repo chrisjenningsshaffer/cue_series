@@ -1,0 +1,8 @@
+(1) Lemma A, q-degree <= 40: OK  (256 monomials)
+(2) factorisation identity: OK
+(3) (8.1) instance for Thm 14 (u=q^5,v=q^2,x=q^12,y=q^4 in q^20): OK
+(3) (8.1) instance for Thm 17 (u=q^5,v=q^2,x=q^6,y=q^4 in q^20): OK
+(3) (8.1) instance for Thms 15, 20 (u=-q^3,v=q,x=q^4,y=q^3 in q^10): OK
+(3) (8.1) second instance for Thm 20: OK
+(4) KMR Theorems 14, 15, 17, 20 to q^2000: 14: OK, 15: OK, 17: OK, 20: OK
+time 0.4 s

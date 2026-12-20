@@ -1,0 +1,12 @@
+# criterion scan all: mode=all args=['2', '12000'] wall=455s cpu=4195s
+# K values: 2961, decided: 2953, skipped (2-part too large): 8; pure-tensor types checked: 25400
+# product types (Z = 0): 5
+HIT K=210 ntheta=4 type[2:+- 3:+- 5:+- 7:+-] rho=1.0000
+HIT K=240 ntheta=4 type[2:++++ 3:+- 5:+-] rho=1.0000
+HIT K=240 ntheta=4 type[2:+--+ 3:+- 5:+-] rho=1.0000
+HIT K=420 ntheta=4 type[2:+- 3:+- 5:+- 7:+-] rho=1.0000
+HIT K=840 ntheta=4 type[2:+- 3:+- 5:+- 7:+-] rho=1.0000
+# largest rho among non-products, by ntheta:
+  ntheta=4: rho_max=0.6667 at K=462 type[2:+- 3:+- 7:+- 11:+-]
+  ntheta=8: rho_max=0.4097 at K=1680 type[2:++++ 3:+- 5:+- 7:++]
+# skipped K: 3840 5376 7680 8448 8960 9984 10752 11520

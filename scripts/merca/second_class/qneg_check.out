@@ -1,0 +1,13 @@
+run A K=840 hit 0 (product period 35): F(-q) has sign period 2H; equals hit none (outside this space)
+run A K=420 hit 0 (product period 70): F(-q) has sign period H; equals hit [0]
+run A K=240 hit 0 (product period 40): F(-q) has sign period H; equals hit [1]
+run A K=240 hit 1 (product period 80): F(-q) has sign period H; equals hit [0]
+run A K=210 hit 0 (product period 140): F(-q) has sign period H; equals hit [0]
+run C K=840 hit 0 (product period 35): F(-q) has sign period H; equals hit [1]
+run C K=840 hit 1 (product period 140): F(-q) has sign period H; equals hit [0]
+run C K=420 hit 0 (product period 70): F(-q) has sign period H; equals hit [0]
+run C K=420 hit 1 (product period 280): F(-q) has sign period H; equals hit [1]
+run C K=240 hit 0 (product period 40): F(-q) has sign period H; equals hit [1]
+run C K=240 hit 1 (product period 80): F(-q) has sign period H; equals hit [0]
+run C K=210 hit 0 (product period 140): F(-q) has sign period H; equals hit [0]
+run C K=210 hit 1 (product period 560): F(-q) has sign period H; equals hit [1]
