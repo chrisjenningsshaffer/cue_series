@@ -51,7 +51,7 @@ where T_j = j(j+1)/2 and [2j+1]_z = z^{−j} + ⋯ + z^j. This form is symmetric
 - **d = 1.** (P) fails for every k. For example, k = 1 has negative coefficients at (n,m) = (3,±1), and zeros inside the support.
 - **d ≥ 2.** No coefficient in the support is ≤ 0, no coefficient lies outside the support, and the top coefficient J(n+k) is always 1.
 - **Unimodality, d ≥ 4 and k ≥ 2.** No failures in the whole range. This is consistent with (U).
-- **Unimodality failures elsewhere.** Some occur in every case with d = 2, k ≥ 1. With d = 3 they occur for k = 1, 2, 3, 5 (for k = 2 only at n = 9), but not for k = 4. With d ≥ 4 and k = 1 they occur only at n ∈ {4, 6}, plus {10, 12} when d = 5.
+- **Unimodality failures elsewhere.** Some occur in every case with d = 2, k ≥ 1. With d = 3 they occur for k = 1, 2, 3, 5 (for k = 2 only at n = 9), but not for k = 4 or k = 6–10. With d ≥ 4 and k = 1 they occur only at n ∈ {4, 6}, plus {10, 12} when d = 5.
 - So the thresholds "k > 1, d > 3" in (U) are sharp in this range.
 
 ### 1.3 Literature

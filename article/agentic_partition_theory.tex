@@ -10,6 +10,7 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
 
 \allowdisplaybreaks
 
@@ -61,6 +62,10 @@ algorithm~\cite{HPR} and used it to reproduce known relations as a check.
 
 \input{sections/knots}
 
+\section{Truncated theta series}\label{sec:merca}
+
+\input{sections/merca}
+
 \appendix
 
 % In the appendices, tables are numbered by section: Table A.1, B.1, ...
@@ -89,6 +94,10 @@ algorithm~\cite{HPR} and used it to reproduce known relations as a check.
 
 \input{sections/knots_tables}
 
+\section{Supplementary data for Section~\ref{sec:merca}}\label{app:merca}
+
+\input{sections/merca_tables}
+
 \begin{thebibliography}{99}
 
 \bibitem{Abramovich}
@@ -107,6 +116,14 @@ Math. \textbf{114} (1984), no.~2, 267--283.
 G.~E.~Andrews, \emph{The number of smallest parts in the partitions of $n$}, J.
 Reine Angew. Math. \textbf{624} (2008), 133--142.
 
+\bibitem{AndrewsBerndt}
+G.~E.~Andrews and B.~C.~Berndt, \emph{Ramanujan's Lost Notebook, Part~I}, Springer, New York,
+2005.
+
+\bibitem{AndrewsMerca}
+G.~E.~Andrews and M.~Merca, \emph{The truncated pentagonal number theorem}, J. Combin. Theory
+Ser.~A \textbf{119} (2012), no.~8, 1639--1643.
+
 \bibitem{AndrewsPauleXI}
 G.~E.~Andrews and P.~Paule, \emph{MacMahon's partition analysis XI: broken
 diamonds and modular forms}, Acta Arith. \textbf{126} (2007), no.~3, 281--294.
@@ -124,6 +141,10 @@ arXiv:2005.10769.
 \bibitem{Armond}
 C.~Armond, \emph{The head and tail conjecture for alternating knots}, Algebr. Geom.
 Topol. \textbf{13} (2013), no.~5, 2809--2826; arXiv:1112.3995.
+
+\bibitem{BF}
+C.~Ballantine and B.~Feigon, \emph{Truncated theta series related to the Jacobi triple product
+identity}, Discrete Math. \textbf{348} (2025), no.~2, Paper No.~114319; arXiv:2401.04019.
 
 \bibitem{BanerjeeSmoot}
 K.~Banerjee and N.~A.~Smoot, \emph{$2$-elongated plane partitions and powers of
@@ -171,10 +192,19 @@ $K$-theory, units, and Nahm's conjecture}, Ann. Sci. \'Ec. Norm. Sup\'er. (4)
 Z.~Cao, H.~Rosengren and L.~Wang, \emph{On some double Nahm sums of Zagier}, J.
 Combin. Theory Ser. A \textbf{202} (2024), Paper No.~105819; arXiv:2303.01333.
 
+\bibitem{ChanHoMao}
+S.~H.~Chan, T.~P.~N.~Ho and R.~Mao, \emph{Truncated series from the quintuple product identity},
+J. Number Theory \textbf{169} (2016), 420--438.
+
 \bibitem{ChenXuYin}
 D.~Chen, T.~Xu and S.~Yin, \emph{Congruences modulo powers of $7$ for
 $k$-elongated plane partitions}, Ramanujan J. \textbf{71} (2026), no.~4,
 Paper No.~47; arXiv:2508.09723.
+
+\bibitem{ChenYao}
+Y.~Chen and O.~X.~M.~Yao, \emph{Proofs of some conjectures of Merca on truncated series involving
+the Rogers--Ramanujan functions}, J. Combin. Theory Ser.~A \textbf{210} (2025), Paper
+No.~105956.
 
 \bibitem{Cooper}
 S.~Cooper, \emph{Ramanujan's Theta Functions}, Springer, Cham, 2017.
@@ -200,6 +230,15 @@ Math. \textbf{345} (2022), no.~11, Paper No.~113021; arXiv:2112.06328.
 \bibitem{DerickxvanHoeij}
 M.~Derickx and M.~van Hoeij, \emph{Gonality of the modular curve $X_1(N)$}, J.
 Algebra \textbf{417} (2014), 52--71.
+
+\bibitem{DS24}
+X.~Ding and L.~H.~Sun, \emph{Proof of Merca's stronger conjecture on truncated Jacobi triple
+product series}, preprint (2024); arXiv:2411.13818v3.
+
+\bibitem{DingSun26}
+X.~Ding and L.~H.~Sun, \emph{A combinatorial proof for the positivity of the normalized Jacobi
+triple product tails}, J. Combin. Theory Ser.~A \textbf{226} (2027), Paper No.~106281;
+arXiv:2606.27507.
 
 \bibitem{DJK}
 J.~Dousse, F.~Jouhet and I.~Konan, \emph{Bilateral Bailey lattices and
@@ -234,11 +273,6 @@ Ramanujan J. \textbf{36} (2015), no.~3, 501--527; arXiv:1304.1071.
 S.~Garoufalidis and D.~Zagier, \emph{Asymptotics of Nahm sums at roots of unity},
 Ramanujan J. \textbf{55} (2021), no.~1, 219--238; arXiv:1812.07690.
 
-\bibitem{GZknots}
-S.~Garoufalidis and D.~Zagier, \emph{Knots, perturbative series and quantum
-modularity}, SIGMA Symmetry Integrability Geom. Methods Appl. \textbf{20} (2024), Paper
-No.~055; arXiv:2111.06645.
-
 \bibitem{Garvan12}
 F.~G.~Garvan, \emph{Congruences for Andrews' spt-function modulo powers of $5$,
 $7$ and $13$}, Trans. Amer. Math. Soc. \textbf{364} (2012), no.~9, 4847--4873;
@@ -257,9 +291,17 @@ Fourier (Grenoble) \textbf{41} (1991), 779--795.
 R.~Guadalupe, \emph{The $k$-elongated plane partition function modulo small
 powers of $5$}, preprint (2025); arXiv:2504.08627.
 
+\bibitem{GuoZeng}
+V.~J.~W.~Guo and J.~Zeng, \emph{Two truncated identities of Gauss}, J. Combin. Theory Ser.~A
+\textbf{120} (2013), no.~3, 700--707.
+
 \bibitem{Hajij}
 M.~Hajij, \emph{The Bubble skein element and applications}, J. Knot Theory
 Ramifications \textbf{23} (2014), no.~14, Paper No.~1450076; arXiv:1212.2224.
+
+\bibitem{HeLiu}
+B.~He and S.~Liu, \emph{A conjecture of Merca on nonnegativity of theta series}, J. Number
+Theory \textbf{269} (2025), 17--36.
 
 \bibitem{HPR}
 R.~Hemmecke, P.~Paule and C.-S.~Radu, \emph{An algorithm to compute algebraic
@@ -269,6 +311,11 @@ relations between modular functions}, RISC Report Series 25-09 (2025).
 D.~R.~Hickerson and E.~T.~Mortenson, \emph{Hecke-type double sums, Appell--Lerch
 sums, and mock theta functions, I}, Proc. Lond. Math. Soc. (3) \textbf{109}
 (2014), no.~2, 382--422; arXiv:1208.1421.
+
+\bibitem{HongZhang}
+L.~Hong and S.~Zhang, \emph{Proof of the Ballantine--Merca conjecture and theta function
+identities modulo $2$}, Proc. Amer. Math. Soc. \textbf{153} (2025), no.~2, 451--458;
+arXiv:2101.09846.
 
 \bibitem{Jackson}
 F.~H.~Jackson, \emph{Examples of a generalization of Euler's transformation for power
@@ -291,6 +338,12 @@ knots}, J. Number Theory \textbf{161} (2016), 255--280; arXiv:1407.3482.
 D.~S.~Kubert and S.~Lang, \emph{Modular Units}, Grundlehren der Mathematischen
 Wissenschaften, vol.~244, Springer-Verlag, New York--Berlin, 1981.
 
+\bibitem{KMR}
+C.~Krattenthaler, M.~Merca and C.-S.~Radu, \emph{Infinite product formulae for generating
+functions for sequences of squares}, in: A.~Bostan and K.~Raschel (eds.), Transcendence in
+Algebra, Combinatorics, Geometry and Number Theory, Springer Proc. Math. Stat., vol.~373,
+Springer, Cham, 2021, 193--236; arXiv:1912.04658.
+
 \bibitem{LeePark2016}
 Y.~Lee and Y.~K.~Park, \emph{The level $13$ analogue of the Rogers--Ramanujan
 continued fraction and its modularity}, J. Number Theory \textbf{168} (2016),
@@ -304,6 +357,10 @@ its modularity}, Open Math. \textbf{18} (2020), 1727--1741.
 Z.-G.~Liu, \emph{On certain identities of Ramanujan}, J. Number Theory \textbf{83}
 (2000), 59--75.
 
+\bibitem{LiuLiao}
+J.-C.~Liu and K.-L.~Liao, \emph{On the positive coefficients of two families of $q$-series},
+Exp. Math., published online 2025; arXiv:2411.04726.
+
 \bibitem{Lovejoy14}
 J.~Lovejoy, \emph{Bailey pairs and indefinite quadratic forms}, J. Math. Anal. Appl.
 \textbf{410} (2014), no.~2, 1002--1013.
@@ -312,9 +369,21 @@ J.~Lovejoy, \emph{Bailey pairs and indefinite quadratic forms}, J. Math. Anal. A
 M.~S.~Mahadeva Naika, B.~N.~Dharmendra and K.~Shivashankara, \emph{A continued
 fraction of order twelve}, Cent. Eur. J. Math. \textbf{6} (2008), 393--404.
 
+\bibitem{Mao}
+R.~Mao, \emph{Asymptotics for the coefficients of the truncated theta series}, Appl. Math.
+Comput. \textbf{507} (2025), Paper No.~129592; arXiv:2408.09467.
+
 \bibitem{MSZ}
 J.~Mc~Laughlin, A.~V.~Sills and P.~Zimmer, \emph{Rogers--Ramanujan--Slater type
 identities}, Electron. J. Combin. (2008), Dynamic Survey DS15, second edition 2022.
+
+\bibitem{Merca21}
+M.~Merca, \emph{Truncated theta series and Rogers--Ramanujan functions}, Exp. Math. \textbf{30}
+(2021), no.~3, 364--371.
+
+\bibitem{Merca22}
+M.~Merca, \emph{On two truncated quintuple series theorems}, Exp. Math. \textbf{31} (2022),
+no.~2, 606--610.
 
 \bibitem{Nahm}
 W.~Nahm, \emph{Conformal field theory and torsion elements of the Bloch group}, in:
@@ -337,11 +406,6 @@ R.~Osburn and M.~Storzer, \emph{Arborescent links and modular tails}, Lett. Math
 S.~Robins, \emph{Generalized Dedekind $\eta$-products}, The Rademacher legacy to
 mathematics (University Park, PA, 1992), Contemp. Math., vol.~166, Amer. Math.
 Soc., Providence, RI, 1994, pp.~119--128.
-
-\bibitem{RochaCaridi}
-A.~Rocha-Caridi, \emph{Vacuum vector representations of the Virasoro algebra}, in:
-Vertex Operators in Mathematics and Physics (Berkeley, 1983), Math. Sci. Res. Inst.
-Publ., vol.~3, Springer, New York, 1985, 451--473.
 
 \bibitem{Rogers94}
 L.~J.~Rogers, \emph{Second memoir on the expansion of certain infinite products},
@@ -381,9 +445,33 @@ M.~Vlasenko and S.~Zwegers, \emph{Nahm's conjecture: asymptotic computations and
 counterexamples}, Commun. Number Theory Phys. \textbf{5} (2011), no.~3, 617--642;
 arXiv:1104.4008.
 
+\bibitem{WuQuint}
+H.~Wu, \emph{A proof of Merca's strong truncation conjecture for the quintuple product
+identity}, preprint, Zenodo (2026), doi:10.5281/zenodo.23828967.
+
+\bibitem{WuPos}
+H.~Wu, \emph{Positivity of Jacobi theta tails with finite denominators}, preprint, Zenodo
+(2026), doi:10.5281/zenodo.23889398.
+
+\bibitem{WuUni}
+H.~Wu, \emph{Unimodality and coefficientwise inequalities for Jacobi tails with finite
+denominators}, preprint, Zenodo (2026), doi:10.5281/zenodo.24152756.
+
+\bibitem{Xia}
+E.~X.~W.~Xia, \emph{New truncated sums on the Jacobi triple product identity and the quintuple
+product identity}, J. Number Theory \textbf{281} (2026), 562--587.
+
 \bibitem{Zagier}
 D.~Zagier, \emph{The dilogarithm function}, in: Frontiers in Number Theory, Physics,
 and Geometry II, Springer, Berlin, 2007, 3--65.
+
+\bibitem{Zhou24}
+N.~H.~Zhou, \emph{Positivity and tails of pentagonal number series}, J. Combin. Theory Ser.~A
+\textbf{208} (2024), Paper No.~105933; arXiv:2403.06196.
+
+\bibitem{Zhou26}
+N.~H.~Zhou, \emph{Positivity and tails of Jacobi theta series}, preprint (2026);
+arXiv:2607.10968.
 
 \bibitem{Zwegers}
 S.~P.~Zwegers, \emph{Mock theta functions}, Ph.D. thesis, Universiteit Utrecht,

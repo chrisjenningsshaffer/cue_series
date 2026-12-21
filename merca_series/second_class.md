@@ -30,7 +30,7 @@ below.
   the six 840 theorems are one theorem, and the four 240 theorems are another.
 - **Exact necessary criterion. [P]** F can be a product only if its theta series has no zeros in H,
   i.e. only if ρ := 24·(mean cusp order over Γ(N0)) equals 1. For pure-tensor patterns, ρ is
-  computed exactly from local data (§2.3; the 2-adic local part is floating point).
+  computed exactly from local data (§2.3; the 2-adic local part in exact cyclotomic arithmetic).
 - **Search.** Two methods, each over a **restricted space** (§2.1).
   - *Excluded from both:* sign periods other than 2h (and 4h for K ≤ 2000), although KMR's t(n)
     allow any multiple of h; and sums mixing square classes, as in KMR 14, 15, 17, 20.
@@ -363,15 +363,27 @@ The probabilities of the three local types (for a uniform primitive column (a, c
 (The previous version attached these to the wrong types; `criterion.py` always used the correct
 values.)
 
-**2-adic part.** The 2-part is computed from S, T words in the local Weil representation [N]. This
-is floating point, with zero tolerance 1e-7, and it remains a gap: exact cyclotomic evaluation
-was not implemented. Evidence that the zero tests are reliable:
-- For K = 24pr the 2-part is Z/4, and the supports can be checked by hand.
-- The referee's independent brute force, a Poisson-summation formula with its own local DFTs,
-  agrees exactly with all 80 ρ values compared, including 2-parts up to Z/32.
-- In the referee's computation the smallest value counted as nonzero was 0.24, and the largest
-  counted as zero was 3·10⁻¹⁴.
-- Every Z we computed is a nonnegative integer.
+**2-adic part. [P]** The 2-part on Z/M, M = 2^f ≤ 2^8, is computed from S, T words in the local
+Weil representation, in exact arithmetic (`exact2.py`). The words are applied without
+normalization in Z[ζ_{2M}] = Z[x]/(x^M + 1), mapped to Z/N, N = 2^{WM} + 1, by x ↦ 2^W (a ring
+homomorphism, since 2^{WM} ≡ −1). The vector starts with entries in {0, ±1}; T permutes and negates
+coefficients, and S sums M of them, so after s applications of S every coefficient is at most M^s in
+absolute value. With W = fs + 2 an entry is zero if and only if its image mod N is zero (balanced
+base-2^W digits are unique), so every support is exact. Supports are cached by
+(c, a mod gcd(c, 2M)) and computed without the sign of the word. Both are exact up to y ↦ −y: the
+local vector is a T-eigenvector (checked), Γ(2M) acts by scalars, and −1 maps e_y to a multiple of
+e_{−y}. That is enough, because every odd-prime condition is symmetric under y ↦ −y and the
+criterion minimises y².
+
+Checks of the exact routine:
+- It agrees with the former floating-point routine (tolerance 1e-7) on all 704 local problems that
+  the scans need (f = 2, …, 8).
+- For f ≤ 4 it agrees, at every primitive first column, with plain coefficient arithmetic in
+  Z[x]/(x^M + 1) with no reduction and no caching.
+- A referee's independent exact implementation (integer coefficient vectors mod x^M + 1) agrees on
+  random words for f ≤ 6, and exhaustively, uncached, for f ≤ 3.
+- Earlier, the referee's independent brute force (Poisson summation with its own local DFTs) agreed
+  with all 80 ρ values compared, including 2-parts up to Z/32.
 
 **Cross-validation. [N] (`validate.py`)**
 - The odd formula agrees with brute force in all 132 local cases.
@@ -491,7 +503,7 @@ The negative part is exact (§2.2), and the hits are proved (§3, KMR). Classes 
 §1.5, which applies to products with symmetric exponents (see "Scope" there). They were also
 checked directly for K ≤ 1500 (run E).
 
-**Theorem 2 (no bound on the product, sign period 2h). [P, 2-adic part N]** For every K ≤ 12000
+**Theorem 2 (no bound on the product, sign period 2h). [P]** For every K ≤ 12000
 with n_θ ≥ 4 (except 8 values with v_2 ≥ 8), and for K = 24pr with 5 ≤ p < r ≤ 200, every
 pure-tensor (genus-character) pattern **of sign period 2h** has zeros in H, hence is not a
 product, except:
@@ -524,7 +536,7 @@ y ≡ ±1 (mod 6).
     c_2 = 23/54, c_3 = 32/135, c_4 = 62/405, c_8 = 14768/295245.
   - Our Riemann sums agree (`asymptotics.out`).
 - Exact values confirm this: best ρ over the 8 types at K = 24pr is 0.427 for (47, 53), 0.437 for
-  (19, 131), and 0.153 at 40040 (n_θ = 8).
+  (19, 131). (An earlier version also listed 0.153 at 40040 (n_θ = 8); no script output in the repository supports it.)
 - Only small primes leave room for the O(1/p) terms to close the gap, and exactly computed, only
   (5, 7) closes it.
 
@@ -549,7 +561,7 @@ means (v_2, v_3, #primes > 3).
 | (7, 1, 1) | 0.566 (1920) | none |
 | (0, 1, 2), i.e. 3pr | 0.611 (165) | none |
 | (1, 1, 2), (2, 1, 2) | 0.667 (462, 924) | 210, 420 (rescalings of 840) |
-| every shape with 3 ∤ K or 9 ∣ K | ≤ 0.43 | none |
+| every shape with 3 ∤ K or 9 ∣ K | ≤ 0.4329 (max at K = 630, shape (1,2,2)) | none |
 
 So 3 ∥ K is visibly necessary [N]: the 3-adic quintuple part must be present. Even then, the gap to
 ρ = 1 is at least 1/3 except at 840 and 240. For n_θ = 8, ρ ≤ 0.41.
@@ -576,8 +588,8 @@ the finite computation above. The ingredients — local formulas and the equidis
    forms. The Eisenstein and CM decomposition over Q(√−35) and Q(√−10) was not attempted.
 4. Extend beyond the search space: sign periods other than 2h/4h, unbounded exponents for
    non-tensor patterns, mixed square classes, and non-even patterns (§2.1).
-5. The 2-part: exact (cyclotomic) zero tests, and local supports for v_2 ≥ 9 (only 8 moduli ≤ 12000 skipped). A closed formula would
-   remove the remaining floating-point step.
+5. The 2-part: local supports for v_2 ≥ 9 (only 8 moduli ≤ 12000 skipped). A closed formula would
+   cover them all.
 6. Analyse the 904 non-tensor patterns of §3.3 (odd K, period 4h).
 
 ## Files

@@ -1246,17 +1246,14 @@ def members_table(data):
         ok = len(offs) == 1 and offs[0][1] == "0"
         cc = chk("nonmod.c", str(c), str(N)) + checked(ok, f"offsets N={N}")
         cc += checked(cal[str(N)]["D1"] == str(c), f"D_1 at 1/{N} = c")
-        ce = -24 * c
-        cc2 = chk("nonmod.ceff", str(ce), str(N)) + checked(cal[str(N)]["ceff"] == str(ce),
-                                                            f"c_eff at 1/{N}")
         # the inverse is A_{1/(8-N)} with the coordinates swapped
         B = [[F(8, 8 - N), F(N - 4, 8 - N)], [F(N - 4, 8 - N), F(2, 8 - N)]]
         inv = [[A[1][1] / det, -A[0][1] / det], [-A[1][0] / det, A[0][0] / det]]
         checked(inv == [[B[1][1], B[1][0]], [B[0][1], B[0][0]]], f"inverse of A_1/{N}")
         thm = f"\\ref{{thm:nahm-{N}}}"
-        rows.append([m(N), m(mat), m(frac_tex(det)), m(frac_tex(c)) + cc, m(frac_tex(ce)) + cc2, thm])
-    head = ["$N$", "$A_{1/N}$", "$\\det$", "$c$", "$c_{\\mathrm{eff}}$", "Theorem"]
-    lines = ["\\begin{center}", "\\begin{tabular}{@{}cccccc@{}}", "\\toprule",
+        rows.append([m(N), m(mat), m(frac_tex(det)), m(frac_tex(c)) + cc, thm])
+    head = ["$N$", "$A_{1/N}$", "$\\det$", "$c$", "Theorem"]
+    lines = ["\\begin{center}", "\\begin{tabular}{@{}ccccc@{}}", "\\toprule",
              " & ".join(head) + " \\\\", "\\midrule"]
     lines += [" & ".join(r) + " \\\\" for r in rows]
     lines += ["\\bottomrule", "\\end{tabular}", "\\end{center}"]
@@ -1285,18 +1282,6 @@ def lemma_table():
     lines = ["\\begin{center}", "{\\small\\begin{tabular}{@{}llllll@{}}"]
     lines += [" & ".join(r) + " \\\\" for r in rows]
     lines += ["\\end{tabular}}", "\\end{center}"]
-    return "\n".join(lines)
-
-
-def sign_table(signs):
-    cells_i, cells_s, cells_n = ["interval"], ["sign of $D_2$"], ["values"]
-    for lo, hi, ss, n in signs:
-        cells_i.append(f"$({slash(lo)},{slash(hi)}]$")
-        cells_s.append("$" + ("+" if ss == [1] else "-" if ss == [-1] else "\\pm") + "$")
-        cells_n.append(m(n))
-    lines = ["\\begin{center}", "{\\small\\begin{tabular}{@{}l" + "c" * len(signs) + "@{}}",
-             " & ".join(cells_i) + " \\\\", " & ".join(cells_s) + " \\\\",
-             " & ".join(cells_n) + " \\\\", "\\end{tabular}}", "\\end{center}"]
     return "\n".join(lines)
 
 
@@ -1345,8 +1330,6 @@ def values(data, V):
             checked(ok, f"unary theta {name} N={N}")
     V["two_term_T"] = str(ser[1]["two_term_T"])
     V["unary_T"] = str(ser[1]["unary_T"])
-    V["vir_T"] = str(ser[1]["virasoro_T"])
-    V["vir_chk"] = checked(all(ser[N]["virasoro"] for N in VIRASORO), "Virasoro characters")
     for N, d in ser.items():
         for key, offs in d["offsets"].items():
             checked(len(offs) == 1 and offs[0][1] == "0", f"{key}: one offset, weight 0")
@@ -1425,21 +1408,12 @@ def values(data, V):
                              "agreement with nonmod_list_24_5.txt")
     cal = nm["cal"]
     import mpmath as mp
-    err = max(max(mp.mpf(c["D1_err"]), mp.mpf(c["ceff_err"])) for c in cal.values())
+    err = max(mp.mpf(c["D1_err"]) for c in cal.values())
     V["cal.err"] = "10^{" + str(int(mp.ceil(mp.log10(err)))) + "}"
-    dmax = max(mp.mpf(c["Dmax"]) for c in cal.values())
-    V["cal.dmax"] = "10^{" + str(int(mp.ceil(mp.log10(dmax)))) + "}"
+    # at gamma = 1/N the D_m, m >= 2, vanish (proved: q^c F_{1/N} is modular); a plain check of the code
+    assert max(mp.mpf(c["Dmax"]) for c in cal.values()) < mp.mpf(10) ** -25
     V["sym.n"] = str(nm["sym_n"])
     V["sym.err"] = "10^{" + str(int(mp.ceil(mp.log10(mp.mpf(nm["sym_err"]))))) + "}"
-    derr = max(mp.mpf(nm[k]) for k in ("dual_D1", "dual_D2", "dual_D3sum"))
-    V["dual.err"] = "10^{" + str(int(mp.ceil(mp.log10(derr)))) + "}"
-    # D_3 changes sign under the duality (nahm_family/family.md, corrected): the
-    # sum D_3(g) + D_3(g') is ~ 0 (in dual.err) and the difference is not
-    assert mp.mpf(nm["dual_D3diff_min"]) > 0
-    V["dual.writeup"] = ""
-    V["signs"] = sign_table(nm["signs"])
-    if any(len(s[2]) != 1 for s in nm["signs"]):
-        FLAGS.append("D_2 changes sign inside an interval")
 
 
 # =============================================================================

@@ -1,0 +1,639 @@
+%% Template for sections/merca.tex, filled by make_merca_section.py.
+%% Every <<name>> is a value computed by the script; <<T:merca:test>> prints the
+%% name of a test and the script checks that the test passed. Do not put numbers
+%% from MERCA_SERIES.md or merca_series/ here by hand.
+
+Andrews and Merca~\cite{AndrewsMerca} showed that the truncations of Euler's pentagonal
+number theorem, divided by $\qp qq$, have coefficients of constant sign, and Guo and
+Zeng~\cite{GuoZeng} asked the same of the Jacobi triple product. Merca~\cite{Merca21}
+conjectured refinements in which the normalizing product is shortened, and listed twenty
+product formulae for generating functions of sequences of squares. Krattenthaler, Merca and
+Radu~\cite{KMR} (KMR below) proved these formulae, found more, and restated some of the
+conjectures. This section treats four of these questions: Merca's Conjecture~6.15(iii), on
+the quintuple product (Section~\ref{sub:merca-615}); a conjecture of Ding and Sun on doubly
+truncated triple products (Section~\ref{sub:merca-ds}); the asymmetric inequality of Merca's
+later paper~\cite{Merca22} (Section~\ref{sub:merca-dprime}); and the ``second class'' of
+KMR's formulae (Section~\ref{sub:merca-second}).
+
+The positivity proofs of Sections~\ref{sub:merca-615} and~\ref{sub:merca-dprime} are
+H.~Wu's~\cite{WuQuint}. In an unrefereed preprint, Wu proves both inequalities
+of~\cite{Merca22} when $2S<R$. Our contribution there is modest: Wu's restriction $2S<R$
+only keeps exponents positive, and it disappears when the proof is written in two variables.
+The exact zero pattern of Theorem~\ref{thm:merca-B} is new.
+
+The computations are in the scripts of \nolinkurl{scripts/merca/} and in
+\nolinkurl{tests/test_merca_series.py}, which runs some of them. The script \texttt{make\_merca\_section.py} in the
+\texttt{article} directory reruns these tests (<<pytest_count>> tests, all passed) and the
+scripts, and recomputes every number in this section and in Appendix~\ref{app:merca}, where
+the longer data are collected. Throughout, $f\succeq0$ means that the power or Laurent series
+$f$ has nonnegative coefficients, and $f\preceq0$ means $-f\succeq0$.
+
+\subsection{The conjectures and their status}\label{sub:merca-status}
+
+The following table records the conjectures of Merca and KMR that bear on this section, and
+two later ones, with what is known about them. We read the papers cited, except where
+noted.
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{0.34\textwidth}p{0.64\textwidth}@{}}
+\toprule
+conjecture & status \\
+\midrule
+Merca~\cite[Conj.~5.7]{Merca21} $=$ KMR~\cite[Conj.~42]{KMR}: Rogers--Ramanujan denominators
+  & proved for every $S$ and both denominators by Chen and Yao~\cite{ChenYao}, with fewer
+    denominator factors; the cases $S\in\{1,2\}$ reproved by Liu and Liao~\cite{LiuLiao} \\
+KMR~\cite[Conj.~40]{KMR}: truncated pentagonal series times $\qp{q,q^6,q^7}{q^7}$
+  & proved for $k\ge2$ by Zhou~\cite[Cor.~2.3]{Zhou24}; false as stated for $k=1$, where the
+    coefficients also vanish at $n\in\{<<c40.extra>>\}$~\cite[footnote~1]{Zhou24}<<c40.chk>> \\
+Merca~\cite[Conj.~4.3]{Merca21}: tails of the triple product over $\qp{q^S,q^{R-S}}{q^R}$
+  & $k\le3$: Ballantine and Feigon~\cite[Thm.~1.1]{BF}; all $k$: Ding and
+    Sun~\cite{DingSun26}, and independently Zhou~\cite{Zhou26} \\
+Merca~\cite[Conj.~6.15(i), (ii)]{Merca21}
+  & proved by Ballantine and Feigon~\cite[Thm.~7.1]{BF} \\
+Merca~\cite[Conj.~6.15(iii)]{Merca21}
+  & $2S<R$: the first inequality of~\cite{Merca22}, proved by Wu~\cite{WuQuint} (unrefereed);
+    all $S<R$: Theorem~\ref{thm:merca-A} \\
+Merca~\cite{Merca22}: $D_{R,S,k}\succeq0$, $D'_{R,S,k}\preceq0$ for $2S<R$
+  & all large exponents: Mao~\cite[Thm.~1.6]{Mao}; all exponents: Wu~\cite{WuQuint}
+    (unrefereed); extended to $2S\ge R$ by Theorems~\ref{thm:merca-A}
+    and~\ref{thm:merca-dprime} \\
+Zhou~\cite[Conj.~4]{Zhou24}: finite denominators
+  & positivity claimed by Wu~\cite{WuPos}, unimodality for $k\ge2$, $d\ge4$ claimed by
+    Wu~\cite{WuUni}, both in unrefereed preprints \\
+Ding and Sun~\cite[Conj.~7.1]{DS24}: doubly truncated triple product
+  & Theorem~\ref{thm:merca-ds}, from Mao's asymptotic~\cite[Thm.~1.3]{Mao} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Of Chen and Yao's paper, Sections~3 and~4 are proof sketches. For Wu's three preprints we
+read the arguments that we use; we have not checked the proofs of~\cite{WuPos}
+and~\cite{WuUni}.
+
+\subsection{Merca's Conjecture 6.15}\label{sub:merca-615}
+
+For $1\le S<R$ and $k\ge1$, Merca~\cite[\S6]{Merca21} defines
+\[
+  T_\pm(q,k,S,R)=\frac1{\qp{q^S,q^{R-S}}{q^R}}\sum_{n\ge k}q^{n(3n\mp1)R/2\pm3nS}\bigl(1-q^{S\pm nR}\bigr)
+\]
+and conjectures~\cite[Conjecture~6.15]{Merca21} that (i)~$T_-\preceq0$, (ii)~$T_+\succeq0$
+and (iii)~$T_-+T_+\preceq0$. Merca prints (iii) with ``nonpositive''; we read the
+online-first version of~\cite{Merca21}. Ballantine and Feigon~\cite[\S7]{BF} quote all three
+parts as statements of nonnegativity, and prove the first two~\cite[Theorem~7.1]{BF}; we
+checked their wording only in version~1 of their arXiv preprint, not in the journal version.
+The misquoted form of (iii) is false: for $R=5$, $S=1$ and $k=1$,
+\[
+  T_-+T_+=<<bf.series>>,
+\]
+and the quoted inequality fails in each of the $<<num.cases>>$ cases with $R\le<<num.R>>$,
+$1\le S<R$ and $k\le<<num.K>>$, while Merca's three inequalities hold there through
+$q^{<<num.N>>}$<<num.chk>> (\nolinkurl{c615/numerics.py}). The counterexample refutes only the
+misquotation. We found no source that notes the slip.
+
+Let $x$ and $y$ be indeterminates and put $z=x$ and $Q=xy$, so that $x\mapsto q^S$,
+$y\mapsto q^{R-S}$ sends $z$ to $q^S$ and $Q$ to $q^R$. Let
+\begin{align*}
+  B&=\qp{z,Q/z}Q=\qp{x,y}{xy},\qquad P=\qp QQ\qp{Qz^2,Q/z^2}{Q^2},\qquad\\
+  &A_n=Q^{n(3n+1)/2}\bigl(z^{-3n}-z^{3n+1}\bigr).
+\end{align*}
+The quintuple product identity~\cite{Cooper} is $\sum_{n\in\mathbb Z}A_n=BP$. The terms of
+index $n$ in the numerators of $T_+$ and $T_-$ add up to $A_n+A_{-n}$, so that
+$T_-+T_+=B^{-1}\sum_{|n|\ge k}A_n$ and, by the quintuple product identity,
+\[
+  D_{R,S,k}:=\frac1B\sum_{n=-k}^kA_n-P=-(T_-+T_+)(q,k+1,S,R).
+\]
+Merca~\cite{Merca22} conjectured, as quoted by Mao~\cite[Conjecture~1.5]{Mao} and
+Wu~\cite{WuQuint}, that $D_{R,S,k}\succeq0$ for $k\ge0$ and
+$D'_{R,S,k}:=B^{-1}\sum_{n=-k}^{k-1}A_n-P\preceq0$ for $k\ge1$, when $1\le S<R/2$. So for
+$2S<R$, part~(iii) is the first of these inequalities. Chan, Ho and Mao~\cite{ChanHoMao} had
+proved the analogous inequalities normalized by the full quintuple product, as Wu describes
+them; Mao~\cite[Theorem~1.6]{Mao} proved Merca's for all large exponents when
+$\gcd(R,S)=1$, and Wu~\cite[Theorem~1.1]{WuQuint} for all exponents.
+
+\begin{theorem}\label{thm:merca-A}
+For $k\ge1$ let $a_k=k(3k-1)/2$, $m_k=x^{a_k+1-3k}y^{a_k}$ and
+\[
+  G_k(x,y)=-\frac1{\qp{x,y}{xy}}\sum_{|n|\ge k}(xy)^{n(3n+1)/2}\bigl(x^{-3n}-x^{3n+1}\bigr).
+\]
+Then $G_k\in m_k\,\mathbb Z_{\ge0}[[x,y]]$, and the coefficient of $m_k$ is $1$. Consequently,
+for all integers $1\le S<R$ and $k\ge1$,
+\[
+  T_-(q,k,S,R)+T_+(q,k,S,R)=-G_k(q^S,q^{R-S})\preceq0,
+\]
+with lowest term $-q^{D_k}$, where $D_k=(3k-1)(kR-2S)/2$.
+\end{theorem}
+
+For $k=1$ and $2S>R$ the series $T_-+T_+$ is a Laurent series, and for $2S=R$ the factors
+$1-q^S$ and $1-q^{R-S}$ of the denominator coincide; the theorem covers both cases. The proof
+uses two identities of Ramanujan~\cite[Entries~9.4.1 and~9.5.1]{AndrewsBerndt}, in Wu's
+normalization~\cite[Lemma~2.1]{WuQuint}. For monomials $a$, $Q$ of positive degree put
+$(a;Q)_m=\prod_{i<m}(1-aQ^i)$ and
+\[
+  g_m(a)=\frac{(-1)^ma^{2m}Q^{m(m-1)/2}}{(-a;Q)_{m+1}},\qquad
+  f_m(a)=\frac{(-1)^ma^{2m}Q^{m(m+1)/2}}{(-aQ;Q)_m}.
+\]
+
+\begin{lemma}\label{lem:merca-ram}
+\begin{align*}
+  &\sum_{m\ge0}g_m(a)=\sum_{m\ge0}a^{3m}Q^{m(3m-1)/2}(1-aQ^m),\qquad\\
+  &\sum_{m\ge0}f_m(a)=\sum_{m\ge0}a^{3m}Q^{m(3m+1)/2}(1-a^2Q^{2m+1}).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Let $G(a)=\sum_mg_m(a)$ and $H_m=(1+aQ^m)g_m(a)$. Directly,
+$a^3Qg_{m-1}(aQ)=-a(1+a)Q^mg_m(a)$ for $m\ge1$, and $H_m-H_{m+1}=(1+a(1+a)Q^m)g_m(a)$.
+Summing over $m\ge1$ gives $G(a)-a^3QG(aQ)=g_0+H_1=1-a$, and iterating gives the first
+identity, since the remainder tends to $0$. For the second, $r_m=f_m(a)(1-a^2Q^{m+1})$
+satisfies $f_m(a)-a^3Q^2f_m(aQ)=r_m-r_{m+1}$, so $F(a)=\sum_mf_m(a)$ satisfies
+$F(a)=1-a^2Q+a^3Q^2F(aQ)$, as does the right side; a difference $D$ of two solutions has
+$D(a)=a^3Q^2D(aQ)$, so $D=0$.
+\end{proof}
+
+We also use the following form of $G_k$. Write $b_n=n(3n+1)/2$ and
+$\langle m\rangle=\sum_{|s|\le m}x^s$.
+
+\begin{lemma}\label{lem:merca-sym}
+In $\mathbb Z[x,x^{-1}][[Q]]$,
+\[
+  G_k=\frac{H_k}{\qp{Qx,Q/x}Q},\qquad
+  H_k=\sum_{n\ge k}\bigl(Q^{a_n}\langle3n-1\rangle-Q^{b_n}\langle3n\rangle\bigr).
+\]
+In particular $G_k$ is invariant under $x\mapsto1/x$ with $Q$ fixed, and the coefficient of
+$m_k=x^{1-3k}Q^{a_k}$ in $G_k$ is $1$.
+\end{lemma}
+
+\begin{proof}
+We have
+\[
+  -(A_n+A_{-n})=Q^{a_n}\bigl(x^{1-3n}-x^{3n}\bigr)-Q^{b_n}\bigl(x^{-3n}-x^{3n+1}\bigr),\qquad
+  B=(1-x)\qp{Qx,Q/x}Q,
+\]
+and dividing the first bracket by $1-x$ gives $\langle3n-1\rangle$, the second
+$\langle3n\rangle$. The lowest power of $Q$ in $H_k$ is $Q^{a_k}$, with coefficient
+$\langle3k-1\rangle$, and $1/\qp{Qx,Q/x}Q=1+O(Q)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:merca-A}]
+We follow Wu's proof of the case $2S<R$~\cite[\S3]{WuQuint}, in the variables $x$, $y$. Every
+denominator below is a product of factors $1-x^\alpha y^\beta$ with $\alpha,\beta\ge0$ and
+$\alpha+\beta>0$, whose inverse lies in $\mathbb Z_{\ge0}[[x,y]]$. We regard
+$B=\prod_{m\ge0}(1-Q^mz)\prod_{m\ge1}(1-Q^m/z)$ as a product over the index set of the
+factors, and a sub-product of $B$ as a product over a subset of it. If $d$ is a finite
+sub-product, then $d/B$ is the inverse of the product over the other indices, so
+$d/B\succeq0$, whether or not two factors become equal under $x\mapsto q^S$,
+$y\mapsto q^{R-S}$. Wu's hypothesis $2S<R$ is used only to keep exponents in $q$ positive.
+
+\emph{Tails.} Let $a_-=Q^k/z=x^{k-1}y^k$, $a_+=Q^kz=x^{k+1}y^k$ and $G(a)=\sum_mg_m(a)$. Then
+\[
+  -\sum_{|n|\ge k}A_n=m_k\bigl(G(a_-)-z^{6k-1}G(a_+)\bigr).
+\]
+Indeed, with $r=k+m$, the $m$th term of $m_kG(a_-)$, computed from the right side of
+Lemma~\ref{lem:merca-ram}, is $Q^{a_r}z^{1-3r}-Q^{b_r}z^{-3r}$, and that of
+$-m_kz^{6k-1}G(a_+)$ is $Q^{b_r}z^{3r+1}-Q^{a_r}z^{3r}$; together they are $-A_r-A_{-r}$.
+
+\emph{Pairing.} Directly,
+$g_{2j}(a)+g_{2j+1}(a)=a^{4j}Q^{j(2j-1)}(1+aQ^{2j+1}-a^2Q^{2j})/(-a;Q)_{2j+2}$. Since
+$a_+=z^2a_-$,
+\[
+  G(a_-)-z^{6k-1}G(a_+)=\sum_{j\ge0}a_-^{4j}Q^{j(2j-1)}\Delta_j,\qquad
+  \Delta_j=\frac{1+U-X}{\prod_{i<M}(1+\xi_i)}-z^L\frac{1+Uz^2-Xz^4}{\prod_{i<M}(1+z^2\xi_i)},
+\]
+where $M=2j+2$, $\xi_i=Q^{k+i}/z$ for $0\le i<M$, $U=Q^{k+2j+1}/z$, $X=\xi_j^2$ and
+$L=8j+6k-1$.
+
+\emph{Subsets}~\cite[Lemma~2.2]{WuQuint}. Let $[C]=1+z+\dots+z^{C-1}$,
+$W_C=[C]+U[C+2]-X[C+4]$, $y_I=\prod_{i\in I}z^2\xi_i$ for $I\subseteq\{0,\dots,M-1\}$, and
+\[
+  d_j=(1-z)\prod_{i<M}(1-\xi_i)(1-z^2\xi_i),\qquad p_j=\prod_{i<M}(1-\xi_i^2)(1-z^4\xi_i^2).
+\]
+Then $\Delta_j/d_j=p_j^{-1}\sum_Iy_IW_{C_I}$ with $C_I=L-2|I|\ge4j+6k-5$: over the common
+denominator $(1-z)p_j$ the numerator is
+$(1+U-X)\prod(1+z^2\xi_i)-z^L(1+Uz^2-Xz^4)\prod(1+\xi_i)$, and $I$ contributes
+$y_I\{(1-z^C)+U(1-z^{C+2})-X(1-z^{C+4})\}$ to it. The factors of $d_j$ are $1-z$ and
+$1-Q^\ell z^{\pm1}$ for $k\le\ell\le k+2j+1$, so $d_j$ is a sub-product of $B$.
+
+\emph{Positivity of $\Delta_j$.} Let $Y=Xz^4$, a factor $1-Y$ of $p_j$.
+
+(a) $k\ge2$. Let $v=Q^{k-1}/z=x^{k-2}y^{k-1}$, so that $X=Uv$ and $1-v$ is a factor of $B$ not
+in $d_j$. For $C\ge2$, $W_C=[C](1-Y)+U[C+2](1-v)+Y[C-2]$. Since $C_I\ge7$, with
+$e_j=(1-v)d_j$,
+\[
+  \frac{\Delta_j}{e_j}=\sum_Iy_I\Bigl(\frac{[C_I]}{(1-v)p_j/(1-Y)}+\frac{U[C_I+2]}{p_j}
+  +\frac{Y[C_I-2]}{(1-v)p_j}\Bigr)\succeq0.
+\]
+
+(b) $k=1$, $j\ge1$. Now $U=Xz$, and for $C\ge2$
+\[
+  W_C=[C]-X(1+z^{C+3})=(1-X)(1-Y)J_C,\qquad
+  J_C=\frac{z^{C-1}}{1-X}+\frac1{1-Y}+\frac{z+\dots+z^{C-2}}{(1-X)(1-Y)}.
+\]
+Since $C_I\ge5$ and $(1-X)(1-Y)$ divides $p_j$, $\Delta_j/d_j\succeq0$.
+
+(c) $k=1$, $j=0$. Here $X=y^2$, $Y=x^4y^2$, $p_0=(1-y^2)(1-x^4y^2)(1-x^2y^4)(1-x^6y^4)$, and
+the four subsets give $C=5,3,3,1$, with weights $1$, $Qz$, $Q^2z$, $Q^3z^2$. With
+$E=(1-y^2)(1-x^4y^2)$ and $J_C$ as in (b),
+\[
+  \frac{\Delta_0}{d_0}=\frac{J_5+x^3y^2J_3+x^5y^3+x^2y\bigl(\frac{x+x^2}{1-y^2}+\frac1{1-x^4y^2}\bigr)}{(1-x^2y^4)(1-x^6y^4)}
+  +\frac{x^7y^3}{E(1-x^6y^4)}\succeq0.
+\]
+
+\emph{Assembly.} Altogether
+\[
+  G_k=m_k\sum_{j\ge0}x^{4j(k-1)+j(2j-1)}y^{4jk+j(2j-1)}\frac{\Delta_j}{B},
+\]
+and $\Delta_j/B$ is $(d_j/B)(\Delta_j/d_j)$ or $(e_j/B)(\Delta_j/e_j)$, a product of two
+series in $\mathbb Z_{\ge0}[[x,y]]$. The power of $y$ in the prefactor tends to infinity, so
+the sum converges, and $G_k\in m_k\mathbb Z_{\ge0}[[x,y]]$. The coefficient of $m_k$ is $1$ by
+Lemma~\ref{lem:merca-sym}. Finally, $x\mapsto q^S$, $y\mapsto q^{R-S}$ is a continuous
+homomorphism from $x^{-1}\mathbb Z[[x,y]]$ to $q^{-S}\mathbb Z[[q]]$ that preserves
+nonnegativity, since $S\ge1$ and $R-S\ge1$; it maps $B$ to $\qp{q^S,q^{R-S}}{q^R}$, $G_k$ to
+$-(T_-+T_+)$, and $m_k$ to $q^{D_k}$.
+\end{proof}
+
+The identities of the proof were checked symbolically by \nolinkurl{c615/verify_identities.py}
+(<<T:merca:test_c615_identities>>), and again, as displayed here, by
+\texttt{make\_merca\_section.py}<<disp.A>>. The script \nolinkurl{c615/verify_proof.py}
+assembles the expansion piece by piece as an exact series in $x$ and $y$, asserting that every
+piece is nonnegative and every removed factor is a factor of $B$; it equals $G_k$ for
+$k\le<<vp.K>>$ and all exponents up to $<<vp.D>>$<<vp.chk>>
+(<<T:merca:test_c615_positive_expansion>> runs it in a smaller box). For $2S<R$,
+Theorem~\ref{thm:merca-A} is Wu's theorem and the proof is his. For $2S\ge R$ we found the
+statement in none of the sources we checked, among them He and Liu~\cite{HeLiu} and
+Xia~\cite{Xia}, of which we read only the reviews; but the extension is a remark on Wu's
+argument, not a new method.
+
+The support of $G_k$ can be determined exactly. Write $G_k=m_k\sum c_k(\alpha,\beta)x^\alpha
+y^\beta$.
+
+\begin{theorem}\label{thm:merca-B}
+Let $k\ge2$. Then $c_k(\alpha,\beta)>0$ if and only if $0\le\alpha\le6k-2+2\beta$, and
+$c_k(\alpha,\beta)=1$ on the two edges $\alpha=0$ and $\alpha=6k-2+2\beta$. Consequently, for
+$1\le S<R$, the coefficient of $q^{D_k+m}$ in $-(T_-+T_+)(q,k,S,R)$ is positive if
+\[
+  m\in P_k=\{iS+c(R+S)+d(R-S):0\le i\le6k-2,\ c,d\ge0\},
+\]
+and zero otherwise. If $\gcd(R,S)=1$, it is positive for all large $m$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:merca-sym}, $G_k=H_k/\qp{Qx,Q/x}Q$, and
+\[
+  \frac1{\qp{Qx,Q/x}Q}=\sum_{r,s\ge0}\frac{x^{r-s}Q^{r+s}}{(Q;Q)_r(Q;Q)_s}
+\]
+has only monomials $x^tQ^N$ with $t\le N$, with coefficient $1$ when $t=N$. So a term $x^eQ^c$ of $H_k$ contributes only
+to monomials $x^tQ^N$ with $t-N\le e-c$. Over the terms of $H_k$, $e-c$ is at most
+$3k-1-a_k$, and for $k\ge2$ this maximum is attained only by $Q^{a_k}x^{3k-1}$: the values
+$3n-1-a_n=-(3n-1)(n-2)/2$ decrease for $n\ge2$, and $3n-b_n=3n-1-a_n-(n-1)$. Hence the
+coefficient of $x^tQ^N$ in $G_k$ is $0$ if $t-N>3k-1-a_k$ and $1$ if $t-N=3k-1-a_k$ (and
+$N\ge a_k$), and by the symmetry $x\mapsto1/x$ the same holds for $-t-N$. Since
+$x^tQ^N=m_kx^\alpha y^\beta$ with $\alpha=t+N+3k-1-a_k$ and $\beta=N-a_k$, this says that
+$c_k(\alpha,\beta)=0$ for $\alpha>6k-2+2\beta$ and that $c_k=1$ on the two edges.
+
+For the lower bound, take the piece $j=0$, $I=\emptyset$ of case (a) in the proof of
+Theorem~\ref{thm:merca-A}. With the prefactor $e_0/B$ it is $[6k-1]/((B/d_0)(p_0/(1-Y)))$.
+Since $k\ge2$, the factors $1-Q/z=1-y$ and $1-Qz=1-x^2y$ of $B$ are not in $d_0$, so this piece
+is at least $[6k-1]/((1-y)(1-x^2y))$ coefficientwise, and all other pieces are nonnegative.
+The support of $[6k-1]/((1-y)(1-x^2y))$ is $\{0\le\alpha\le6k-2+2\beta\}$.
+
+Under $x\mapsto q^S$, $y\mapsto q^{R-S}$ the coefficient of $q^{D_k+m}$ is the sum of
+$c_k(\alpha,\beta)\ge0$ over $\alpha S+\beta(R-S)=m$, which is positive if and only if
+$m=\alpha S+\beta(R-S)$ with $0\le\alpha\le6k-2+2\beta$; writing $\alpha=i+2c$ with
+$0\le i\le6k-2$ and $0\le c\le\beta$ gives $m=iS+c(R+S)+(\beta-c)(R-S)$. If $\gcd(R,S)=1$, then
+$\gcd(R+S,R-S)$ divides $2$, so the semigroup generated by $R+S$ and $R-S$ contains every large
+integer, or every large even integer when $R$ and $S$ are odd; adding $S$ or $0$ covers both
+parities.
+\end{proof}
+
+For $k=1$ the top terms $Qx^2$ and $-Q^2x^3$ of $H_1$ tie, and the argument gives less. Let
+\[
+  Z_1=\{\alpha=0,\ \beta\ge1\}\cup\{\alpha\ge2\beta+4,\ \beta\ge1\}\cup\{\alpha\ge5,\ \beta=0\}
+  \cup\{<<k1.iso>>\}.
+\]
+
+\begin{proposition}\label{prop:merca-k1}
+$c_1(\alpha,\beta)=0$ for $(\alpha,\beta)\in Z_1$. Hence the coefficient of $q^{R-2S+m}$ in
+$-(T_-+T_+)(q,1,S,R)$ vanishes if every $(\alpha,\beta)\in\mathbb Z_{\ge0}^2$ with
+$\alpha S+\beta(R-S)=m$ lies in $Z_1$.
+\end{proposition}
+
+\begin{proof}
+On the line $t-N=1$ the contributions of $Qx^2$ and $-Q^2x^3$ cancel except at $x^2Q$, so the
+coefficient of $x^tQ^N$ vanishes for $t\ge N+1$ when $N\ge2$, and for $t\ge3$ when $N=1$; by
+symmetry it also vanishes for $t\le-N-1$. With $\alpha=t+N+1$ and $\beta=N-1$ these are the
+first three sets of $Z_1$. The four remaining points are the coefficients of $x^{\pm t}Q^t$
+for $t\in\{<<k1.isoN>>\}$, which were computed exactly (\nolinkurl{c615/twovar.py}).
+\end{proof}
+
+For $k=1$ we prove only this containment: that $c_1(\alpha,\beta)>0$ for
+$(\alpha,\beta)\notin Z_1$ is not claimed.
+
+\subsection{A conjecture of Ding and Sun}\label{sub:merca-ds}
+
+Let
+\begin{align*}
+  \mathrm{full}&=\qp{q^S,q^{R-S},q^R}{q^R}=\sum_{j\in\mathbb Z}(-1)^jq^{Rj(j+1)/2-Sj},\qquad\\
+  &N_k(\sigma)=\sum_{j=-k}^{k-1}(-1)^jq^{Rj(j+1)/2-\sigma j},
+\end{align*}
+the first equality by the triple product. Then $(-1)^{k-1}N_k(S)$ is the
+numerator of the truncated series of Andrews and Merca~\cite{AndrewsMerca} and Guo and
+Zeng~\cite{GuoZeng}, whose coefficients Mao~\cite{Mao} writes $C'_{R,S,k}(n)$. Ding and
+Sun~\cite[Conjecture~7.1]{DS24} conjectured that for $1\le S<R$ and $k>\ell\ge1$ with $k\ge4$
+there is an $N$ such that
+\[
+  (-1)^{k-1}\Bigl(\sum_{j=-k+1}^{k}-\sum_{j=-\ell+1}^{\ell}\Bigr)\frac{(-1)^jq^{Rj(j+1)/2+Sj}}{\mathrm{full}}
+\]
+has nonnegative coefficients from $q^N$ on, and proved that $N=0$ works when $k-\ell$ is
+odd~\cite[Theorem~7.3]{DS24}. The window $[-k+1,k]$ is the one that matches the exponent
+$Rj(j-1)/2+Sj$; with this exponent (reading (C)) the series is, after $j\mapsto-j$,
+$Y^C_{k,\ell}=(-1)^{k-1}(N_k(S)-N_\ell(S))/\mathrm{full}$, a difference of two truncations of
+Andrews, Merca, Guo and Zeng. As printed (reading (A)) it is
+$Y^A_{k,\ell}=(-1)^{k-1}(N_k(R+S)-N_\ell(R+S))/\mathrm{full}$, which for $\ell=1$ and $k$ odd has
+lowest term $-q^{-S}$. We prove the conjecture under both readings.
+
+\begin{theorem}\label{thm:merca-ds}
+Let $1\le S<R$ and $k>\ell\ge1$, let $g=\gcd(R,S)$, $r=R/g$, $s=S/g$, and
+\[
+  \Phi(N)=\frac{\pi N^{-3/2}e^{2\pi\sqrt{N/(2r)}}}{8\sqrt{2r}\sin(\pi s/r)}.
+\]
+Then the coefficients of $q^n$ in $Y^C_{k,\ell}$ and $Y^A_{k,\ell}$ vanish unless $g\mid n$, and,
+as $N\to\infty$,
+\[
+  [q^{gN}]Y^C_{k,\ell}=s\kappa\Phi(N)(1+o(1)),\qquad[q^{gN}]Y^A_{k,\ell}=(r+s)\kappa\Phi(N)(1+o(1)),
+\]
+where $\kappa=k-\ell$ if $k\equiv\ell\pmod2$ and $\kappa=k+\ell$ otherwise. In particular
+Ding and Sun's conjecture holds under both readings for all $k>\ell\ge1$; the hypothesis
+$k\ge4$ is not needed, but $N$ is not effective.
+\end{theorem}
+
+\begin{proof}
+All exponents and all parts of $\mathrm{full}$ are multiples of $g$, and the series for
+$(R,S)$ is that for $(r,s)$ at $q^g$; so let $g=1$. Let $p(n)$ be the coefficients of
+$1/\mathrm{full}$. Mao~\cite[Theorem~1.3, (1.4)]{Mao} proves, for fixed $k\ge1$, $1\le S<R$ and
+$\gcd(R,S)=1$, that $C'_{R,S,k}(N)=kS\Phi(N)(1+o(1))$; only this relative error $o(1)$ is used
+below. For $k=1$ the
+numerator is $1-q^S$, so $p(N)-p(N-S)=S\Phi(N)(1+o(1))$. Since $\mathrm{full}$ and
+$\sin(\pi S/R)$ are unchanged under $S\mapsto R-S$, also $p(N)-p(N-(R-S))=(R-S)\Phi(N)(1+o(1))$.
+As $\gcd(S,R-S)=1$, every integer $h$ is $\alpha S+\beta(R-S)$ with $\alpha,\beta\in\mathbb Z$;
+telescoping, and using $\Phi(N-c)/\Phi(N)\to1$ for fixed $c$, gives
+$p(N)-p(N-h)=h\Phi(N)(1+o(1))$. Hence, for a Laurent polynomial $P(q)=\sum c_eq^e$ with
+$P(1)=0$,
+\[
+  [q^N]\frac P{\mathrm{full}}=\sum_ec_e\bigl(p(N-e)-p(N)\bigr)=-P'(1)\Phi(N)+o(\Phi(N)).
+\]
+Take $P=(-1)^{k-1}(N_k(\sigma)-N_\ell(\sigma))$, which has $P(1)=0$. Over $-k\le j\le k-1$ we have
+$\sum(-1)^jj(j+1)/2=0$, pairing $j=-k+2i$ with $j+1$, and $\sum(-1)^jj=-k(-1)^k$. So
+$N_k'(\sigma)(1)=\sigma k(-1)^k$ and $P'(1)=-\sigma\kappa$. Take $\sigma=S$ for (C) and
+$\sigma=R+S$ for (A).
+\end{proof}
+
+For (C) with $k\equiv\ell\pmod2$ this is the difference of Mao's asymptotics for
+$C'_{R,S,k}$ and $C'_{R,S,\ell}$; the lemma on $p(N)-p(N-h)$ is needed for (A). The moments
+were also checked by \texttt{make\_merca\_section.py}<<disp.ds>>, and $P(1)=0$ and $P'(1)$ in
+$<<ds.lemmacases>>$ cases by \nolinkurl{small/ds_large.py}<<ds.lemmachk>>. The threshold $N$ can be
+large: for $(R,S,k,\ell)=(3,1,3,1)$, the case excluded by $k\ge4$, the last negative coefficient
+through $q^{<<ds.N>>}$ is that of $q^{<<ds.331C>>}$ in reading (C) and of $q^{<<ds.331A>>}$ in
+reading (A), and for $(5,1,5,3)$ they are $q^{<<ds.5153C>>}$ and $q^{<<ds.5153A>>}$
+(Table~\ref{tab:merca-ds}). With $R\le<<dsn.R>>$,
+$k\le<<dsn.K>>$ and $n\le<<dsn.N>>$,
+none of the $<<dsn.odd>>$ cases with $k-\ell$ odd has a negative coefficient, in either reading,
+and each of the $<<dsn.even>>$ cases with $k-\ell$ even does<<dsn.chk>>
+(\nolinkurl{small/ds_numerics.py}). Version~3 of~\cite{DS24} cites Mao's earlier paper but
+not~\cite{Mao}, and the later paper~\cite{DingSun26}, which cites~\cite{Mao}, does not return to
+Conjecture~7.1; we found no proof of it in the sources we checked.
+
+\subsection{The asymmetric inequality of Merca's 2022 paper}\label{sub:merca-dprime}
+
+Merca~\cite{Merca22} states his two inequalities only for $2S<R$. For $2S\ge R$ the
+definitions still make sense: $P=(1-y/x)P_1$ with $P_1\in\mathbb Z[[x,y]]$, and the quintuple
+product identity, an identity in $\mathbb Z[z,z^{-1}][[Q]]$, holds in $x^{-1}\mathbb Z[[x,y]]$.
+When $2S=R$ the factor $1-y/x$ specializes to $0$, and $P=0$. By Theorem~\ref{thm:merca-A}, $D_{R,S,k}\succeq0$ for all
+$1\le S<R$ and $k\ge0$. The same holds for the second inequality.
+
+\begin{theorem}\label{thm:merca-dprime}
+For all integers $1\le S<R$ and $k\ge1$, $D'_{R,S,k}\preceq0$. More precisely, with
+$T_k=\bigl(\sum_{n\le-k-1}+\sum_{n\ge k}\bigr)A_n$ and $m'_k=x^{k(3k-5)/2}y^{k(3k+1)/2}$,
+\[
+  -D'_{R,S,k}=\frac{T_k}B\Bigr|_{x=q^S,\,y=q^{R-S}},\qquad\frac{T_k}B\in m'_k\,\mathbb Z_{\ge0}[[x,y]],
+\]
+and the coefficient of $m'_k$ is $1$.
+\end{theorem}
+
+\begin{proof}
+This is Wu's argument~\cite[\S4]{WuQuint}, in the variables $x$, $y$. Pairing $A_r$ with
+$A_{-r-1}$,
+$A_r+A_{-r-1}=Q^{b_r}z^{-3r}\{(1-Q^{2r+1}/z^2)-z^{6r+1}(1-Q^{2r+1}z^2)\}$, and the second identity
+of Lemma~\ref{lem:merca-ram} gives $T_k=m'_k\{F(Q^k/z)-z^{6k+1}F(Q^kz)\}$, where
+$F(a)=\sum_mf_m(a)$. For $j\ge0$ put $\xi_i=Q^{k+1+i}/z$ for $0\le i\le2j$, $v=Q^k/z$,
+$w=\xi_{2j}$ and $L=8j+6k+1$. The terms $2j$ and $2j+1$ of $F(Q^k/z)$ have ratio $-wv/(1+w)$, and
+pairing them gives $F(Q^k/z)-z^{6k+1}F(Q^kz)=\sum_{j\ge0}Q^{j(2j+1)+4kj}z^{-4j}\Delta_j$, with
+$\Delta_j$ as in the pairing step above for $M=2j+1$, $U=w$, $X=wv$ and these $\xi_i$ and $L$.
+The subset expansion gives
+$\Delta_j/e_j=\sum_{I\subseteq\{0,\dots,2j\}}y_IW_{L-2|I|}/((1-v)(1-vz^2)p_j)$, where
+$e_j=(1-v)(1-vz^2)(1-z)\prod_{i\le2j}(1-\xi_i)(1-z^2\xi_i)$. Combining $I\subseteq\{0,\dots,2j-1\}$
+with $I\cup\{2j\}$, by
+$W_C(w,wv)+wz^2W_{C-2}(w,wv)=[C](1+w)(1+wz^2)-wv([C+4]+wz^2[C+2])$, gives
+\[
+  \frac{T_k}B=m'_k\sum_{j\ge0}Q^{j(2j+1)+4kj}z^{-4j}\,\frac{e_j}B\sum_{I\subseteq\{0,\dots,2j-1\}}
+  \frac{y_IK_{L-2|I|}(w,v,z)}{\prod_{i<2j}(1-\xi_i^2)(1-z^4\xi_i^2)},
+\]
+\[
+  K_C(w,v,z)=\frac{[C](1+w)(1+wz^2)-wv([C+4]+wz^2[C+2])}{(1-v)(1-vz^2)(1-w^2)(1-w^2z^4)},
+\]
+with $L-2|I|\ge4j+6k+1\ge7$. By Wu's Lemma~2.3~\cite{WuQuint}, $K_C\in\mathbb Z_{\ge0}[[w,v,z]]$
+for $C\ge4$: with $t=z^2$, $h_a=1+t+\dots+t^a$ and $h_{-1}=0$, the coefficient of
+$v^aw^{2b+1}$ in $K_C$ is $h_b(t^2)\{z^4[C-4]h_{a-1}(t)+[C](t+t^a)\}$, that of $v^a$ is
+$[C]h_a(t)$, and that of $v^aw^{2b}$ for $b\ge1$ is
+$[C]h_a(t)t^{2b}+h_{b-1}(t^2)\{([2]+z^4[C-4])h_{a-1}(t)+[C](t+t^a)\}$. The factors of $e_j$ are
+those of $B$ of index $0$ (for $z$), $k$ and $k+1,\dots,k+2j+1$ (for $Q^\ell z^{\pm1}$), so
+$e_j/B\succeq0$ as before. The monomials $v=x^{k-1}y^k$, $\xi_i=x^{k+i}y^{k+1+i}$, $w$, $z$,
+$y_I$ and $Q^{j(2j+1)+4kj}z^{-4j}=x^{2j^2+(4k-3)j}y^{2j^2+(4k+1)j}$ have nonnegative exponents,
+those in denominators positive degree, and the sum converges. The term $j=0$ has constant term
+$1$ after $m'_k$, and the others have prefactors of positive degree.
+\end{proof}
+
+The combination identity and the coefficient formulas for $K_C$ (for $C\le<<disp.Cmax>>$,
+$a\le<<disp.amax>>$, $b\le<<disp.bmax>>$) were checked by
+\texttt{make\_merca\_section.py}<<disp.D>>. The script \nolinkurl{small/dprime.py} assembles
+the expansion as an exact series in $x$ and $y$ and finds it equal to $T_k/B$, with every
+piece nonnegative, for $k\le<<dp.K>>$ and exponents up to $<<dp.D>>$; it checks
+$K_C\succeq0$ for $4\le C\le<<dp.C>>$ to total degree $<<dp.TD>>$; and it computes $D$ and
+$D'$ from their definitions, with $P$ as a product, for all $2\le R\le<<dp.R>>$, $1\le S<R$ and
+$k\le<<dp.KQ>>$ through $q^{<<dp.N>>}$: all $<<dp.nz>>$ nonzero coefficients of the
+$<<dp.cases>>$ series have the stated signs<<dp.chk>>
+(<<T:merca:test_merca_2022_asymmetric_half>> runs it in a smaller range). For $2S<R$,
+Theorem~\ref{thm:merca-dprime} is Wu's theorem, with his proof; for $2S\ge R$ it extends
+Merca's inequality beyond the range of his conjecture, by the same remark on Wu's argument as
+for Theorem~\ref{thm:merca-A}. We found it in none of the sources we checked.
+
+\subsection{The second class of KMR's product formulae}\label{sub:merca-second}
+
+Let $K\ge2$, let $b\ge1$ with $\gcd(b,K)=1$ be the least positive root of $x^2\equiv b^2\pmod
+K$ in its class, and let $\psi$ be a periodic sign function on the positive roots $S$. KMR study
+the series
+\[
+  F_{K,b,\psi}(q)=\sum_{S>0,\ S^2\equiv b^2\ (K)}\psi(S)q^{(S^2-b^2)/K},
+\]
+which is $\sum_n(-1)^{t(n)}q^{a_n}$ with $a_n$ the $m\ge0$ for which $Km+b^2$ is a square, and
+prove formulae expressing such series as infinite products. The roots form the coset $bU$ of
+$U=\{u\bmod K:u^2\equiv1\}$; let $h$ be the period of $U$. By the triple product, $F$ is a sum
+of $n_\theta$ theta products, one for each pair of classes $\pm c\bmod h$ of roots, where, with
+$\omega$ the number of odd primes dividing $K$, $n_\theta=2^{\omega-1}$ if $v_2(K)\le3$ and
+$\omega\ge1$, $n_\theta=2^\omega$ if $v_2(K)\ge4$, and $n_\theta=1$ for $K\in\{2,4,8\}$
+(compared with a direct count for $2\le K<<<nth.max>>$<<nth.chk>>). For KMR's
+Theorems~1--6 ($K=<<sc.K1>>$) and~7--10 ($K=<<sc.K2>>$) we have $n_\theta=4$. KMR reduce the
+four products to two with two applications of the quintuple product identity, in the form
+of a specialization~\cite[(8.2)]{KMR} of Weierstraß's three-term relation~\cite[(8.1)]{KMR}, and
+to one with a third application of~(8.1). They call these formulae the second class, found no
+parametric family containing them, and report that computer searches for more of them were
+unsuccessful~\cite[\S1]{KMR}. We describe the structure of the second class and determine the
+products in a bounded search space (Theorem~\ref{thm:merca-search}).
+
+\emph{Characters.} Write $\varepsilon_p(u)=\pm1$ according as $u\equiv\pm1\pmod p$, let
+$\chi_{-4}$, $\chi_{-8}$ be the odd characters of conductor $4$, $8$, and $t_{16}(u)=1$ for
+$u\equiv\pm1$ and $-1$ for $u\equiv\pm7\pmod{16}$.
+
+\begin{proposition}\label{prop:merca-chars}
+For each of KMR's Theorems~1--10, with $\psi$ given by KMR's $t(n)$, the sign is a character of
+$u=S/b$: $\psi(bu)=<<sc.char1>>(u)$ for Theorems~1--6, of period $2h=<<sc.H1>>$, with
+$\psi(S+h)=-\psi(S)$, and $\psi(bu)=<<sc.char2>>(u)$ for Theorems~7--10, of period $h=<<sc.h2>>$.
+The series $F(-q)$ has the sign $<<sc.charq1>>$, of period $4h$, for Theorems~1--6, and
+$<<sc.charq2>>$, of period $2h$, for Theorems~7--10.
+\end{proposition}
+
+\begin{proof}
+A finite check over one period of each sign, from KMR's $t(n)$<<sc.charchk>>.
+\end{proof}
+
+At $K=<<sc.K1>>$ the character of Theorems~1--6 is the one even character of period $2h$ that is
+odd at every prime<<sc.oddchk>>. Of the four theta products, KMR's quintuple step pairs the two whose classes
+agree up to sign modulo $h/3$, that is, differ only at the prime $3$<<sc.pairchk>>.
+Table~\ref{tab:merca-kmr} lists the four products and the two pairs for each theorem.
+
+\emph{Transfer between classes.} A sign function $\varphi$ on $U$ gives the patterns
+$\psi_b(bu)=\varphi(u)$ for every class $b$.
+
+\begin{theorem}\label{thm:merca-transfer}
+$q^{b^2/K}F_{K,b,\psi_b}$ is a generalized eta quotient if and only if $q^{1/K}F_{K,1,\psi_1}$ is,
+and then its product is obtained from that for $b=1$ by replacing each $\eta_{\delta,g}$ by
+$\eta_{\delta,b'g}$ for a fixed unit $b'\equiv b^{\pm1}$. The map preserves the largest absolute
+value of the exponents.
+\end{theorem}
+
+\begin{proof}
+Write the theta series $\vartheta_b=q^{b^2/K}F_{K,b,\psi_b}$ as $\sum_xv(x)\theta_x$ in the Weil
+representation $\rho$ of $\mathbb Z/2m$, of level $N_0=4m$. Let $M$ be the least common multiple
+of $N_0$ and of all $\delta$ in the product, and choose $\gamma_d\in\Gamma_0(M)$ with
+$\gamma_d\equiv\mathrm{diag}(d^{-1},d)\pmod M$ for a suitable unit $d\equiv b^{\pm1}$; only $\gamma_d\bmod N_0$ matters
+for $\rho$. For $\gamma=\bigl(\begin{smallmatrix}\alpha&\beta\\\gamma'&\delta'\end{smallmatrix}\bigr)\in\Gamma_0(N_0)$,
+$\rho(\gamma)e_x=\chi(\gamma)e(\beta\delta'Q(x))e_{\delta'x}$, and the phase is $1$ when
+$N_0\mid\beta$; so $\vartheta_b$ is a constant multiple of $\vartheta_1|\gamma_d$. Since every
+$\delta$ divides the lower left entry of $\gamma_d$, Robins' formula~\cite{Robins} gives
+$\eta_{\delta,g}|\gamma_d=\epsilon\,\eta_{\delta,dg}$ with $|\epsilon|=1$, and the map permutes
+the exponents along $n\mapsto d^{-1}n$. For odd $K$ and even $b$ one uses the odd root $b+K$.
+\end{proof}
+
+Two points of the proof need care. Robins' formula applies only when each $\delta$ divides the
+lower left entry of $\gamma_d$, which is why $\gamma_d$ is chosen modulo $M$ and not only modulo
+$N_0$; and the bound on the exponents is preserved because the map permutes them. The theorem
+concerns generalized eta quotients, whose exponents are symmetric, while the search below accepts any
+periodic product; so the search does not use the theorem. Instead, the classes $b\ne1$ are
+covered directly, for $K\le<<srE.K>>$, by run E, which searches every class<<srE.chk>>, and by
+\nolinkurl{validate.py}, which finds the same product patterns, as functions of $u$, in all
+$<<val.classes>>$ classes with $K<<<val.K2>>$<<val.chk>>. For the cusp criterion below the transfer
+is exact:
+$\vartheta_b$ is a multiple of $\vartheta_1|\gamma_d$ and $\Gamma(N_0)$ is normal, so the cusp
+orders do not depend on $b$. In particular KMR's six theorems at $K=<<sc.K1>>$ are one theorem,
+and their four at $K=<<sc.K2>>$ are another; KMR's Theorem~1 is their Theorem~5 under
+$g\mapsto19g$.
+
+\emph{The search.} For each $K$, with $b=1$, \nolinkurl{search_all.py} runs a depth-first search
+over the even sign patterns $\psi$ of period $H=2h$, with $\psi(1)=1$, assigning signs to the
+roots in increasing order and computing the exponents of
+$F=\prod_{n\ge1}(1-q^n)^{e_n}$ exactly, by the logarithmic derivative and M\"obius inversion. A
+branch is cut at the first $|e_n|>B$; since $e_n$ for $n$ below the next root depends only on the
+signs already assigned, this cut is exact. A leaf is a hit when $e$ is periodic, which is
+verified past twice the period. Table~\ref{tab:merca-runs} lists the runs: every $K\le<<srA.K>>$
+and every $K=24P$ with $P\le<<srB.P>>$, with $B=<<srA.B>>$; every $K\le<<srD.K>>$ with
+$B=<<srD.B>>$; every $K\le<<srC.K>>$ at period $4h$; and every $K\le<<srE.K>>$ in every class.
+Moduli with $n_\theta=1$ are not searched at period $2h$, since both patterns are triple
+products. No leaf was left undecided<<sr.unres>>.
+
+\begin{theorem}\label{thm:merca-search}
+In the space just described, the patterns with $n_\theta\ge4$ for which $F_{K,1,\psi}$ is a
+product with all $|e_n|\le B$ are exactly: at period $2h$, the pattern of KMR's Theorem~5 at
+$K=<<sc.K1>>$ and its $2$-adic rescalings at $K\in\{<<sr.resc>>\}$, and the two patterns at
+$K=<<sc.K2>>$, KMR's Theorem~7 and its image under $q\mapsto-q$; at period $4h$, in addition,
+the image of Theorem~5 under $q\mapsto-q$ and its rescalings. There is none with $n_\theta\ge8$.
+In runs A and B every hit with $n_\theta=2$ is $Q_N(\pm q^c)=\qp{q^N,\pm q^c,\pm q^{N-c}}{q^N}\qp{q^{N+2c},q^{N-2c}}{q^{2N}}$
+for some $N$ and $c$, the quintuple product with $z=\pm q^c$ and $q\mapsto q^N$.
+\end{theorem}
+
+\begin{proof}
+The negative part is the exact search: every rejected pattern has an integer exponent with
+$|e_n|>B$. The hits are identities: KMR's Theorems~5 and~7; their images under
+$q\mapsto-q$, and the rescalings, which have the same roots with $q$ replaced by $q^2$ or $q^4$
+(\nolinkurl{qneg_check.py} matches the sign patterns exactly<<sc.qnegchk>>); and, for
+$n_\theta=2$, the quintuple product identity, which \nolinkurl{first_class.py} matches with every
+one of the $<<fc.A>>$ hits of run A and the $<<fc.B>>$ of run B, comparing the two series past
+one period of roots<<fc.chk>>.
+\end{proof}
+
+This is a finite computation inside a restricted space, not a classification. The space
+excludes sign periods other than $2h$ (and $4h$ for $K\le<<srC.K>>$), although KMR's $t(n)$ may
+have any period that is a multiple of $h$; products with some $|e_n|>B$; sums mixing several
+square classes, as in KMR's Theorems~14, 15, 17 and~20; and patterns that are not even.
+Products of KMR's type do exist outside it. Run F, at sign period $8h$ for every
+$K\le<<srF.K>>$, finds first-class products whose least sign period is $8h$, at $K\in\{<<srF.Ks>>\}$,
+with product periods <<srF.Ls>>; its hits with $n_\theta=4$ are the <<srF.n4>> of run C<<srF.chk>>.
+
+\emph{The cusp criterion.} Let $\vartheta=q^{b^2/K}F$, of weight $1/2$ on $\Gamma(N_0)$, and let
+$\rho=24$ times the mean, over the cusps of $\Gamma(N_0)$, of the order of $\vartheta$ there.
+
+\begin{proposition}\label{prop:merca-criterion}
+If $F$ is a product $\prod(1-q^n)^{e_n}$ with $e$ periodic, then $\rho=1$.
+\end{proposition}
+
+\begin{proof}
+A convergent product of this kind has no zeros in the upper half-plane, and by the valence
+formula on $\Gamma(N_0)$, which has no elliptic points, $\vartheta$ has
+$|\mathrm{PSL}_2(\mathbb Z/N_0)|(1-\rho)/24$ zeros in a fundamental domain.
+\end{proof}
+
+The converse is not proved and is not used. For a pure tensor $\psi=\otimes_p\psi_p$, the support of $\vartheta$ at a cusp is the
+product of local supports, which for odd $p$ follow from Gauss sums, so $\rho$ is an exact
+rational number. The $2$-adic supports, on $\mathbb Z/2^f$ with $f\le<<cr.fmax>>$, are computed from
+the local Weil representation by applying words in $S$ and $T$ in $\mathbb Z[\zeta_{2^{f+1}}]=\mathbb Z[x]/(x^{2^f}+1)$, mapped to
+$\mathbb Z/(2^{2^fW}+1)$ by $x\mapsto2^W$. After $s$ applications of $S$ every coefficient is at most $2^{fs}$
+in absolute value, so with $W=fs+2$ an entry vanishes if and only if its image does, and every
+support is exact. Every character is a pure tensor.
+
+\begin{theorem}\label{thm:merca-crit}
+For every $K\le<<cr.K>>$ with $n_\theta\ge4$, except the <<cr.skip>> values <<cr.skiplist>>,
+and for $K=24pr$ with $5\le p<r\le<<cr.prmax>>$ primes, every pure-tensor pattern of sign period
+$2h$ has $\rho<1$, and so is not a product, except $<<sc.char1>>$ at $K\in\{<<cr.hits840>>\}$ and the
+two patterns at $K=<<sc.K2>>$.
+\end{theorem}
+
+The restriction to period $2h$ is needed: at period $4h$ the image $<<sc.charq1>>$ of KMR's
+Theorem~5 under $q\mapsto-q$ is a pure tensor with $\rho=<<cr.rho4h>>$. Over the
+$<<cr.types>>$ patterns of the first scan the largest $\rho$ of a non-product is $<<cr.max4>>$
+for $n_\theta=4$ (at $K=<<cr.max4K>>$) and $<<cr.max8>>$ for $n_\theta=8$ (at
+$K=<<cr.max8K>>$). At $K=<<sc.K1>>$ the eight even characters of period $2h$ have
+$\rho\in\{<<cr.rho840>>\}$ (Table~\ref{tab:merca-rho}).
+
+\emph{Identities outside KMR's list.} The search finds product identities that KMR do not list,
+but none is new: the images of KMR's Theorems~1--10 under $q\mapsto-q$, and the first-class
+identities, which are the quintuple product identity at $z=\pm q^c$; for example
+$\sum(-1)^{\lfloor(n+1)/2\rfloor}q^{a_n}=\qp{q,q^6,q^7}{q^7}\qp{q^5,q^9}{q^{14}}$ for the
+$m$ with $168m+1$ a square<<fc.exchk>>. We also proved samples by the valence formula on
+$\Gamma_1(N)$ (\nolinkurl{prove_hits.py}, <<T:merca:test_kmr_second_class_proofs>>); for
+instance, the images of KMR's Theorems~7--10 under $q\mapsto-q$ hold on $\Gamma_1(<<pv.240qN>>)$
+with bound $<<pv.240qB>>$, and that of Theorem~5 on $\Gamma_1(<<pv.840qN>>)$, with
+$<<pv.840qC>>$ cusps and bound $<<pv.840qB>>$ (Table~\ref{tab:merca-valence}). These proofs
+confirm identities that already follow from KMR's theorems or from the quintuple product.
+Ballantine and Feigon~\cite{BF} give a parametric family of pure triple-product formulae, and
+Hong and Zhang~\cite{HongZhang} classify unsigned series of this kind modulo $2$; neither treats
+the second class.
+

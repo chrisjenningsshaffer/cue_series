@@ -5,8 +5,9 @@ series in Gamma(N0)\\H.  F can be a (generalized eta) product only if Z = 0
 (a convergent product has no zeros in H); the converse is not proved here and is not used:
 every Z = 0 case found is confirmed separately to be an explicit product.
 
-Odd primes use the proved local formula (symbolic sets); the 2-part uses the
-brute-force local Weil representation (cusp.local_classes_bruteforce), cached.
+Odd primes use the proved local formula (symbolic sets); the 2-part applies the S, T
+words of the local Weil representation in exact cyclotomic arithmetic
+(exact2.local_classes_exact), cached.  Every step is exact.
 """
 from __future__ import annotations
 
@@ -15,8 +16,8 @@ from fractions import Fraction
 from functools import lru_cache
 from itertools import product
 
-from cusp import (theta_data, tensor_decompose, factor, local_classes_bruteforce,
-                  psl2_order, _crt)
+from cusp import theta_data, tensor_decompose, factor, psl2_order, _crt
+from exact2 import local_classes_exact
 
 MAX_2ADIC_F = 8
 
@@ -37,7 +38,7 @@ def odd_conds(p: int, f: int, odd: bool):
 @lru_cache(maxsize=None)
 def two_conds(f: int, Qc: int, vt: tuple):
     M = 2 ** f
-    cl = local_classes_bruteforce(M, 2 * M, Qc, list(vt))
+    cl = local_classes_exact(M, 2 * M, Qc, list(vt))
     return [(w, ('set', M, tuple(sorted(s)))) for s, w in cl.items()]
 
 

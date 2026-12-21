@@ -1123,8 +1123,6 @@ def values(data, V):
     # non-modularity
     V["pmax"] = str(len(ce["resultants"]) - 1)
     V["dmax"] = str(len(ce["resultants"]) + 1)
-    V["pslq.max"] = ar["pslq_max"]
-    V["pslq.chk"] = checked(ar["pslq"] is None, "PSLQ found a relation")
     # pretzels
     pz = [data[f"pretzel_{k}_{u}"] for k, u in PRETZELS]
     V["pz.count"] = mc.word(len(pz))
@@ -1134,12 +1132,6 @@ def values(data, V):
     V["pz.d2range"] = f"[{mn_s(lo, 3)},{mn_s(hi, 3)}]"
     if not all(p["d2_nonzero"] and p["certified"] and p["kappa"] == "-1/2" for p in pz):
         FLAGS.append("pretzel certificates")
-    byk = {(p["k"], p["u"]): mid(p["d2"]) for p in pz}
-    mono = all(v > 0 for v in byk.values()) and all(
-        byk[(k, u)] < byk[(k2, u2)] for (k, u) in byk for (k2, u2) in byk
-        if (k2, u2) != (k, u) and ((k2 == k and u2 > u) or (u2 == u and k2 > k)
-                                   or (k2 == u and u2 > k) or (u2 == k and k2 > u)))
-    V["pz.mono"] = checked(mono, "monotonicity of d_2(k,u)")
     for p in pz:
         key = f"{p['k']},{p['u']}"
         for name, I, s in zip(("V", "C", "d1", "d2"), (p["V"], p["C"], p["d1"], p["d2"]), WRITEUP["pz"][key]):
@@ -1150,36 +1142,6 @@ def values(data, V):
     V["X2"] = V["X2"].replace("\\ldots-", "\\ldots-")
     V["Dxi.I"] = f"[{outward(ce['Dxi'], 29)[0]},\\ {outward(ce['Dxi'], 29)[1]}]" \
         + chk_iv("Dxi", ce["Dxi"], WRITEUP["Dxi"]) + checked(ce["Dxi_nonzero"] and ce["X2_root"], "D(xi)")
-    # complex rays
-    cx = data["complex"]
-    rows05 = [r for r in cx["rows"] if r["r"] == "0.05"]
-    V["cx.thetas"] = ",".join(r["theta"] for r in rows05)
-    V["cx.r"] = "0.05"
-    mx = max(mpf(r["two"]) for r in rows05)
-    V["cx.maxerr"] = sci(mx)
-    V["cx.anti"] = mn_s(cx["anti"], 5) + chk_num("anti", cx["anti"], WRITEUP["anti"])
-    V["cx.chk"] = "" if mx <= 5 * mpf(WRITEUP["cx_two_max"]) else flag(
-        f"complex rays: write-up says Phi = S_X1 - S_X2 to at most 9.1e-5 at |h| = 0.05 for all "
-        f"angles; computed max relative error {mn_s(mx, 3)} "
-        f"({', '.join(r['theta'] + ': ' + r['two'] for r in rows05)})")
-    r05 = next(r for r in rows05 if r["theta"] == "0.45")
-    r04 = next(r for r in cx["rows"] if r["r"] == "0.04")
-    V["cx.ratio05"] = mn_s(r05["ratio"][0], 12) + f"{'+' if not r05['ratio'][1].startswith('-') else ''}" \
-        + sci(r05["ratio"][1]) + "\\,i"
-    V["cx.ratio04"] = mn_s(r04["ratio"][0], 12) + f"{'+' if not r04['ratio'][1].startswith('-') else ''}" \
-        + sci(r04["ratio"][1]) + "\\,i" + chk_num("ratio04", mn_s(r04["ratio"][0], 9), WRITEUP["cx_ratio04"])
-    V["V2"] = mn_s(cx["V2"][0], 15) + "\\ldots+" + mn_s(cx["V2"][1], 15) + "\\ldots\\,i" \
-        + chk_num("ReV2", cx["V2"][0], WRITEUP["V2"][0]) + chk_num("ImV2", cx["V2"][1], WRITEUP["V2"][1])
-    V["cx.imv"] = sci(cx["ImV2_minus_Dxi"])
-    V["zeta.rel"] = sci(ar["zeta_rel"]) + chk_num("zeta2", ar["zeta2"], WRITEUP["zeta2"])
-    rt = data["roots"]
-    V["rt.range"] = f"{ROOTS_N[0]},{ROOTS_N[1]},\\dots,{ROOTS_N[-1]}"
-    for N in ("2", "3"):
-        V[f"rt.V{N}"] = mn_s(rt[N]["V"], 9)
-        V[f"rt.W{N}"] = mn_s(rt[N]["V1N"], 9)
-        V[f"rt.k{N}"] = mn_s(rt[N]["kappa"], 5)
-        if abs(mpf(rt[N]["kappa"]) + mpf(1) / 2) > 0.01 or abs(mpf(rt[N]["V"]) - mpf(rt[N]["V1N"])) > 1e-4:
-            FLAGS.append(f"roots of unity N={N}")
     # write-up comparisons not printed elsewhere
     for c_, s in zip(data["controls"]["rows"], WRITEUP["controls"]):
         chk_eq("control d1", c_["c"], s)
@@ -1254,7 +1216,7 @@ def appendix(data):
                "resultant is $d_2$. Computed from the enclosures of $d_2,\\dots,d_8$.",
                "Resultants for Theorem~\\ref{thm:knots-quasi}.", None, None, blocks=blocks,
                notes=["Every enclosure excludes $0$" + checked(all(r["nonzero"] for r in res), "resultants")
-                      + "; with $d_m$ for $m>8$ the same test would reach larger $p$."]))
+                      + "; the test for larger $p$ would need $d_m$ with $m>8$."]))
     w("")
     # exact coefficients: one row per d_n, over a common denominator
     from fractions import Fraction as Fr
@@ -1350,36 +1312,6 @@ def appendix(data):
     w(mc.table("knots-pretzel", "", "Constants of the pretzel tails $\\Phi_{k,u}$.", None, None,
                blocks=blocks, notes=["$V/\\pi^2$ is rounded floating point."]))
     w("")
-    rows = []
-    for p in pz:
-        key = f"{p['k']},{p['u']}"
-        f_ = p["field"]
-        if f_ is None:
-            chk_eq(f"field {key}", None, WRITEUP["pz_deg"][key])
-            rows.append([m(knot_name(p["k"], p["u"])), "not found", "", "", ""])
-            continue
-        poly = f_["poly"]
-        if poly[0] < 0:
-            poly = [-c for c in poly]
-        chk_eq(f"field {key} degree", len(poly) - 1, WRITEUP["pz_deg"][key])
-        chk_eq(f"field {key} polynomial", poly, WRITEUP["pz_poly"][key])
-        if key in WRITEUP["pz_sig"]:
-            chk_eq(f"field {key} signature", f_["signature"], WRITEUP["pz_sig"][key])
-        for v, s in zip(f_["D"], WRITEUP["pz_D"][key]):
-            chk_num(f"D(xi) {key}", v, s)
-        if not f_["prim_x0"]:
-            FLAGS.append(f"primitive element for {key} is not x_0")
-        rows.append([m(knot_name(p["k"], p["u"])), m(str(len(poly) - 1)), m(poly_tex(poly)),
-                     m(f"({f_['signature'][0]},{f_['signature'][1]})"),
-                     m(",\\ ".join(dec(v, 12) for v in f_["D"]))])
-    mres = max(mpf(p["field"]["res"]) for p in pz if p["field"])
-    w(mc.table("knots-fields", "",
-               "Fields of the critical points and Bloch elements of the pretzel tails (numerical).",
-               ["knot", "degree", "minimal polynomial of $e^{-\\lambda^*_1}$", "signature", "$D(\\xi)>0$"], rows,
-               notes=["\\nolinkurl{pretzel_table.py}, $400$ digits: \\texttt{findpoly} with degree $\\le15$ "
-                      "and coefficients $\\le10^{14}$, then \\texttt{pslq}.",
-                      f"The critical-point equations hold to ${sci(mres)}$ at every embedding."]))
-    w("")
     pdr = data["pdirect"]
     blocks = []
     for key in ("1,2", "2,2"):
@@ -1411,43 +1343,10 @@ def appendix(data):
                notes=[f"Computed with \\texttt{{python-flint}} from the generalized Nahm sums, through "
                       f"$q^{{{se['T'] - 1}}}$ for $\\Phi$ and $q^{{{se['T2'] - 1}}}$ for $\\Phi_{{k,u}}$."]))
     w("")
-    # ---- E.4 complex rays
-    w("\\subsection{Complex rays}\\label{app:knots-complex}")
-    cx = data["complex"]
-    hdr = ["$\\theta$"] + [m(r["theta"]) for r in cx["rows"]]
-    rows = [["$|h|$"] + [m(r["r"]) for r in cx["rows"]],
-            ["two terms"] + [m(sci(r["two"])) for r in cx["rows"]],
-            ["$S_{X_1}$ alone"] + [m(sci(r["one"])) for r in cx["rows"]],
-            ["$\\operatorname{Re}\\Phi/S_{X_2}$"] + [m(mn_s(r["ratio"][0], 11)) if float(r["theta"]) >= 0.43 else "--"
-                                                     for r in cx["rows"]]]
-    w(f"Table~\\ref{{tab:knots-complex}} gives, on the rays $h=|h|e^{{\\pi i\\theta}}$, the relative errors "
-      "$|\\Phi-S_{X_1}+S_{X_2}|/|\\Phi|$ and $|\\Phi-S_{X_1}|/|\\Phi|$, with $S_Y$ as in "
-      f"Section~\\ref{{sub:knots-quantum}}. $\\Phi(e^{{-h}})$ was summed with ${cx['dps']}$ digits over "
-      "$a,b\\le A$, the terms at $a=A$ or $b=A$ being smaller than the largest term by a factor of at most "
-      f"${sci(max(mpf(r['edge']) for r in cx['rows']))}$, and with at most "
-      f"${mn_s(max(mpf(r['cancel']) for r in cx['rows']), 3)}$ digits lost to cancellation.")
-    w("")
-    w(mc.table("knots-complex", "", "The two-term trans-series on complex rays.", hdr, rows,
-               notes=[f"Truncated after $d_4h^4$; computed in {cx['time']} seconds."]))
-    w("")
-    # ---- E.5 scripts
-    w("\\subsection{The tests and scripts}\\label{app:knots-scripts}")
-    w("Table~\\ref{tab:knots-scripts} lists the tests of \\nolinkurl{tests/test_knot_tails.py}, which "
-      "\\texttt{make\\_knot\\_section.py} reran, and the scripts it ran, with their times.")
-    w("")
-    rows = []
+    # the tests must all pass (the table of tests and scripts is not printed)
     for name, st in py["results"]["knots"].items():
-        rows.append([mc.tt(name), st + ("" if st == "passed" else flag(f"test {name}")), m(py["times"][name])])
-    rows.append([mc.tt("certify_85.py"), "run in-process", m(ce["time"])])
-    rows.append([mc.tt("perturbative.py 4"), "exact $d_1,\\dots,d_4$", m(ex["pert"]["time"])])
-    rows.append([mc.tt("exact_d2_independent.py"), "exact $d_1,d_2,d_3$", m(ex["indep"]["time"])])
-    for p in pz:
-        rows.append([mc.tt("pretzel_table.py") + f" ${p['k']}$ ${p['u']}$",
-                     "certified $d_2$, field" if p["field"] else "certified $d_2$",
-                     m(round(p["t_interval"] + p["t_field"], 1))])
-    w(mc.table("knots-scripts", "", "The tests and scripts; time in seconds.",
-               ["test or script", "result", "time"], rows,
-               notes=[f"Pytest with \\texttt{{--runslow}}: ${py['passed']}/{py['count']}$ passed in ${py['wall']}$ seconds."]))
+        assert st == "passed", (name, st)
+    assert py["passed"] == py["count"], py
     return "\n".join(out) + "\n"
 
 

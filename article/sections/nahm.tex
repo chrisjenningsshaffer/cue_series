@@ -62,24 +62,21 @@ swapped:
 \]
 So $1/N$ and $1/(8-N)$ are paired. The seven matrices are:
 \begin{center}
-\begin{tabular}{@{}cccccc@{}}
+\begin{tabular}{@{}ccccc@{}}
 \toprule
-$N$ & $A_{1/N}$ & $\det$ & $c$ & $c_{\mathrm{eff}}$ & Theorem \\
+$N$ & $A_{1/N}$ & $\det$ & $c$ & Theorem \\
 \midrule
-$1$ & $\bigl(\begin{smallmatrix}8&3\\3&2\end{smallmatrix}\bigr)$ & $7$ & $-\frac{1}{48}$ & $\frac{1}{2}$ & \ref{thm:nahm-1} \\
-$2$ & $\frac1{2}\bigl(\begin{smallmatrix}8&2\\2&2\end{smallmatrix}\bigr)$ & $3$ & $-\frac{7}{240}$ & $\frac{7}{10}$ & \ref{thm:nahm-2} \\
-$3$ & $\frac1{3}\bigl(\begin{smallmatrix}8&1\\1&2\end{smallmatrix}\bigr)$ & $\frac{5}{3}$ & $-\frac{1}{28}$ & $\frac{6}{7}$ & \ref{thm:nahm-3} \\
-$4$ & $\frac1{4}\bigl(\begin{smallmatrix}8&0\\0&2\end{smallmatrix}\bigr)$ & $1$ & $-\frac{1}{24}$ & $1$ & \ref{thm:nahm-4} \\
-$5$ & $\frac1{5}\bigl(\begin{smallmatrix}8&-1\\-1&2\end{smallmatrix}\bigr)$ & $\frac{3}{5}$ & $-\frac{1}{21}$ & $\frac{8}{7}$ & \ref{thm:nahm-5} \\
-$6$ & $\frac1{6}\bigl(\begin{smallmatrix}8&-2\\-2&2\end{smallmatrix}\bigr)$ & $\frac{1}{3}$ & $-\frac{13}{240}$ & $\frac{13}{10}$ & \ref{thm:nahm-6} \\
-$7$ & $\frac1{7}\bigl(\begin{smallmatrix}8&-3\\-3&2\end{smallmatrix}\bigr)$ & $\frac{1}{7}$ & $-\frac{1}{16}$ & $\frac{3}{2}$ & \ref{thm:nahm-7} \\
+$1$ & $\bigl(\begin{smallmatrix}8&3\\3&2\end{smallmatrix}\bigr)$ & $7$ & $-\frac{1}{48}$ & \ref{thm:nahm-1} \\
+$2$ & $\frac1{2}\bigl(\begin{smallmatrix}8&2\\2&2\end{smallmatrix}\bigr)$ & $3$ & $-\frac{7}{240}$ & \ref{thm:nahm-2} \\
+$3$ & $\frac1{3}\bigl(\begin{smallmatrix}8&1\\1&2\end{smallmatrix}\bigr)$ & $\frac{5}{3}$ & $-\frac{1}{28}$ & \ref{thm:nahm-3} \\
+$4$ & $\frac1{4}\bigl(\begin{smallmatrix}8&0\\0&2\end{smallmatrix}\bigr)$ & $1$ & $-\frac{1}{24}$ & \ref{thm:nahm-4} \\
+$5$ & $\frac1{5}\bigl(\begin{smallmatrix}8&-1\\-1&2\end{smallmatrix}\bigr)$ & $\frac{3}{5}$ & $-\frac{1}{21}$ & \ref{thm:nahm-5} \\
+$6$ & $\frac1{6}\bigl(\begin{smallmatrix}8&-2\\-2&2\end{smallmatrix}\bigr)$ & $\frac{1}{3}$ & $-\frac{13}{240}$ & \ref{thm:nahm-6} \\
+$7$ & $\frac1{7}\bigl(\begin{smallmatrix}8&-3\\-3&2\end{smallmatrix}\bigr)$ & $\frac{1}{7}$ & $-\frac{1}{16}$ & \ref{thm:nahm-7} \\
 \bottomrule
 \end{tabular}
 \end{center}
-Here $c$ is the exponent for which $q^cF_{1/N}$ is modular and
-$c_{\mathrm{eff}}=-24c$ is the effective central charge, as in
-Proposition~\ref{prop:nahm-ceff}; both are read off from the theorems below and agree with
-the asymptotic expansion of Section~\ref{sub:nahm-nonmod} (to $10^{-36}$).
+Here $c$ is the exponent for which $q^cF_{1/N}$ is modular, read off from the theorems below.
 
 \begin{theorem}[Andrews, van Ekeren and Heluani]\label{thm:nahm-1}
 \[
@@ -162,13 +159,7 @@ the characters of the minimal model $M(2,21)$, Theorems~\ref{thm:nahm-3}
 and~\ref{thm:nahm-storzer} read $q^{-1/28}F_{1/3}=\chi_{10}-\chi_4+2\chi_3$ and
 $q^{1/84}(f_{(-1/3,1/3)}+f_{(1/3,-1/3)}-f_{(2/3,1/3)})=\chi_2+\chi_5+2\chi_9$, linear
 combinations of the components of a vector-valued modular function, as
-Storzer~\cite[(6.34)]{Storzer} found for another matrix. The right sides of
-Theorems~\ref{thm:nahm-1}, \ref{thm:nahm-2} and~\ref{thm:nahm-3} are also characters of
-unitary minimal models, normalized as $q^h(1+\cdots)$ and computed with the formula of
-Rocha-Caridi~\cite{RochaCaridi}: $F_1=\chi_{1,1}$ for $M(3,4)$,
-$F_{1/2}=\chi_{1,1}+\chi_{3,1}$ for $M(4,5)$, and $F_{1/3}=\chi_{1,1}+\chi_{5,1}+2\chi_{3,1}$
-for $M(6,7)$. These three equalities were only checked as series, through
-$q^{200}$.
+Storzer~\cite[(6.34)]{Storzer} found for another matrix.
 
 The matrix $A_{1/2}$ is one of Zagier's rank-two examples~\cite{Zagier}, $A_{1/4}$ is
 diagonal, and $A_{1/5}$, $A_{1/6}$, $A_{1/7}$ are the inverses of $A_{1/3}$, $A_{1/2}$,
@@ -180,7 +171,7 @@ sum, so there is no conflict. Cao, Rosengren and Wang~\cite{CRW} proved identiti
 Nahm sums of $A_{1/6}$, for vectors $b$ in a different coset ($b_1+b_2\in\frac12+\mathbb Z$,
 which the functional equations preserve modulo~$1$).
 
-For other rational $\gamma$ the combination is not modular, as far as we checked.
+For the other rational $\gamma$ in a finite range the combination is not modular.
 
 \begin{theorem}\label{thm:nahm-nonmod}
 Let $\gamma=a/b$ be rational with $\frac18<\gamma\le5$ and $b\le24$, and
@@ -189,12 +180,14 @@ complex $c$ is $q^cF_\gamma(q)$ a weakly holomorphic modular form of any complex
 on any subgroup of finite index of $\mathrm{SL}_2(\mathbb Z)$, with any multiplier system.
 \end{theorem}
 
-The scope is exactly these rationals. The obstruction used, the coefficient $D_2$ of
-Section~\ref{sub:nahm-nonmod}, vanishes numerically at $\gamma=1/N$ and was certified
-nonzero at each of the 872 values; that it is nonzero for every real
-$\gamma>\frac18$ other than $1,\frac12,\dots,\frac17$ is not proved.
+The scope is exactly these rationals: the obstruction used, the coefficient $D_2$ of
+Section~\ref{sub:nahm-nonmod}, was certified nonzero at each of them, and nothing is
+claimed for other $\gamma$.
 
-Finally, the members $1/N$ and $1/(8-N)$ are related through their asymptotics.
+Finally, the members $1/N$ and $1/(8-N)$ are related through their asymptotics. For a
+positive definite symmetric matrix $A$ let $c_{\mathrm{eff}}(A)=6V/\pi^2$, where
+$\log f_{A,b}(e^{-h})\sim V/h$ as $h\to0^+$ (Section~\ref{sub:nahm-nonmod}), and write
+$c_{\mathrm{eff}}(\gamma)=c_{\mathrm{eff}}(A_\gamma)$.
 
 \begin{proposition}\label{prop:nahm-ceff}
 For every positive definite symmetric $r\times r$ matrix $A$,
@@ -832,10 +825,10 @@ $2.07\cdot10^{-32}$, and the smallest $|D_2|$ is $4.43\cdot10^{-9}$, at $\gamma=
 digits with the log of the original run, \nolinkurl{family/nonmod_list_24_5.txt}. The
 values are listed in Appendix~\ref{app:nahm-nonmod}.
 
-\emph{Calibration.} At $\gamma=1/N$ the same computation gives $|D_m|\le10^{-31}$ for $m=2,3,4$,
-as it must, and $D_1=c$, $6V/\pi^2=c_{\mathrm{eff}}$ with the values of the table in
-Section~\ref{sub:nahm-family}, to within $10^{-36}$. For $N=1,\dots,7$ the vanishing of $D_m$
-is now a theorem.
+\emph{Calibration.} For $N=1,\dots,7$ the function $q^cF_{1/N}$ is modular, so the argument of
+the proof gives $D_1=c$ and $D_m=0$ for all $m\ge2$ at $\gamma=1/N$. The same computation, run at
+$\gamma=1/N$, reproduces $D_1=c$, with $c$ from the table in Section~\ref{sub:nahm-family}, to within
+$10^{-36}$.
 
 \begin{proof}[Proof of Proposition~\ref{prop:nahm-ceff}]
 Here $c_{\mathrm{eff}}(A)=6V/\pi^2$, where $\log f_{A,b}(e^{-h})\sim V/h$; by the expansion above
@@ -852,22 +845,3 @@ permuting the coordinates does not change $c_{\mathrm{eff}}$.
 
 As a check, $c_{\mathrm{eff}}(\gamma)+c_{\mathrm{eff}}(\gamma/(8\gamma-1))-2$ was enclosed within
 $10^{-37}$ of $0$ at $43$ values of $\gamma$.
-
-\emph{Observations.} The following are numerical, not proved. With $\gamma'=\gamma/(8\gamma-1)$, at the same
-$43$ values,
-\[
-  D_1(\gamma)+D_1(\gamma')=-\tfrac1{12},\qquad D_2(\gamma')=D_2(\gamma),\qquad D_3(\gamma')=-D_3(\gamma),
-\]
-within $10^{-29}$. This suggests that $D_m(\gamma')=(-1)^mD_m(\gamma)$ for all $m\ge2$.
-Among the certified values, $D_2$ has constant sign between consecutive
-points of $\frac18,\frac17,\frac16,\frac15,\frac14,\frac13,\frac12,1,5$:
-\begin{center}
-{\small\begin{tabular}{@{}lcccccccc@{}}
-interval & $(1/8,1/7]$ & $(1/7,1/6]$ & $(1/6,1/5]$ & $(1/5,1/4]$ & $(1/4,1/3]$ & $(1/3,1/2]$ & $(1/2,1]$ & $(1,5]$ \\
-sign of $D_2$ & $-$ & $+$ & $-$ & $+$ & $+$ & $-$ & $+$ & $-$ \\
-values & $3$ & $3$ & $5$ & $9$ & $14$ & $29$ & $89$ & $720$ \\
-\end{tabular}}
-\end{center}
-This is consistent with simple zeros of $D_2$ at $\frac17,\frac16,\frac15,\frac13,\frac12,1$ and a double
-zero at the fixed point $\frac14$ of $\gamma\mapsto\gamma'$, which the symmetry forces.
-

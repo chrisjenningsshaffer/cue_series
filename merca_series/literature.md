@@ -226,7 +226,7 @@ have non-negative coefficients. That is 12 statements.
   - Ding–Sun, arXiv:2411.13818: an explicit threshold N(r,s,k), and all n once k ≥ 64r⁹s/(r−2s)³ under a
     gcd condition. [T]
   - **Full proof:** X. Ding and L. H. Sun, *A combinatorial proof for the positivity of the normalized Jacobi
-    triple product tails*, arXiv:2606.27507, JCTA (2026) 106281.
+    triple product tails*, arXiv:2606.27507, J. Combin. Theory Ser. A 226 (2027), Paper No. 106281.
     - Their Theorem 1.2 states J_k(z,q) ∈ ℤ_{≥0}[z,z^{−1}][[q]].
     - Corollary 1.3 states that Merca's Conjecture 1.1 holds, for 1≤S<R. [T]
     - The proof uses mex statistics and Konan's bijection.
@@ -241,7 +241,7 @@ have non-negative coefficients. That is 12 statements.
   - (iii) as quoted is **false**. For example, with R=5, S=1, k=1, the coefficient of q³ in T_−+T_+ is −1.
   - With the opposite sign, **−(T_−+T_+) ≥ 0 holds numerically** for R≤8, all S, k≤5 and n≤1200. I
     excluded k=1 with S>R/2, where negative exponents appear (`scripts/merca/checks/conj615.py`). [own]
-  - So there is probably a sign slip in the quotation or in the original. The corrected (iii) is **open** as
+  - So there is a sign slip, in Ballantine–Feigon's quotation, not in Merca's original (see `c615.md`). Before `c615.md`, the corrected (iii) was **open** as
     far as I found.
   - B. He and S. Liu, *A conjecture of Merca on nonnegativity of theta series*, JNT 269 (2025) 17–36, is not
     on arXiv. A search snippet says it "refines a conjecture of Andrews and Merca", and its references
@@ -268,7 +268,7 @@ have non-negative coefficients. That is 12 statements.
   - Mao 2025 proves it for large N only. [T]
   - Qu–Zang, *Bilateral truncated quintuple product*, Discrete Math. (2026), arXiv:2503.14243, gives
     bilateral identities but no positivity proof of Merca's conjecture. [T]
-  - So the full conjecture is **open** as far as I found.
+  - So the full conjecture was **open** as far as I found; Wu's Zenodo preprints now claim it (see `small.md`).
 - **Ballantine–Merca, 6-regular partitions (RACSAM 2023).** Their conjecture was proved by Yao, JCTA 206
   (2024) 105903, and again by Ding–Sun via the Bailey lattice. [S/T]
 - **Further papers.** [S] Chern, Acta Arith. 189 (2019); Chern–Xia, JCTA 206 (2024) 105874 (two conjectures
@@ -296,7 +296,7 @@ have non-negative coefficients. That is 12 statements.
    - Each instance is checkable by the valence formula on Γ₁(N). A classification needs a structural argument.
 3. **Zhou's two-variable conjecture.** This is Conjecture 4 in Zhou 2024 and Conjecture 1.3 in Zhou 2026:
    positivity of L^d_{k,n}(z) for finite d≥2, and unimodality for d>3.
-   - Only d=∞ is proved (Zhou 2026). Finite d is **open**.
+   - Only d=∞ is proved (Zhou 2026). Finite d is claimed in Wu's unrefereed Zenodo preprints (see `small.md`).
    - The Schlosser–Zhou unimodality conjecture (Conjecture 3 in Zhou 2024) is also open as far as I found.
      [T for the statements]
 4. **Ding–Sun Conjecture 7.1** (arXiv:2411.13818): eventual non-negativity of doubly truncated JTP series
@@ -327,11 +327,11 @@ Pólya–Szegő, circle-method or combinatorial problems, not modular identities
 | Merca 4.1 / 4.2 | trunc. pentagonal × (q²,q³,q⁵;q⁵) and (q,q⁴,q⁵;q⁵) | **Proved**; (q,q⁴,q⁵;q⁵) only for k>1 (k=1: coefficients of q⁷ and q¹³ are −1) | Zhou 2024, Cor. 2.2 | [T], [own] |
 | Merca 4.3 | stronger truncated JTP, 1≤S<R | **Proved (2026)**; earlier partial results: k≤3 (B–F), R=3S, large n / large k | Ding–Sun arXiv:2606.27507 (JCTA 2026); Zhou arXiv:2607.10968 | [T] |
 | Merca 6.15 (i), (ii) | T₊≥0, −T₋≥0 | **Proved** | Ballantine–Feigon 2025, Thm 7.1 | [T] |
-| Merca 6.15 (iii) | T₋+T₊≥0 | **False as quoted**; −(T₋+T₊)≥0 true numerically; **open**? (He–Liu JNT 2025 unverified) | — | [own], [S] |
+| Merca 6.15 (iii) | T₋+T₊≥0 | **False as quoted** (Ballantine–Feigon's sign slip); −(T₋+T₊)≥0 **proved for all 1 ≤ S < R** in `c615.md` | — | [own], [S] |
 | Merca Ids 5.1–6.14 | 20 product identities | **All proved** (6 corrected) | KMR 2021 | [T] |
-| Merca quintuple (Exp. Math. 2022) | D_{R,S,k}≥0 | **Large N only** | Mao, AMC 2025 | [T] |
+| Merca quintuple (Exp. Math. 2022) | D_{R,S,k}≥0 | Mao (large N); Wu (S < R/2); **all S < R** in `c615.md`, `small.md` | Mao, AMC 2025 | [T] |
 | Zhou Conj. 4 (2024) | two-variable positivity, finite d; unimodality | **Open** (d=∞ proved) | Zhou 2026 | [T] |
-| Ding–Sun Conj. 7.1 | doubly truncated JTP, k−ℓ even | **Open** | arXiv:2411.13818 | [T] |
+| Ding–Sun Conj. 7.1 | doubly truncated JTP, k−ℓ even | **Proved** in `small.md` (from Mao's asymptotic; N not effective) | arXiv:2411.13818 | [T] |
 | Ballantine–Merca parity | Σ_{ak+1 □} p(n−k) odd ⇔ bn+1 □ | **Proved**, with a full classification mod 2 | Hong–Zhang, PAMS 153 (2025) | [T] |
 
 ## 6. Next steps

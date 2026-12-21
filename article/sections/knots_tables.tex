@@ -71,7 +71,7 @@ relative radius & $7.7\cdot10^{-52}$ & $6.3\cdot10^{-50}$ & $4.7\cdot10^{-47}$ \
 \end{longtable}
 \vspace{-\LTpost}\begin{center}
 \begin{tabular}{@{}l@{}}
-Every enclosure excludes $0$; with $d_m$ for $m>8$ the same test would reach larger $p$.
+Every enclosure excludes $0$; the test for larger $p$ would need $d_m$ with $m>8$.
 \end{tabular}
 \end{center}
 }
@@ -225,40 +225,6 @@ $V/\pi^2$ is rounded floating point.
 
 
 {\footnotesize\setlength{\tabcolsep}{2.5pt}
-\begin{longtable}{@{}lrrrr@{}}
-\caption{Fields of the critical points and Bloch elements of the pretzel tails (numerical).}
-\label{tab:knots-fields}\\
-\toprule
-knot & degree & minimal polynomial of $e^{-\lambda^*_1}$ & signature & $D(\xi)>0$ \\*
-\midrule
-\endfirsthead
-\multicolumn{5}{@{}l}{\emph{Table~\ref{tab:knots-fields}, continued}} \\
-\toprule
-knot & degree & minimal polynomial of $e^{-\lambda^*_1}$ & signature & $D(\xi)>0$ \\*
-\midrule
-\endhead
-\multicolumn{5}{r@{}}{\emph{continued on the next page}} \\
-\endfoot
-\endlastfoot
-$P(3,3,2)$ & $3$ & $x^{3}+x^{2}+x-1$ & $(1,1)$ & $3.1772932786$ \\
-$P(3,5,2)$ & $5$ & $x^{5}-2x^{3}-3x^{2}+4x-1$ & $(3,1)$ & $2.27263186359$ \\
-$P(5,5,2)$ & $5$ & $4x^{5}-8x^{4}+12x^{3}-11x^{2}+5x-1$ & $(1,2)$ & $4.21727225657,\ 1.64485786144$ \\
-$P(3,7,2)$ & $7$ & $x^{7}+2x^{6}-4x^{4}-2x^{3}+3x-1$ & $(3,2)$ & $3.82135726984,\ 1.71950460429$ \\
-$P(5,7,2)$ & not found &  &  &  \\
-$P(3,9,2)$ & not found &  &  &  \\
-$P(7,7,2)$ & not found &  &  &  \\
-\bottomrule
-\end{longtable}
-\vspace{-\LTpost}\begin{center}
-\begin{tabular}{@{}l@{}}
-\nolinkurl{pretzel_table.py}, $400$ digits: \texttt{findpoly} with degree $\le15$ and coefficients $\le10^{14}$, then \texttt{pslq}. \\
-The critical-point equations hold to $1.3\cdot10^{-398}$ at every embedding.
-\end{tabular}
-\end{center}
-}
-
-
-{\footnotesize\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{@{}lrrrrr@{}}
 \caption{Pretzel tails: $(R(h)-d_1h-d_2h^2-d_3h^3)/h^4$ by direct summation, $h=1/n$.}
 \label{tab:knots-pdirect}\\
@@ -331,81 +297,4 @@ Computed with \texttt{python-flint} from the generalized Nahm sums, through $q^{
 \end{center}
 }
 
-
-\subsection{Complex rays}\label{app:knots-complex}
-Table~\ref{tab:knots-complex} gives, on the rays $h=|h|e^{\pi i\theta}$, the relative errors $|\Phi-S_{X_1}+S_{X_2}|/|\Phi|$ and $|\Phi-S_{X_1}|/|\Phi|$, with $S_Y$ as in Section~\ref{sub:knots-quantum}. $\Phi(e^{-h})$ was summed with $80$ digits over $a,b\le A$, the terms at $a=A$ or $b=A$ being smaller than the largest term by a factor of at most $9.8\cdot10^{-125}$, and with at most $18.8$ digits lost to cancellation.
-
-{\footnotesize\setlength{\tabcolsep}{2.5pt}
-\begin{longtable}{@{}lrrrrrrr@{}}
-\caption{The two-term trans-series on complex rays.}
-\label{tab:knots-complex}\\
-\toprule
-$\theta$ & $0.2$ & $0.35$ & $0.4$ & $0.42$ & $0.43$ & $0.45$ & $0.45$ \\*
-\midrule
-\endfirsthead
-\multicolumn{8}{@{}l}{\emph{Table~\ref{tab:knots-complex}, continued}} \\
-\toprule
-$\theta$ & $0.2$ & $0.35$ & $0.4$ & $0.42$ & $0.43$ & $0.45$ & $0.45$ \\*
-\midrule
-\endhead
-\multicolumn{8}{r@{}}{\emph{continued on the next page}} \\
-\endfoot
-\endlastfoot
-$|h|$ & $0.05$ & $0.05$ & $0.05$ & $0.05$ & $0.05$ & $0.05$ & $0.04$ \\
-two terms & $1.4\cdot10^{-7}$ & $1.2\cdot10^{-7}$ & $10^{-5}$ & $9.1\cdot10^{-5}$ & $4.7\cdot10^{-7}$ & $3.8\cdot10^{-10}$ & $1.2\cdot10^{-10}$ \\
-$S_{X_1}$ alone & $1.4\cdot10^{-7}$ & $1.2\cdot10^{-7}$ & $10^{-5}$ & $1.6\cdot10^{-1}$ & $1.0$ & $1.0$ & $1.0$ \\
-$\operatorname{Re}\Phi/S_{X_2}$ & -- & -- & -- & -- & $-1.0013153143$ & $-1.0000000004$ & $-1.0000000001$ \\
-\bottomrule
-\end{longtable}
-\vspace{-\LTpost}\begin{center}
-\begin{tabular}{@{}l@{}}
-Truncated after $d_4h^4$; computed in 8.9 seconds.
-\end{tabular}
-\end{center}
-}
-
-
-\subsection{The tests and scripts}\label{app:knots-scripts}
-Table~\ref{tab:knots-scripts} lists the tests of \nolinkurl{tests/test_knot_tails.py}, which \texttt{make\_\allowbreak{}knot\_\allowbreak{}section.py} reran, and the scripts it ran, with their times.
-
-{\footnotesize\setlength{\tabcolsep}{2.5pt}
-\begin{longtable}{@{}lrr@{}}
-\caption{The tests and scripts; time in seconds.}
-\label{tab:knots-scripts}\\
-\toprule
-test or script & result & time \\*
-\midrule
-\endfirsthead
-\multicolumn{3}{@{}l}{\emph{Table~\ref{tab:knots-scripts}, continued}} \\
-\toprule
-test or script & result & time \\*
-\midrule
-\endhead
-\multicolumn{3}{r@{}}{\emph{continued on the next page}} \\
-\endfoot
-\endlastfoot
-\texttt{test\_\allowbreak{}phi\_\allowbreak{}85\_\allowbreak{}expansion} & passed & $0.0$ \\
-\texttt{test\_\allowbreak{}d2\_\allowbreak{}exact\_\allowbreak{}from\_\allowbreak{}two\_\allowbreak{}independent\_\allowbreak{}derivations} & passed & $1.6$ \\
-\texttt{test\_\allowbreak{}interval\_\allowbreak{}certificates\_\allowbreak{}for\_\allowbreak{}8\_\allowbreak{}5} & passed & $5.2$ \\
-\texttt{test\_\allowbreak{}pretzel\_\allowbreak{}d2\_\allowbreak{}certified\_\allowbreak{}nonzero[1-1]} & passed & $0.5$ \\
-\texttt{test\_\allowbreak{}pretzel\_\allowbreak{}d2\_\allowbreak{}certified\_\allowbreak{}nonzero[1-2]} & passed & $1.2$ \\
-\texttt{test\_\allowbreak{}pretzel\_\allowbreak{}d2\_\allowbreak{}certified\_\allowbreak{}nonzero[2-2]} & passed & $1.5$ \\
-\texttt{certify\_\allowbreak{}85.py} & run in-process & $5.1$ \\
-\texttt{perturbative.py 4} & exact $d_1,\dots,d_4$ & $2.9$ \\
-\texttt{exact\_\allowbreak{}d2\_\allowbreak{}independent.py} & exact $d_1,d_2,d_3$ & $0.6$ \\
-\texttt{pretzel\_\allowbreak{}table.py} $1$ $1$ & certified $d_2$, field & $0.5$ \\
-\texttt{pretzel\_\allowbreak{}table.py} $1$ $2$ & certified $d_2$, field & $1.6$ \\
-\texttt{pretzel\_\allowbreak{}table.py} $2$ $2$ & certified $d_2$, field & $3.1$ \\
-\texttt{pretzel\_\allowbreak{}table.py} $1$ $3$ & certified $d_2$, field & $4.3$ \\
-\texttt{pretzel\_\allowbreak{}table.py} $2$ $3$ & certified $d_2$ & $23.7$ \\
-\texttt{pretzel\_\allowbreak{}table.py} $1$ $4$ & certified $d_2$ & $24.0$ \\
-\texttt{pretzel\_\allowbreak{}table.py} $3$ $3$ & certified $d_2$ & $34.6$ \\
-\bottomrule
-\end{longtable}
-\vspace{-\LTpost}\begin{center}
-\begin{tabular}{@{}l@{}}
-Pytest with \texttt{--runslow}: $6/6$ passed in $37.0$ seconds.
-\end{tabular}
-\end{center}
-}
 
