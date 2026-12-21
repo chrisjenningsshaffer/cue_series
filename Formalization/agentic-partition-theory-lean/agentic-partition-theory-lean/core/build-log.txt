@@ -1,0 +1,248 @@
+Clean build of the core project (no Mathlib) with the paper comments, on a 2-core / 7 GB Linux machine.
+Lean 4.15.0. Date: Mon Dec 21 19:12:18 UTC 2026
+
+$ lake build
+✔ [2/63] Built APT.Poly
+✔ [3/63] Built APT.Laurent
+✔ [4/63] Built APT.Series
+✔ [5/63] Built APT.Poly:c.o
+✔ [6/63] Built APT.Laurent:c.o
+✔ [7/63] Built APT.Poly:dynlib
+✔ [8/63] Built APT.Laurent:dynlib
+✔ [9/63] Built APT.Series:c.o
+✔ [10/63] Built APT.Series:dynlib
+✔ [11/63] Built APT.Eta
+✔ [12/63] Built APT.Eta:c.o
+✔ [13/63] Built APT.Sec7.Merca
+✔ [14/63] Built APT.Sec7.Merca:c.o
+✔ [15/63] Built APT.Eta:dynlib
+✔ [16/63] Built APT.Sec7.Merca:dynlib
+✔ [17/63] Built APT.Cusps
+✔ [18/63] Built APT.Sec4.Spt
+✔ [19/63] Built APT.Cusps:c.o
+✔ [20/63] Built APT.Cusps:dynlib
+✔ [21/63] Built APT.Valence
+✔ [22/63] Built APT.Sec4.Spt:c.o
+✔ [23/63] Built APT.Sec4.Spt:dynlib
+✔ [24/63] Built APT.Valence:c.o
+✔ [25/63] Built APT.Valence:dynlib
+✔ [26/63] Built APT.Spec
+✔ [27/63] Built APT.Sec2.Basic
+✔ [28/63] Built APT.Sec2.Basic:c.o
+✔ [29/63] Built APT.Sec2.Basic:dynlib
+✔ [30/63] Built APT.Spec:c.o
+✔ [31/63] Built APT.Sec2.Hauptmoduln
+✔ [32/63] Built APT.Sec2.Genus3to7
+✔ [33/63] Built APT.Sec3.Congruences
+✔ [34/63] Built APT.Sec2.Hauptmoduln:c.o
+✔ [35/63] Built APT.Sec2.Genus3to7:c.o
+✔ [36/63] Built APT.Sec3.Congruences:c.o
+✔ [37/63] Built APT.Sec2.HigherGenus
+✔ [38/63] Built APT.Spec:dynlib
+✔ [39/63] Built APT.Sec2.HigherGenus:c.o
+✔ [40/63] Built APT.Sec2.Hauptmoduln:dynlib
+✔ [41/63] Built APT.Sec2.Genus3to7:dynlib
+✔ [42/63] Built APT.Sec2.HigherGenus:dynlib
+✔ [43/63] Built APT.Sec3.Congruences:dynlib
+✔ [44/63] Built APT.Sec5.Nahm
+✔ [45/63] Built APT.Sec2.Algebra
+✔ [46/63] Built APT.Sec5.Nahm:c.o
+✔ [47/63] Built APT.Sec2.Algebra:c.o
+✔ [48/63] Built APT.Sec5.Nahm:dynlib
+✔ [49/63] Built APT.Controls
+✔ [50/63] Built APT.Sec2.Algebra:dynlib
+✔ [51/63] Built APT.Sec8.Circle
+✔ [52/63] Built APT.Sec6.KnotTails
+✔ [53/63] Built APT.Controls:c.o
+✔ [54/63] Built APT.Sec6.KnotTails:c.o
+✔ [55/63] Built APT.Sec6.KnotTails:dynlib
+✔ [56/63] Built APT.Controls:dynlib
+✔ [57/63] Built APT.Sec8.Circle:c.o
+✔ [58/63] Built APT.Sec8.Circle:dynlib
+✔ [59/63] Built APT.Sec9.Errata
+✔ [60/63] Built APT.Sec9.Errata:c.o
+✔ [61/63] Built APT.Sec9.Errata:dynlib
+✔ [62/63] Built APT
+Build completed successfully.
+exit code: 0, wall time: 52 s
+
+$ lake env lean audit-core.lean   # #print axioms for all 179 theorems
+'APT.Sec2.Algebra.cubic_a6' does not depend on any axioms
+'APT.Sec2.Algebra.cubic_a4' does not depend on any axioms
+'APT.Sec2.Algebra.cubic_a2' does not depend on any axioms
+'APT.Sec2.Algebra.denominators' does not depend on any axioms
+'APT.Sec2.Algebra.shanks' does not depend on any axioms
+'APT.Sec2.Algebra.cubic_subst' does not depend on any axioms
+'APT.Sec2.Algebra.numer_subst' does not depend on any axioms
+'APT.Sec2.Algebra.invariance' does not depend on any axioms
+'APT.Sec2.Algebra.family_6' does not depend on any axioms
+'APT.Sec2.Algebra.family_4' does not depend on any axioms
+'APT.Sec2.Algebra.family_2' does not depend on any axioms
+'APT.Sec2.theorem_2_29' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_30' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_31' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_32' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_33' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_34' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_35' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_36' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_37' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_38' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_39' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_40' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_41' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_42' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_43' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_44' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_46' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_47' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_48' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_49' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_50' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_51' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_52' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_53' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_54' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_55' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_56' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_57' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_58' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_59' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_60' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_61' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_62' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_63' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_64' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_1' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_2' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_3' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_4' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_5' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_6' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_7' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_8' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_9' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_10' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_11' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_12' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_13' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_14' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_15' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_16' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_17' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_18' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_19' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_20' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_21' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_22' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_23' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_24' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_25' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_26' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_27' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_28' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_45' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_65' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_66' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_67' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_68' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_69' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_70' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_71' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_72' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_73' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_74' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_75' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_76' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_77' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_78' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_79' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_80' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_81' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_82' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_83' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_84' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_85' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_86' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_87' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_88' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_89' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_90' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_91' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_92' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_93' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_94' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_95' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_96' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_97' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec2.theorem_2_98' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec3.lam5_spec' depends on axioms: [propext, Quot.sound]
+'APT.Sec3.lam5_progression' depends on axioms: [propext, Quot.sound]
+'APT.Sec3.lam7_spec' depends on axioms: [propext, Quot.sound]
+'APT.Sec3.lam7_progression' depends on axioms: [propext, Quot.sound]
+'APT.Sec3.z_eq_one_add_five_x' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec3.modular_equation_X0_10' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec3.x14_y14_integral' depends on axioms: [Lean.ofReduceBool]
+'APT.Sec3.thm_3_1_instances' depends on axioms: [propext, Lean.ofReduceBool]
+'APT.Sec3.thm_3_1_below_15000' depends on axioms: [propext, Lean.ofReduceBool]
+'APT.Sec3.thm_3_8_instances' depends on axioms: [propext, Lean.ofReduceBool]
+'APT.Sec3.thm_3_15_instances' depends on axioms: [propext, Lean.ofReduceBool]
+'APT.Sec3.thm_3_16_instances' depends on axioms: [propext, Lean.ofReduceBool]
+'APT.Sec3.thm_3_17_instances' depends on axioms: [propext, Lean.ofReduceBool]
+'APT.Sec4.proposition_4_2' does not depend on any axioms
+'APT.Sec4.theorem_4_3_l5' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'APT.Sec4.theorem_4_10_l5' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'APT.Sec4.theorem_4_12' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'APT.Sec4.proposition_4_13_andrews' depends on axioms: [propext, Lean.ofReduceBool]
+'APT.Sec4.proposition_4_13_garvan' depends on axioms: [propext, Lean.ofReduceBool]
+'APT.Sec5.det_A' does not depend on any axioms
+'APT.Sec5.A_mul_adj' does not depend on any axioms
+'APT.Sec5.inverse_is_family' does not depend on any axioms
+'APT.Sec5.pairing' depends on axioms: [propext, Quot.sound]
+'APT.Sec5.theorem_5_1' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'APT.Sec5.theorem_5_2' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'APT.Sec5.theorem_5_3' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'APT.Sec5.theorem_5_4' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'APT.Sec5.theorem_5_5' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'APT.Sec5.theta_identity_5_5' depends on axioms: [propext, APT.valence_principle, Lean.ofReduceBool]
+'APT.Sec5.theorem_5_6' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'APT.Sec5.theorem_5_7' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'APT.Sec5.theorem_5_8' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'APT.Sec5.functional_equation' depends on axioms: [propext, Lean.ofReduceBool]
+'APT.Sec5.theorem_5_14_D1' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'APT.Sec5.Fin.lemma_5_13_upto_12' depends on axioms: [Lean.ofReduceBool]
+'APT.Sec6.tail85_expansion' depends on axioms: [propext, Lean.ofReduceBool]
+'APT.Sec6.chu_vandermonde_form' depends on axioms: [propext, Lean.ofReduceBool]
+'APT.Sec6.critical_eq' does not depend on any axioms
+'APT.Sec6.one_sub_sq' does not depend on any axioms
+'APT.Sec6.bloch_relation' does not depend on any axioms
+'APT.Sec6.derivative_pos' does not depend on any axioms
+'APT.Sec6.X_enclosure' does not depend on any axioms
+'APT.Sec6.d2_enclosure' does not depend on any axioms
+'APT.Sec6.hessian_entry' does not depend on any axioms
+'APT.Sec6.hessian_det' does not depend on any axioms
+'APT.Sec7.sgn_neg' depends on axioms: [propext, Quot.sound]
+'APT.Sec7.sgn_succ' depends on axioms: [propext, Quot.sound]
+'APT.Sec7.sgn_cases' depends on axioms: [propext]
+'APT.Sec7.win_sgn' depends on axioms: [propext, Quot.sound]
+'APT.Sec7.win_sgn_mul' depends on axioms: [propext, Quot.sound]
+'APT.Sec7.tri_neg' depends on axioms: [propext, Quot.sound]
+'APT.Sec7.win_sgn_tri' depends on axioms: [propext, Quot.sound]
+'APT.Sec7.Nk_derivative' depends on axioms: [propext, Quot.sound]
+'APT.Sec7.P_derivative' depends on axioms: [propext, Quot.sound]
+'APT.Sec7.sgn_mul_parity' depends on axioms: [propext, Quot.sound]
+'APT.Sec7.merca_counterexample' depends on axioms: [propext, Lean.ofReduceBool]
+'APT.Sec7.theorem_7_1_verified' depends on axioms: [propext, Lean.ofReduceBool]
+'APT.Sec7.theorem_7_4_verified' depends on axioms: [propext, Lean.ofReduceBool]
+'APT.Sec7.theorem_7_7_verified' depends on axioms: [propext, Lean.ofReduceBool]
+'APT.Sec8.theorem_8_6_verified' depends on axioms: [Lean.ofReduceBool]
+'APT.Sec8.rank_generating_function' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'APT.Sec8.watson_relation' depends on axioms: [propext, Lean.ofReduceBool]
+'APT.Sec9.item_7' depends on axioms: [Lean.ofReduceBool]
+'APT.Sec9.item_8' depends on axioms: [Lean.ofReduceBool]
+'APT.Sec9.item_52' does not depend on any axioms
+'APT.Sec9.item_67' depends on axioms: [Lean.ofReduceBool]
+'APT.Sec9.item_37' depends on axioms: [propext, Lean.ofReduceBool]
+'APT.Sec9.item_79' depends on axioms: [Lean.ofReduceBool]
+'APT.ModId.of_certificate' depends on axioms: [propext, APT.valence_principle]
+'APT.ModId.of_certificateAuto' depends on axioms: [propext, APT.valence_principle]

@@ -1,0 +1,63 @@
+/-
+  Identities whose finite conditions are checked by Lean's kernel (`decide +kernel`)
+  instead of `native_decide`: these theorems do not depend on `Lean.ofReduceBool`.
+  The other identities exceed 7 GB of kernel memory and stay in `APTMathlib.Instances`.
+-/
+import APTMathlib.Kernel.K_z_eq_one_add_five_x
+import APTMathlib.Kernel.K_theorem_2_10
+import APTMathlib.Kernel.K_theorem_2_9
+import APTMathlib.Kernel.K_theorem_2_98
+import APTMathlib.Kernel.K_theta_identity_5_5
+import APTMathlib.Kernel.K_theorem_2_21
+import APTMathlib.Kernel.K_theorem_2_11
+import APTMathlib.Kernel.K_theorem_2_15
+import APTMathlib.Kernel.K_theorem_2_22
+import APTMathlib.Kernel.K_theorem_2_23
+import APTMathlib.Kernel.K_theorem_2_95
+import APTMathlib.Kernel.K_theorem_2_96
+import APTMathlib.Kernel.K_theorem_2_97
+import APTMathlib.Kernel.K_theorem_2_18
+import APTMathlib.Kernel.K_theorem_2_51
+import APTMathlib.Kernel.K_theorem_2_1
+import APTMathlib.Kernel.K_theorem_2_4
+import APTMathlib.Kernel.K_theorem_2_29
+import APTMathlib.Kernel.K_theorem_2_35
+import APTMathlib.Kernel.K_theorem_2_49
+import APTMathlib.Kernel.K_theorem_2_56
+import APTMathlib.Kernel.K_theorem_2_38
+import APTMathlib.Kernel.K_theorem_2_53
+import APTMathlib.Kernel.K_theorem_2_8
+import APTMathlib.Kernel.K_theorem_2_33
+import APTMathlib.Kernel.K_theorem_2_44
+import APTMathlib.Kernel.K_theorem_2_13
+import APTMathlib.Kernel.K_theorem_2_37
+import APTMathlib.Kernel.K_theorem_2_41
+import APTMathlib.Kernel.K_theorem_2_57
+import APTMathlib.Kernel.K_theorem_2_31
+import APTMathlib.Kernel.K_theorem_2_26
+import APTMathlib.Kernel.K_theorem_2_5
+import APTMathlib.Kernel.K_theorem_2_39
+import APTMathlib.Kernel.K_theorem_2_40
+import APTMathlib.Kernel.K_theorem_2_2
+import APTMathlib.Kernel.K_theorem_2_7
+import APTMathlib.Kernel.K_theorem_2_27
+import APTMathlib.Kernel.K_theorem_2_34
+import APTMathlib.Kernel.K_theorem_2_58
+import APTMathlib.Kernel.K_theorem_2_47
+import APTMathlib.Kernel.K_theorem_2_24
+import APTMathlib.Kernel.K_theorem_2_48
+import APTMathlib.Kernel.K_theorem_2_25
+import APTMathlib.Kernel.K_theorem_2_28
+import APTMathlib.Kernel.K_theorem_2_61
+import APTMathlib.Kernel.K_theorem_2_64
+import APTMathlib.Kernel.K_theorem_2_52
+import APTMathlib.Kernel.K_theorem_2_88
+import APTMathlib.Kernel.K_theorem_2_16
+import APTMathlib.Kernel.K_theorem_2_46
+import APTMathlib.Kernel.K_theorem_2_50
+import APTMathlib.Kernel.K_theorem_2_65
+import APTMathlib.Kernel.K_theorem_2_12
+import APTMathlib.Kernel.K_theorem_2_87
+import APTMathlib.Kernel.K_theorem_2_14
+import APTMathlib.Kernel.K_theorem_2_42
+import APTMathlib.Kernel.K_theorem_2_60

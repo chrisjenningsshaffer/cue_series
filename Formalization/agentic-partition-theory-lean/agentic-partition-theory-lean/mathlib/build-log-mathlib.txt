@@ -1,0 +1,121 @@
+Clean build of the delivered code (with the paper comments) on a 2-core / 7 GB Linux machine,
+inside a Mathlib v4.15.0 checkout compiled from source (Mathlib's own oleans were already built).
+Date: Mon Dec 21 19:10:12 UTC 2026
+
+$ lake build APT APTMathlib.Main APTMathlib.Instances
+✔ [2/2015] Built APT.Poly
+✔ [3/2015] Built APT.Laurent
+✔ [12/2015] Built APT.Series
+✔ [13/2015] Built APT.Poly:c.o
+✔ [14/2015] Built APT.Laurent:c.o
+✔ [16/2015] Built APT.Poly:dynlib
+✔ [17/2015] Built APT.Laurent:dynlib
+✔ [1952/2015] Built APT.Series:c.o
+✔ [1953/2015] Built APT.Series:dynlib
+✔ [1954/2015] Built APT.Eta
+✔ [1955/2015] Built APT.Sec7.Merca
+✔ [1956/2015] Built APT.Eta:c.o
+✔ [1957/2015] Built APT.Sec4.Spt
+✔ [1958/2015] Built APT.Sec7.Merca:c.o
+✔ [1959/2015] Built APT.Eta:dynlib
+✔ [1960/2015] Built APT.Sec7.Merca:dynlib
+✔ [1961/2015] Built APT.Cusps
+✔ [1962/2015] Built APT.Sec4.Spt:c.o
+✔ [1963/2015] Built APT.Sec4.Spt:dynlib
+✔ [1964/2015] Built APT.Cusps:c.o
+✔ [1965/2015] Built APT.Cusps:dynlib
+✔ [1966/2015] Built APT.Valence
+✔ [1967/2015] Built APT.Valence:c.o
+✔ [1968/2015] Built APT.Valence:dynlib
+✔ [1969/2015] Built APT.Spec
+✔ [1970/2015] Built APT.Sec2.Basic
+✔ [1971/2015] Built APT.Spec:c.o
+✔ [1972/2015] Built APT.Sec2.Basic:c.o
+✔ [1973/2015] Built APT.Sec2.Basic:dynlib
+✔ [1974/2015] Built APT.Spec:dynlib
+✔ [1975/2015] Built APTMathlib.Defs
+✔ [1976/2015] Built APT.Sec2.Hauptmoduln
+✔ [1977/2015] Built APT.Sec2.Genus3to7
+✔ [1978/2015] Built APT.Sec3.Congruences
+✔ [1979/2015] Built APT.Sec2.Hauptmoduln:c.o
+✔ [1980/2015] Built APT.Sec2.Genus3to7:c.o
+✔ [1981/2015] Built APT.Sec3.Congruences:c.o
+✔ [1982/2015] Built APT.Sec2.HigherGenus
+✔ [1983/2015] Built APT.Sec2.HigherGenus:c.o
+✔ [1984/2015] Built APT.Sec2.Hauptmoduln:dynlib
+✔ [1985/2015] Built APT.Sec2.Genus3to7:dynlib
+✔ [1986/2015] Built APT.Sec3.Congruences:dynlib
+✔ [1987/2015] Built APT.Sec2.HigherGenus:dynlib
+✔ [1988/2015] Built APTMathlib.Axioms
+✔ [1989/2015] Built APT.Sec5.Nahm
+✔ [1990/2015] Built APT.Sec5.Nahm:c.o
+✔ [1991/2015] Built APTMathlib.Lemmas
+✔ [1992/2015] Built APT.Sec5.Nahm:dynlib
+✔ [1993/2015] Built APT.Controls
+✔ [1994/2015] Built APT.Controls:c.o
+✔ [1995/2015] Built APT.Sec2.Algebra
+✔ [1996/2015] Built APT.Controls:dynlib
+✔ [1997/2015] Built APT.Sec6.KnotTails
+✔ [1998/2015] Built APT.Sec8.Circle
+✔ [1999/2015] Built APT.Sec2.Algebra:c.o
+✔ [2000/2015] Built APTMathlib.CuspProof
+✔ [2001/2015] Built APT.Sec6.KnotTails:c.o
+✔ [2002/2015] Built APT.Sec8.Circle:c.o
+✔ [2003/2015] Built APT.Sec8.Circle:dynlib
+✔ [2004/2015] Built APT.Sec2.Algebra:dynlib
+✔ [2005/2015] Built APT.Sec6.KnotTails:dynlib
+✔ [2006/2015] Built APT.Sec9.Errata
+✔ [2007/2015] Built APT.Sec9.Errata:c.o
+✔ [2008/2015] Built APT.Sec9.Errata:dynlib
+✔ [2009/2015] Built APT
+✔ [2011/2015] Built APT:c.o
+✔ [2012/2015] Built APT:dynlib
+✔ [2013/2015] Built APTMathlib.Expansion
+✔ [2014/2015] Built APTMathlib.Main
+✔ [2015/2015] Built APTMathlib.Instances
+Build completed successfully.
+exit code: 0, wall time: 103 s
+
+$ lake env lean audit.lean   # #print axioms
+import APTMathlib.Instances
+#print axioms APT.Analytic.Instances.theorem_2_1
+#print axioms APT.Analytic.Instances.theorem_2_80
+#print axioms APT.Analytic.Instances.modular_equation_X0_10
+#print axioms APT.Analytic.Instances.theta_identity_5_5
+#print axioms APT.Analytic.OB_of_checkL
+#print axioms APT.Analytic.Apx_expandL
+#print axioms APT.Analytic.isCuspSystem_of_check
+#print axioms APT.Analytic.sameCusp_iff_relDec
+
+'APT.Analytic.Instances.theorem_2_1' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound,
+ APT.Analytic.order_formula,
+ APT.Analytic.robins_criterion,
+ APT.Analytic.valence_formula]
+'APT.Analytic.Instances.theorem_2_80' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound,
+ APT.Analytic.order_formula,
+ APT.Analytic.robins_criterion,
+ APT.Analytic.valence_formula]
+'APT.Analytic.Instances.modular_equation_X0_10' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound,
+ APT.Analytic.order_formula,
+ APT.Analytic.robins_criterion,
+ APT.Analytic.valence_formula]
+'APT.Analytic.Instances.theta_identity_5_5' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound,
+ APT.Analytic.order_formula,
+ APT.Analytic.robins_criterion,
+ APT.Analytic.valence_formula]
+'APT.Analytic.OB_of_checkL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APT.Analytic.Apx_expandL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APT.Analytic.isCuspSystem_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'APT.Analytic.sameCusp_iff_relDec' depends on axioms: [propext, Classical.choice, Quot.sound]
