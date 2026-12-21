@@ -182,14 +182,8 @@ def subsections():
         13: r"This is a Hauptmodul for $\Gamma_H(13)$ with $H=\{\pm1,\pm5\}$, that is,"
         r" of the quotient $X_1(13)/\langle 5\rangle$.",
     }
-    literature = {
-        7: "LIT_CHECKED",
-        9: "LIT_CHECKED",
-        11: r"The literature for this level has not been checked.",
-        13: r"This equation is not in Cooper~\cite{Cooper}; Cooper and"
-        r" Ye~\cite{CooperYe2014,CooperYe2015} and Bruin, Derickx and"
-        r" Stoll~\cite{BDS} treat other quotients of $X_1(13)$.",
-    }
+    # Known results are credited where identified; no remarks on absence.
+    literature = {7: None, 9: None, 11: None, 13: None}
     for N in (7, 9, 11, 13):
         t = ge.FUNCTIONS[N][0]
         H = [] if N != 13 else sorted(gammaH_group(13, [5]))
@@ -207,13 +201,6 @@ def subsections():
             )
             idents.append(idt)
         extra = []
-        if N == 9:
-            extra.append(
-                r"The equation of degree $2$ is also proved, in the variable"
-                r" $t-1=\eta_{9,4}^2/(\eta_{9,1}\eta_{9,2})$, as the worked example of"
-                r" the library's README; it is"
-                r" Theorem~\ref{thm:level9deg2} after the substitution."
-            )
         subs.append(
             dict(
                 key=f"level{N}",
@@ -341,12 +328,7 @@ def subsections():
                 functions,
                 idents,
                 remark=remarks3.get(key),
-                literature=status3.get(
-                    key,
-                    r"These identities are not in the sources named in"
-                    r" Section~\ref{sub:level7}; they were not searched for"
-                    r" specifically.",
-                ),
+                literature=status3.get(key),
                 index_in_gamma0=True,
             )
         )
@@ -423,12 +405,10 @@ def subsections():
             r" $P=J_1/(q^{1/2}J_{13})$ and $Q=J_2/(qJ_{26})$, we have"
             r" $x=(Q/P)^2$ and $y=Q^2$; in Entry~58 after $q\mapsto q^5$, with"
             r" $P=J_1/(qJ_{25})$ and $Q=J_2/(q^2J_{50})$, we have $x=Q/P$"
-            r" and $y=Q$. For the other models the literature has not been checked:"
-            r" hyperelliptic models of"
+            r" and $y=Q$. Hyperelliptic models of"
             r" $X_0(N)$ built from eta quotients are classical (for example"
             r" Gonz\'alez~\cite{Gonzalez}), and $X_1(13)$, $X_1(16)$, $X_1(18)$ have"
-            r" standard models (Sutherland~\cite{Sutherland}), but the forms above"
-            r" may still differ from published ones.",
+            r" standard models (Sutherland~\cite{Sutherland}).",
             extra=["GENUS2_REMARK"],
         )
     )
@@ -464,11 +444,10 @@ def subsections():
             plain="Groups of genus 3 to 7",
             intro="GENUS37_INTRO",
             groups=groups,
-            literature=r"The literature has not been checked: models of $X_0(N)$ and"
-            r" $X_1(N)$ from eta quotients are classical in form, the correspondence"
-            r" curves $\Gamma_{H'}(M)\cap\Gamma_0(N)$ carry modular equations of"
-            r" lower-level functions, and the primitive groups at levels $24$, $25$,"
-            r" $28$ and $29$ are the least likely to have been treated.",
+            literature=r"Models of $X_0(N)$ and $X_1(N)$ from eta quotients are"
+            r" classical in form, and the correspondence curves"
+            r" $\Gamma_{H'}(M)\cap\Gamma_0(N)$ carry modular equations of"
+            r" lower-level functions.",
             extra=[],
         )
     )
@@ -480,10 +459,10 @@ def subsections():
             "g8",
             "Least degrees of eta quotients on primitive groups",
             "Least degrees of eta quotients on primitive groups",
-            r"The literature has not been checked: gonalities of $X_0(N)$, $X_1(N)$"
+            r"Gonalities of $X_0(N)$, $X_1(N)$"
             r" and some intermediate curves are known (Abramovich~\cite{Abramovich},"
             r" Najman and Orli\'c~\cite{NajmanOrlic}, Derickx and van"
-            r" Hoeij~\cite{DerickxvanHoeij}), but the least degree of an eta quotient"
+            r" Hoeij~\cite{DerickxvanHoeij}); the least degree of an eta quotient"
             r" only bounds the gonality from above.",
         ),
         (
@@ -491,7 +470,7 @@ def subsections():
             "g8np",
             "Least degrees of eta quotients on non-primitive groups",
             "Least degrees of eta quotients on non-primitive groups",
-            r"The literature has not been checked; these curves cover the curves of"
+            r"These curves cover the curves of"
             r" the lower levels $M$, so their eta quotients include those pulled back"
             r" from level $M$.",
         ),
@@ -546,7 +525,7 @@ def subsections():
                 )
             ],
             literature=None,
-            extra=["KNOWN_LIST"],
+            extra=[],
         )
     )
     return subs
@@ -1923,7 +1902,7 @@ def known_proof_tex(idt, p, facts) -> str:
             f"  f_1 &= {product_tex(f1, f1.order_at_cusp(math.inf)).replace(chr(10) + '  ', '')},\\\\\n"
             f"  f_2 &= {product_tex(f2, f2.order_at_cusp(math.inf)).replace(chr(10) + '  ', '')},\n"
             "\\end{align*}\n"
-            "the quotients that the library's \\texttt{from\\_series} finds for the terms.\n"
+            "the quotients found by computer for the terms.\n"
         )
         lhs = "$P(f_1,f_2)$"
     proof = proof_tex(idt, p, lhs=lhs)
@@ -1941,24 +1920,7 @@ def known_proof_tex(idt, p, facts) -> str:
     return proof
 
 
-LIT_SOURCES = (
-    r"Cooper~\cite{Cooper}, Berndt~\cite{Berndt}, Evans~\cite{Evans},"
-    r" Duke~\cite{Duke} or Liu~\cite{Liu}"
-)
-
-
 def literature_tex(key) -> str:
-    if key == "LIT_CHECKED":
-        return (
-            "These equations are not in " + LIT_SOURCES + ", which were checked; this"
-            " is not a claim of novelty."
-        )
-    if key == "LIT_CHECKED_BDS":
-        return (
-            "These identities are not in " + LIT_SOURCES + ", nor in Bruin, Derickx"
-            " and Stoll~\\cite{BDS}, which were checked; this is not a claim of"
-            " novelty."
-        )
     if key == "LIT_COVERS":
         return (
             "Theorems~\\ref{thm:cover7} and~\\ref{thm:cover9} are known."
@@ -1968,9 +1930,7 @@ def literature_tex(key) -> str:
             " of $\\Gamma_1(7)$ and $\\Gamma_1(9)$ whose $q$-expansions are those of"
             " $t-3$ and $t-2$. Theorem~\\ref{thm:cover13} follows in a few lines from"
             " Entry~8(i) of Chapter~20 of Berndt~\\cite{Berndt} and Theorem~7.1 of"
-            " Evans~\\cite{Evans}, but we did not find it stated in these sources, in"
-            " Cooper~\\cite{Cooper}, Duke~\\cite{Duke} or Liu~\\cite{Liu}, or in Bruin,"
-            " Derickx and Stoll~\\cite{BDS}."
+            " Evans~\\cite{Evans}."
         )
     return key
 
@@ -2005,7 +1965,7 @@ def covers_remark(subs) -> str:
         + refs[-1]
         + " are the cases $a=6$, $4$, $2$ of\n\\[\n"
         "  u^3(v-1)^2 - u^2(av^2-av+1) - uv(v^2-av+a-3) - v = 0 ;\n\\]\n"
-        "both statements were checked by computer algebra in this run. The equations"
+        "both statements were checked by computer algebra. The equations"
         " of degrees $3$ and $5$ do not follow so simple a pattern in $a$." + mark
     )
 
@@ -2022,7 +1982,7 @@ def genus2_remark() -> str:
         "The models for $\\Gamma_0(26)$ and $\\Gamma_0(50)$ have the same shape,"
         " $x^3y-2rx^2y-cx^2-xy^2-2rxy+y=0$ with $(M,r,c)=(13,2,13)$ and $(25,1,5)$, where"
         " $(\\eta(\\tau)/\\eta(M\\tau))^r$ is a Hauptmodul for $\\Gamma_0(M)$ (checked"
-        " in this run)." + ("" if ok else " \\textbf{[CHECK]}")
+        " by computer)." + ("" if ok else " \\textbf{[CHECK]}")
     )
 
 
@@ -2064,9 +2024,9 @@ def least_table_tex_rows(rows, tag) -> str:
     caption = (
         "Least degrees of eta quotients"
         + (" on the non-primitive groups" if lower else " on the primitive groups")
-        + f" ({len(rows)} groups). Genus and index from the library; the Abramovich"
+        + f" ({len(rows)} groups). The Abramovich"
         " bound is $\\lceil 7[\\mathrm{PSL}_2(\\mathbb Z):\\Gamma_H(N)]/800\\rceil$; the"
-        " least degree is the degree of the witness eta quotient of the tests,"
+        " least degree is the degree of a witness eta quotient,"
         " recomputed here."
         + (
             " For these non-primitive groups,"
@@ -2075,7 +2035,7 @@ def least_table_tex_rows(rows, tag) -> str:
             else ""
         )
         + (
-            " $^*$No eta quotient of degree at most this exists (search of the tests,"
+            " $^*$No eta quotient of degree at most this exists (computer search,"
             " stopped; not rerun)."
             if any(r["least"] is None for r in rows)
             else ""
@@ -2165,9 +2125,9 @@ def least_table_tex_columns(rows, tag):
     caption = (
         "Least degrees of eta quotients"
         + (" on the non-primitive groups" if lower else " on the primitive groups")
-        + f" ({len(rows)} groups). Genus and index from the library; the Abramovich"
+        + f" ({len(rows)} groups). The Abramovich"
         " bound is $\\lceil 7[\\mathrm{PSL}_2(\\mathbb Z):\\Gamma_H(N)]/800\\rceil$; the"
-        " least degree is the degree of the witness eta quotient of the tests,"
+        " least degree is the degree of a witness eta quotient,"
         " recomputed here."
         + (
             " For these non-primitive groups,"
@@ -2176,7 +2136,7 @@ def least_table_tex_columns(rows, tag):
             else ""
         )
         + (
-            " $^*$No eta quotient of degree at most this exists (search of the tests,"
+            " $^*$No eta quotient of degree at most this exists (computer search,"
             " stopped; not rerun)."
             if any(r["least"] is None for r in rows)
             else ""
@@ -2206,10 +2166,8 @@ def intro_tex(key, data, sub, subs) -> str:
         return (
             "Up to level $100$, the groups $\\Gamma_H(N)$ of genus $0$ strictly between"
             f" $\\Gamma_1(N)$ and $\\Gamma_0(N)$ are at levels ${g0}$, and those of genus"
-            f" $1$ at levels ${g1}$ (computed with \\texttt{{gammaH\\_subgroups}} and"
-            " \\texttt{gammaH\\_genus}). The groups below are not of the form"
+            f" $1$ at levels ${g1}$ (computed here). The groups below are not of the form"
             " $\\Gamma_1(M)\\cap\\Gamma_0(Mp)$ or conjugate to a classical group."
-            " Identities from \\texttt{tests/test\\_gammaH.py}."
         )
     if key == "GENUS2_INTRO":
         names = []
@@ -2227,15 +2185,14 @@ def intro_tex(key, data, sub, subs) -> str:
             + "$, $".join(names)
             + "$ (computed here). $\\Gamma_0(23)$, $\\Gamma_0(29)$ and $\\Gamma_0(31)$"
             " have no eta quotient of degree at most $3$ with a pole at $\\infty$"
-            " (search recorded in the tests, not rerun). In each model $x$ has degree"
-            " $2$ and $y$ degree $3$. Identities from"
-            " \\texttt{tests/test\\_genus2.py}."
+            " (computer search, not rerun). In each model $x$ has degree"
+            " $2$ and $y$ degree $3$."
         )
     if key == "GENUS37_INTRO":
         return (
             f"There are ${S['genus3to7_count']}$ groups $\\Gamma_H(N)$ of genus $3$ to"
-            " $7$ up to level $100$ (computed here). The search of"
-            " \\texttt{tests/test\\_genus3to7.py} covered eta quotients of degree at"
+            " $7$ up to level $100$ (computed here). Our computer search covered eta"
+            " quotients of degree at"
             " most $4$ with poles at $\\infty$ and at most one other cusp; below are"
             " the models and modular equations of degree $2$ it found that are proved"
             f" on $\\Gamma_1(L)$ with $L\\le {LARGE_LEVEL}$; the others are in the separate"
@@ -2247,7 +2204,6 @@ def intro_tex(key, data, sub, subs) -> str:
         )
     if key.startswith("LEAST_"):
         tag = key[len("LEAST_") :]
-        mod = sub["least"]
         rows = data["least"][tag]
         table, bad = least_table_tex(rows, tag)
         sub.setdefault("bad_rows", []).extend(bad)
@@ -2270,13 +2226,13 @@ def intro_tex(key, data, sub, subs) -> str:
         return (
             f"Table~\\ref{{tab:{tag}-least}} lists the {len(rows)} {which}, with the"
             " least degree of a nonconstant generalized eta quotient on each, with no"
-            " restriction on its poles. These degrees are results of the search of"
-            f" \\texttt{{tests/{mod.__name__.replace('_', chr(92) + '_')}.py}}: the"
+            " restriction on its poles. These degrees are results of a computer"
+            " search: the"
             " divisors of eta quotients form a lattice, a divisor of degree $d$ has"
             " $\\ell^2$ norm at most $d\\sqrt2$, and all candidates of degree $d$ were"
             " found by enumerating short vectors after LLL, upward from the"
             " Abramovich bound. That search was not rerun here; the witnesses of the"
-            " least degree were (their modularity and degree on $\\Gamma_H(N)$).\n\n"
+            " least degree were rechecked (their modularity and degree on $\\Gamma_H(N)$).\n\n"
             + table
             + "\n\nFor the groups of least degree at most $8$ there follow"
             f" {n_models} models, with $x$ of least degree and $y$ an eta quotient"
@@ -2293,31 +2249,10 @@ def intro_tex(key, data, sub, subs) -> str:
         )
     if key == "KNOWN_INTRO":
         return (
-            "The same method reproduces known identities. Those below are proved with"
-            " \\texttt{prove\\_gamma1\\_identity} in"
-            " \\texttt{tests/test\\_generalized\\_eta.py}, and are given the same"
-            " treatment."
+            "The same method reproduces known identities. Those below are given the"
+            " same treatment."
         )
     raise KeyError(key)
-
-
-KNOWN_LIST = r"""Other known identities reproduced, by other methods or outside the test
-suite, need no tables here:
-\begin{itemize}
-\item $j$ as a rational function of Hauptmoduln of $\Gamma_0(9)$, $\Gamma_0(16)$,
-$\Gamma_0(25)$ and $\Gamma_1(8)$, from the expansions at all cusps
-(\nolinkurl{tests/test_cusp_expansions.py}, \nolinkurl{tests/test_generalized_eta.py});
-\item the modular equations of degrees $2$ and $5$ for Ramanujan's $k=r(q)r^2(q^2)$
-\cite[Prop.~3.6]{LeePark2020} and of degrees $3$ and $5$ for
-$h=q\qp{q,q^{11}}{q^{12}}/\qp{q^5,q^7}{q^{12}}$ \cite[Thms.~3.5, 3.6]{MNDS}, found
-again for $1/k$ and $1/h$ by the same search (not in the test suite);
-\item Ramanujan's $\sum p(5n+4)q^n = 5\qp{q^5}{q^5}^5/\qp{q}{q}^6$ as a $U_5$
-identity, and the computations of Smoot's localization proof~\cite{Smoot} on
-$X_0(6)$ (\nolinkurl{tests/test_localization.py}), including a misprint in its
-Corollary~3.8;
-\item the computations of Banerjee and Smoot's genus $1$ localization
-proof~\cite{BanerjeeSmoot} on $X_0(14)$ (\nolinkurl{tests/test_localization_genus1.py}).
-\end{itemize}"""
 
 
 # -- one-line displays ------------------------------------------------------------
@@ -2343,7 +2278,7 @@ def measure(candidates: list[str]) -> dict:
     key = lambda m: hashlib.sha1(m.encode()).hexdigest()  # noqa: E731
     todo = [m for m in candidates if key(m) not in cache]
     if todo:
-        main = (ARTICLE / "agentic_partition_theory.tex").read_text()
+        main = (ARTICLE / "agentic_partition_arithmetic.tex").read_text()
         preamble = main[: main.index("\\begin{document}")]
         lines = [preamble, "\\begin{document}", "\\newlength{\\W}"]
         for i, m in enumerate(todo):
@@ -2539,7 +2474,7 @@ def compress_displays(tex: str, slack: float = 1.0) -> tuple[str, int]:
 def main_section_number() -> str:
     """The number of the article's modular-equations section, from its .aux
     (for the separate supplement, which cannot \\ref into the article)."""
-    aux = ARTICLE / "agentic_partition_theory.aux"
+    aux = ARTICLE / "agentic_partition_arithmetic.aux"
     if aux.exists():
         m = re.search(r"\\newlabel\{sec:modular\}\{\{(\d+)\}", aux.read_text())
         if m:
@@ -2550,7 +2485,7 @@ def main_section_number() -> str:
 def resolve_article_refs(tex: str, own: str) -> str:
     """In the separate document, replace \\ref to labels it does not define by the
     numbers they have in the article (read from the article's .aux)."""
-    aux = ARTICLE / "agentic_partition_theory.aux"
+    aux = ARTICLE / "agentic_partition_arithmetic.aux"
     labels = dict(re.findall(r"\\newlabel\{([^}]*)\}\{\{([^}]*)\}", aux.read_text())) if aux.exists() else {}
     defined = set(re.findall(r"\\label\{([^}]*)\}", own))
 
@@ -2570,7 +2505,7 @@ def bibliography_for(tex: str) -> str:
         for k in group.split(","):
             if k.strip() not in keys:
                 keys.append(k.strip())
-    main = (ARTICLE / "agentic_partition_theory.tex").read_text()
+    main = (ARTICLE / "agentic_partition_arithmetic.tex").read_text()
     bib = main[main.index("\\begin{thebibliography}"):main.index("\\end{thebibliography}")]
     items = re.split(r"(?=\\bibitem)", bib)
     found = {re.match(r"\\bibitem(?:\[[^\]]*\])?\{([^}]*)\}", it).group(1): it.rstrip()
@@ -2605,7 +2540,7 @@ def render(subs, data, part="main") -> tuple[str, dict]:
     if large:
         w(
             f"This document collects the identities of Section~{main_section_number()} of"
-            " \\emph{Agentic Partition Theory -- Ego Death} whose proofs run on a group"
+            " \\emph{Agentic Partition Arithmetic} whose proofs run on a group"
             f" $\\Gamma_1(L)$ with $L>{LARGE_LEVEL}$. Notation, conventions and the method"
             " are those of that section, which also contains the tables of least degrees"
             " and the other identities for the groups below."
@@ -2638,15 +2573,14 @@ def render(subs, data, part="main") -> tuple[str, dict]:
         " sum of these\n"
         "lower bounds over all cusps other than $\\infty$, positive ones included,"
         " which is the\n"
-        "convention of \\texttt{prove\\_gamma1\\_identity}; the proof requires the"
+        "convention of our proofs; the proof requires the"
         " coefficients from the\n"
         "lower bound at $\\infty$ through the valence bound to vanish. Each"
         " combination was then\n"
         f"expanded further, to at least ${MIN_CHECKED}$ coefficients and at least"
         " twice the number required,\n"
-        "from the series of the basic functions. All of this was recomputed by the"
-        " script\n\\texttt{make\\_modular\\_equations.py} in the \\texttt{article}"
-        " directory.\n"
+        "from the series of the basic functions. All of this was recomputed by our"
+        " code" + ("" if large else " (Section~\\ref{sec:availability})") + ".\n"
         "We write $\\qp{a,b}{q} = \\qp{a}{q}\\qp{b}{q}$, and $\\eta_{\\delta,g}$ for"
         " the generalized\n"
         "Dedekind eta function $q^{\\delta P_2(g/\\delta)/2}\\qp{q^g,q^{\\delta-g}}"
@@ -2698,9 +2632,8 @@ def render(subs, data, part="main") -> tuple[str, dict]:
                     other = seen_terms[sig]
                     w(
                         f"The modular equation of degree ${idt.info['p']}$ for $t$ is"
-                        f" Theorem~\\ref{{thm:{other}}}; its proof in"
-                        f" \\texttt{{{idt.source.split('::')[0].replace('_', chr(92) + '_')}}}"
-                        " was rerun with the same data."
+                        f" Theorem~\\ref{{thm:{other}}}; its proof was rerun with the"
+                        " same data."
                     )
                     w("")
                     n += 1
@@ -2741,8 +2674,6 @@ def render(subs, data, part="main") -> tuple[str, dict]:
                 w(covers_remark(subs))
             elif e == "GENUS2_REMARK":
                 w(genus2_remark())
-            elif e == "KNOWN_LIST":
-                w(KNOWN_LIST)
             else:
                 w(e)
             w("")

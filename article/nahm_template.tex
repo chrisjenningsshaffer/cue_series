@@ -1,6 +1,5 @@
 %% Template for sections/nahm.tex, filled by make_nahm_section.py.
-%% Every <<name>> is a value computed by the script; <<T:nahm:test>> prints the
-%% name of a test and the script checks that the test passed. Do not put numbers
+%% Every <<name>> is a value computed by the script. Do not put numbers
 %% from NAHM_FAMILY.md or nahm_family/ here by hand.
 
 Let $A$ be a positive definite symmetric $r\times r$ matrix with rational
@@ -28,12 +27,8 @@ for <<nm.certified>> other rational members it is not. In particular we answer
 Storzer's question for $\frac13\bigl(\begin{smallmatrix}8&1\\1&2\end{smallmatrix}\bigr)$
 with two combinations, in agreement with his guess.
 
-The computations are carried out in \nolinkurl{tests/test_nahm_family.py} and in
-the scripts of \nolinkurl{scripts/nahm_family/} that it runs. The script
-\texttt{make\_nahm\_section.py} in the \texttt{article} directory reruns these
-tests, including the slow one (<<pytest_count>> tests, all passed), and the
-checking scripts that the tests do not run. It also recomputes every number in this
-section and in Appendix~\ref{app:nahm}, where the longer data are collected. Every
+Every number in this section and in Appendix~\ref{app:nahm}, where the longer data
+are collected, is recomputed by our code (Section~\ref{sec:availability}). Every
 displayed identity between a Nahm sum and a product was compared, coefficient by
 coefficient, with the Nahm sums computed from their definition, through $q^{<<T>>}$;
 every theta identity below is typeset from the same data that the valence-formula
@@ -189,8 +184,7 @@ $(t^2;t^2)_i(t;t^2)_{i+1}=(t;t)_{2i+1}$, the right side becomes
   \sum_{m\ge0}\frac{t^{m^2}}{(t;t)_m}=G(t),
 \]
 by the first Rogers--Ramanujan identity. So $F_{1/2}=\qp{-t}q\,G(-t)$. The product form follows because the factors $1+t^m$ with
-$m\equiv\pm1\pmod{10}$ cancel. The script \nolinkurl{family/prove_n2.py}
-checks each step as series (<<s.n2>>).
+$m\equiv\pm1\pmod{10}$ cancel. Each step was also checked as series (<<s.n2>>).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:nahm-4}]
@@ -217,9 +211,8 @@ $s\ne\infty$ the order of $f$, in the local parameter, is at least the least ord
 the three terms; Table~\ref{tab:nahm-v-n4} lists these orders, grouped by the
 denominator of the cusp. If $f\ne0$, the valence formula bounds its order at $\infty$
 by minus their sum, which is $<<v.n4.bound>>$. The expansion of $f$ vanishes through
-$q^{<<v.n4.bound>>}$ (and through $q^{<<v.n4.checked>>}$), so $f=0$
-(<<T:nahm:test_n2_and_n4>>). The script \nolinkurl{family/prove_n4.py} also checks
-Rogers' identities and the functional equation as series (<<s.n4>>).
+$q^{<<v.n4.bound>>}$ (and through $q^{<<v.n4.checked>>}$), so $f=0$.
+Rogers' identities and the functional equation were also checked as series (<<s.n4>>).
 \end{proof}
 
 In the terminology of the theorem, the left side of the identity is a ``minus''
@@ -310,8 +303,8 @@ $T_{4L-(2N-4)r+4}=T_{c+4-8L}$, with $8L\equiv0$ on $\Lambda_0$ and $8L\equiv4\pm
 $\Lambda_1$.
 \end{proof}
 
-For $N=3$, $5$, $6$ and $7$ the proposition was checked as series by the scripts that verify the
-decompositions below (Table~\ref{tab:nahm-scripts}). We also need the unary theta
+For $N=3$, $5$, $6$ and $7$ the proposition was checked as series, along with the
+decompositions below (Table~\ref{tab:nahm-checks}). We also need the unary theta
 functions as products. By Jacobi's triple product, for $1\le N\le7$,
 \begin{gather*}
   T_0-T_4=\varphi(-q^{1/N}),\qquad T_1+T_3=q^{1/(16N)}\psi(q^{1/(2N)}),\qquad
@@ -396,7 +389,7 @@ first part is (B1), and the second, $q^{n+1}\sum_s(-1)^sq^{3s^2+3s}\genfrac{[}{]
 vanishes under $s\mapsto-1-s$.
 \end{proof}
 
-The scripts check (B1)--(B6) exactly for $n\le<<n3.finite>>$, and the instances of Andrews'
+We checked (B1)--(B6) exactly for $n\le<<n3.finite>>$, and the instances of Andrews'
 sums, the reversal and the two inversions (<<s.n3fin>>). The single sums are evaluated with four of Slater's
 identities~\cite{Slater} (see also~\cite{MSZ},~\cite[Appendix~A]{Sills}). Let
 \begin{gather*}
@@ -448,7 +441,7 @@ $<<v.n3a.index>>$ in $\mathrm{PSL}_2(\mathbb Z)$ and $<<v.n3a.ncusps>>$ cusps; a
 $<<v.n3a.neg>>$ of the cusps other than $\infty$ the least order of the terms is negative
 (Table~\ref{tab:nahm-v-n3a}). By the valence formula a nonzero $f$ has order at most
 $<<v.n3a.bound>>$ at $\infty$. The expansion vanishes through $t^{<<v.n3a.bound>>}$ (and through
-$t^{<<v.n3a.checked>>}$), so $f=0$ (<<T:nahm:test_n3_theta_identities>>).
+$t^{<<v.n3a.checked>>}$), so $f=0$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:nahm-storzer}]
@@ -495,10 +488,8 @@ $<<v.n3b.bound>>$, exactly as in the proof of Theorem~\ref{thm:nahm-3}
 (Table~\ref{tab:nahm-v-n3b}).
 \end{proof}
 
-The decompositions of Steps 1--5 of both proofs were checked as series by the scripts
-\nolinkurl{n3/verify_T_decomp.py} and \nolinkurl{n3/verify_T_decomp2.py}, and
-Lemma~\ref{lem:nahm-theta} for all six $b$ by \nolinkurl{n3/verify_step1.py}
-(Table~\ref{tab:nahm-scripts}).
+The decompositions of Steps 1--5 of both proofs, and Lemma~\ref{lem:nahm-theta} for all
+six $b$, were checked as series (Table~\ref{tab:nahm-checks}).
 
 \subsection{The cases \texorpdfstring{$N=5$ and $N=6$}{N = 5 and N = 6}}\label{sub:nahm-56}
 
@@ -549,7 +540,7 @@ thetas for $N=6$,
 and the theorem is equivalent to the identity
 <<theta.n6>>
 which is proved by the valence formula on $\Gamma_1(<<v.n6.level>>)$, with bound
-$<<v.n6.bound>>$ (Table~\ref{tab:nahm-v-n6}; <<T:nahm:test_n6>>).
+$<<v.n6.bound>>$ (Table~\ref{tab:nahm-v-n6}).
 \end{proof}
 
 \subsection{The case \texorpdfstring{$N=7$}{N = 7}}\label{sub:nahm-7}
@@ -580,8 +571,7 @@ Granting this, the unary thetas give
 and Theorem~\ref{thm:nahm-7} is equivalent to the identity
 <<theta.n7>>
 which is proved by the valence formula on $\Gamma_1(<<v.n7.level>>)$, with bound
-$<<v.n7.bound>>$ (Table~\ref{tab:nahm-v-n7}). The test <<T:nahm:test_n7_reduction>> runs
-this proof.
+$<<v.n7.bound>>$ (Table~\ref{tab:nahm-v-n7}).
 
 The method of Section~\ref{sub:nahm-3} does not apply directly to $D_1$. Its inner sums
 \[
@@ -597,8 +587,7 @@ $q^{n^2/2}$~\cite[(S2), (S3)]{BIS}; running it backwards is the Bailey lemma wit
 since Bailey's lemma is its own inverse under $\rho_i\mapsto aq/\rho_i$~\cite[\S2]{BIS}; inverse
 Bailey lattices are treated by Dousse, Jouhet and Konan~\cite{DJK}. In Lovejoy's
 terms~\cite[Lemma~2.5]{Lovejoy14}, the pair of $D_1$ is the dual of the image of Slater's C(1)
-under the half step. So every move below is known; we did not find their combination, nor
-$D_1$ and $D_2$, in the sources we checked.
+under the half step. So every move below is known.
 
 \begin{lemma}\label{lem:nahm-LA}
 For $n\ge0$ and $|r|\le n$, and for $n\ge0$ and $-n-1\le r\le n$, respectively,
@@ -700,9 +689,7 @@ all $(a,b)$ with $a+b$ odd. With $a=N+1+t$, $b=N-t$, Cauchy's identity with $K=|
 
 All the finite identities of this proof were checked exactly for $n\le<<n7.finite>>$, the
 certificates verified as identities of rational functions, and every intermediate series of the
-two proofs checked through $q^{<<n7.chainq>>}$ (Appendix~\ref{app:nahm-7};
-<<T:nahm:test_n7_chain>>, <<T:nahm:test_n7_finite_identities>> and
-<<T:nahm:test_n7_certificates>>). In the variables $j=L-2s$, $k=L+2s$,
+two proofs checked through $q^{<<n7.chainq>>}$ (Appendix~\ref{app:nahm-7}). In the variables $j=L-2s$, $k=L+2s$,
 \[
   D_1=\sum_{\substack{j,k\ge0\\ j\equiv k\ (4)}}\frac{(-1)^{(k-j)/4}q^{(j^2+6jk+k^2)/16+k/2}}{(q)_j(q)_k},
 \]
@@ -762,14 +749,12 @@ $c=D_1$ and $D_m=0$ for $m\ge2$. For each of the <<nm.certified>> values of $\ga
 an interval that does not contain $0$, so no such $f$ exists.
 \end{proof}
 
-\emph{The certificates.} The script \nolinkurl{family/nonmod.py} computes $Q$, $V$, $C$ and
-$D_1,D_2,D_3$ in interval arithmetic (\texttt{mpmath.iv}, $40$ digits), with the saddle point
-enclosed by a Krawczyk test, and the script \texttt{make\_nahm\_section.py} reran it for all
-<<nm.count>> rationals $a/b\in(\frac18,<<nm.gmax>>]$ with $b\le<<nm.bmax>>$
-(<<T:nahm:test_non_modularity_certificates>> runs it on a sample). The seven values $1/N$ are
+\emph{The certificates.} We computed $Q$, $V$, $C$ and $D_1,D_2,D_3$ in interval
+arithmetic (with mpmath, $40$ digits), with the saddle point enclosed by a Krawczyk test,
+for all <<nm.count>> rationals $a/b\in(\frac18,<<nm.gmax>>]$ with $b\le<<nm.bmax>>$. The seven values $1/N$ are
 excluded; the other <<nm.certified>> enclosures of $D_2$ all exclude $0$, with radius at most
 $<<nm.maxrad>>$, and the smallest $|D_2|$ is $<<nm.min>>$, at $\gamma=<<nm.ming>>$. They agree to six
-digits with the log of the original run, \nolinkurl{family/nonmod_list_24_5.txt}<<nm.logchk>>. The
+digits with the log of the original run<<nm.logchk>>. The
 values are listed in Appendix~\ref{app:nahm-nonmod}.
 
 \emph{Calibration.} For $N=1,\dots,7$ the function $q^cF_{1/N}$ is modular, so the argument of

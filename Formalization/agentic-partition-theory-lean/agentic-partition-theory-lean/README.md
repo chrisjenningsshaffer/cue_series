@@ -1,4 +1,4 @@
-# A Lean 4 formalization of *Agentic Partition Theory – Ego Death* (Jennings-Shaffer & Uncu)
+# A Lean 4 formalization of *Agentic Partition Arithmetic* (Jennings-Shaffer & Uncu)
 
 This package has three parts:
 

@@ -6,16 +6,8 @@ the $5$-, $7$- and $13$-dissections of Andrews' spt function. For the one class
 of each prime that contains Andrews' congruences, the formulas are Garvan's, and
 we reprove them with the same methods.
 
-The computations are carried out in \nolinkurl{tests/test_mock_cusp_orders.py},
-\nolinkurl{tests/test_spt_dissections.py},
-\nolinkurl{tests/test_spt_mock_classes.py} and
-\nolinkurl{tests/test_spt_garvan.py}, and in the scripts of
-\nolinkurl{scripts/spt_mock/} that the third of these runs. The script
-\texttt{make\_\allowbreak{}spt\_\allowbreak{}section.py} in the \texttt{article} directory reruns these
-tests, including the slow ones (29 tests, all passed). It also
-recomputes every number in this section and in
-Appendix~\ref{app:spt}, where the longer data are collected, from the objects of
-the tests and the scripts.
+Every number in this section and in Appendix~\ref{app:spt}, where the longer
+data are collected, is recomputed by our code (Section~\ref{sec:availability}).
 
 \subsection{Orders of \texorpdfstring{$\tilde\mu$}{mu} at the cusps}\label{sub:mu}
 
@@ -63,8 +55,8 @@ Proposition~5.1 of~\cite{JSM2}, which is quoted there as Corollary~6.2
 of~\cite{JSOverpartition}. The printed bound has the same $\tilde\nu$ with a
 different $k$: it takes $k=\nu$, except $k=\min(\frac18,\nu)$ when
 $\{u\}-\{w\}=\pm\frac12$. The two agree when $|\{u\}-\{w\}|\le\frac12$. When $|\{u\}-\{w\}|>\frac12$ the
-printed bound can be too large, and then it is false. For example, at the
-random $v$ and $x$ of the test, $\tilde\mu(\tau/12+v,2\tau/3+x;\tau)$ has lowest
+printed bound can be too large, and then it is false. For example, at
+randomly chosen $v$ and $x$, $\tilde\mu(\tau/12+v,2\tau/3+x;\tau)$ has lowest
 exponent $\frac{1}{6}$, below the printed bound $\frac{1}{4}$.
 The error is in the $R$ term: the printed proof asserts that $R$ contributes to
 the holomorphic part only when $\{u\}-\{w\}=\pm\frac12$, but it contributes
@@ -227,11 +219,11 @@ a non-residue modulo $\ell$.
 The matrix $g_j$ has lower row $(\ell c,\,d-cj')$, so $c'\tau'+d'=c\tau+d$ exactly
 for $\tau'=(\tau+j')/\ell$, and the branch of $(c\tau+d)^{3/2}$ is the same on both
 sides. Applying the multiplier $1/\nu_\eta$ of $A$ to each term of the projection
-gives the claim. The function \texttt{class\_\allowbreak{}multiplier} of the test file computes
-$\chi(g)$ and checks that all $\ell$ terms give the same value. As a check, the
+gives the claim. We computed
+$\chi(g)$ and checked that all $\ell$ terms give the same value. As a check, the
 same computation for $1/\eta$ in place of $A$ reproduces the multiplier of
 Ramanujan's $\sum p(5n+4)q^n=5J_5^5/J_1^6$ on all $23$ generators of
-$\Gamma_1(5)$ (\texttt{test\_\allowbreak{}multiplier\_\allowbreak{}reproduces\_\allowbreak{}ramanujan}).
+$\Gamma_1(5)$.
 \end{proof}
 
 \begin{lemma}\label{lem:spt-cusp}
@@ -268,7 +260,7 @@ $\infty$ by minus the sum of these, weighted by the widths:
 \]
 The data are in Table~\ref{tab:spt-mod-cusps}. The coefficients of $G_k$ and of the
 right side agree well beyond these bounds ($34$, $39$ or $40$ coefficients each), so
-$F=0$ (\texttt{test\_\allowbreak{}modular\_\allowbreak{}class\_\allowbreak{}identity}).
+$F=0$.
 \end{proof}
 
 \subsubsection{Two families of modular forms}\label{sub:spt-forms}
@@ -357,8 +349,7 @@ Then $\widehat G_kW_k$ lies in $M_{K_k}(\Gamma_1(13))$, and
   N_k\,\widehat G_kW_k=\sum_mc_m\,e_{m_1}e_{m_2}\cdots e_{m_{K_k}}
 \]
 for integers $c_m$. The last two columns of the table give the number of terms of each
-polynomial and the largest $|c_m|$; the polynomials are stored in
-\nolinkurl{scripts/spt_mock/l13_integral.json}.
+polynomial and the largest $|c_m|$.
 \end{theorem}
 
 \begin{proof}
@@ -375,8 +366,7 @@ Lemma~\ref{lem:spt-E}. The image of $\Gamma_1(13)$ in $\mathrm{PSL}_2(\mathbb Z)
 has index $84$, and $\Gamma_1(13)$ is torsion-free with only regular
 cusps, so a nonzero form of weight $K$ on it has exactly $84K/12=7K$
 zeros, for odd $K$ too. The two sides agree through $q^{83}$ ($q^{76}$ when $K_k=8$), which is
-past $7K_k$, so they are equal
-(\texttt{test\_\allowbreak{}l13\_\allowbreak{}modular\_\allowbreak{}classes}).
+past $7K_k$, so they are equal.
 \end{proof}
 
 \subsubsection{Appell sums}\label{sub:spt-appell}
@@ -438,8 +428,7 @@ $j(Qy)=-y^{-1}j(y)$ and $j(1/y)=-y^{-1}j(y)$.
 \end{itemize}
 The canonical forms are $m(q^a,q^N,z_0)$ and $Dm(q^a,q^N,z_0)$ with
 $0\le a\le N/2$, and $E(\pm q^r;q^N)$ with $0<r<N/2$; the canonical point is
-$z_0=-1$ for $\ell=5,7$ and $z_0=q^{13}$ for $\ell=13$. The code that applies
-these rules is \nolinkurl{scripts/spt_mock/dmock.py}. Since every rule is an
+$z_0=-1$ for $\ell=5,7$ and $z_0=q^{13}$ for $\ell=13$. Since every rule is an
 identity of meromorphic functions of $x$ and $z$, the normal form equals its input
 as a $q$-series.
 
@@ -523,8 +512,8 @@ the Appell part of each equation equals the Appell part computed from the
 definition of $A_{b,c}$, to $O(q^{200})$.
 
 \emph{Step 3: the Appell--Lerch sums cancel.} Every $P_a$ and $Q_a$ is $0$. Each is
-a sum of three theta products, or empty, and \texttt{prove\_\allowbreak{}theta\_\allowbreak{}identity}
-proves it zero by the valence formula on $\Gamma_1(15)$ ($\ell=5$) or
+a sum of three theta products, or empty, and we
+prove it zero by the valence formula on $\Gamma_1(15)$ ($\ell=5$) or
 $\Gamma_1(21)$ ($\ell=7$). There are $20$ nonempty coefficients, with
 valence bounds from $1$ to $4$
 (Table~\ref{tab:spt-cancel57}). The constants produced by the rules cancel
@@ -555,8 +544,7 @@ bounds are $2525$ and $2520$ for $\ell=5$ ($k=0,3$) and $12201$, $12194$ and $12
 (Table~\ref{tab:spt-rem57}). Each equals the Sturm bound of
 $\Gamma_1(6\ell^2)$ plus the total order of the poles at the cusps, minus
 $\operatorname{ord}_\infty T_0$, as it must. The expansions vanish through these
-orders, so $Z_t=0$ (\texttt{test\_\allowbreak{}l5\_\allowbreak{}mock\_\allowbreak{}classes} and
-\texttt{test\_\allowbreak{}l7\_\allowbreak{}mock\_\allowbreak{}classes}).
+orders, so $Z_t=0$.
 \end{proof}
 
 Two Appell sums per mock class are needed, so that both the $m$ terms and the $Dm$
@@ -585,8 +573,7 @@ where $\mathcal A_k$, $s_k$ and $W_k$ are
 $\widetilde W_k=W_k/q^{\operatorname{ord}_\infty W_k}$ is the plain product (for
 example $\widetilde W_{0}=\frac{J_1^{13}\langle4\rangle}{\langle2\rangle}$), and $P_k$ is a homogeneous polynomial of degree
 $8$ with integer coefficients, with $137$ to $141$ terms and coefficients of
-size at most $97$, stored in
-\nolinkurl{scripts/spt_mock/l13m_integral.json}.
+size at most $97$.
 \end{theorem}
 
 With Theorems~\ref{thm:spt-mod13}, \ref{thm:spt-mock13} and~\ref{thm:spt-garvan},
@@ -594,8 +581,7 @@ every class of the $13$-dissection of $a(n)$ has a proved formula. Garvan's clas
 $13n+6$ is not used in the proof below.
 
 The proof uses $P_k$ in a rational form, $55$ coefficients in a
-monomial basis of $M_8(\Gamma_1(13))$, stored in
-\nolinkurl{scripts/spt_mock/l13m_candidates.json}. The two forms agree through
+monomial basis of $M_8(\Gamma_1(13))$. The two forms agree through
 $q^{76}$, past the Sturm bound $56$, so they are equal. The formulas as
 stated also agree with $a(13n+k)$ for $n<580$.
 
@@ -671,8 +657,7 @@ $X$ has order at least $0$. These minima are often negative, because of the fact
 $1/W_k$ and some theta coefficients. So
 $\operatorname{ord}_\infty F\le1456-\sum_{s\ne\infty}\min_i\operatorname{ord}_sH_i$,
 which gives the bounds $7476$, $7166$, $7466$, $7055$, $7485$ and $7383$ for $t=1,3,4,9,10,12$ (Table~\ref{tab:spt-rem13}). The expansions,
-negative powers included, vanish through these orders, so every $Z_t=0$
-(\texttt{test\_\allowbreak{}l13\_\allowbreak{}mock\_\allowbreak{}class\_\allowbreak{}equations} and \texttt{test\_\allowbreak{}l13\_\allowbreak{}mock\_\allowbreak{}classes}).
+negative powers included, vanish through these orders, so every $Z_t=0$.
 \end{proof}
 
 \subsubsection{Garvan's class}\label{sub:spt-garvan}
@@ -727,8 +712,7 @@ and for all $n\ge1$,
 \end{proposition}
 
 Both families were also checked numerically for every argument below
-$10^{5}$ (\texttt{test\_\allowbreak{}andrews\_\allowbreak{}congruence} and
-\texttt{test\_\allowbreak{}garvan\_\allowbreak{}square\_\allowbreak{}congruence}).
+$10^{5}$.
 
 \begin{lemma}\label{lem:spt-Eis2}
 $\mathcal E_\ell\in M_2(\Gamma_0(\ell))$, and $\mathcal E_\ell$ has order at least $0$ at
@@ -776,7 +760,7 @@ it is holomorphic; this is part~(i) of Garvan's proof of~\cite[Theorem~2.2]{Garv
 (2.13) is printed as $U_\ell(\eta(24z))=\chi_{12}(\ell)\eta(24z)$; it should end in
 $\eta(24\ell z)$, and correspondingly $U_\ell(\mathcal N)=\ell\chi_{12}(\ell)\mathcal N(\ell z)$.
 His conclusion is unaffected, and the computation above does not use (2.13).}
-The test also tabulates this for $m<2000$.
+We also checked this term by term for $m<2000$.
 
 \emph{Multiplier.} The computation in the proof of Lemma~\ref{lem:spt-mult} does not use
 the hypothesis on $k$, so it applies to the projection of $A$, which transforms with the
@@ -818,8 +802,7 @@ since $\mathcal E_\ell$ has order at least $0$. Weighting these by the widths, t
 valence formula bounds $\operatorname{ord}_\infty\Delta$ by $4$, $10$ and $56$
 (Table~\ref{tab:spt-garvan}). As a $q$-series, $\Delta$ is $J_\ell$ times
 the left side minus the right side of Theorem~\ref{thm:spt-garvan}, and its first
-$35$, $41$ and $87$ coefficients vanish. So $\Delta=0$
-(\texttt{test\_\allowbreak{}garvan\_\allowbreak{}identity}).
+$35$, $41$ and $87$ coefficients vanish. So $\Delta=0$.
 \end{proof}
 
 \emph{Remark.} Garvan shows more: $\alpha_\ell(\tau)\eta(\ell\tau)$ is invariant
@@ -855,7 +838,7 @@ $\operatorname{dp}(-s)=0$: $\sum\operatorname{dp}(n)q^n=-E_2/J_1$, and $\ell^2=2
 $24(\ell^2m-s)-1$ for $m\ge1$. Subtracting, $\ell^2$ divides
 $12\bigl(\operatorname{spt}(\ell^2m-s)-\chi_{12}(\ell)\,\ell\operatorname{spt}(m)\bigr)$,
 and $12$ is invertible modulo $\ell^2$.
-The test checks these facts about series, and the displayed congruence, through
+We checked these facts about series, and the displayed congruence, through
 $q^{399}$.
 \end{proof}
 

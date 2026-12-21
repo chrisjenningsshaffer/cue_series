@@ -19,13 +19,9 @@ The positivity proofs of Sections~\ref{sub:merca-615} and~\ref{sub:merca-dprime}
 H.~Wu's~\cite{WuQuint}. In an unrefereed preprint, Wu proves both inequalities
 of~\cite{Merca22} when $2S<R$. Our contribution there is modest: Wu's restriction $2S<R$
 only keeps exponents positive, and it disappears when the proof is written in two variables.
-The exact zero pattern of Theorem~\ref{thm:merca-B} is new.
 
-The computations are in the scripts of \nolinkurl{scripts/merca/} and in
-\nolinkurl{tests/test_merca_series.py}, which runs some of them. The script \texttt{make\_merca\_section.py} in the
-\texttt{article} directory reruns these tests (<<pytest_count>> tests, all passed) and the
-scripts, and recomputes every number in this section and in Appendix~\ref{app:merca}, where
-the longer data are collected. Throughout, $f\succeq0$ means that the power or Laurent series
+Every number in this section and in Appendix~\ref{app:merca}, where the longer data are
+collected, is recomputed by our code (Section~\ref{sec:availability}). Throughout, $f\succeq0$ means that the power or Laurent series
 $f$ has nonnegative coefficients, and $f\preceq0$ means $-f\succeq0$.
 
 \subsection{The conjectures and their status}\label{sub:merca-status}
@@ -88,8 +84,8 @@ The misquoted form of (iii) is false: for $R=5$, $S=1$ and $k=1$,
 \]
 and the quoted inequality fails in each of the $<<num.cases>>$ cases with $R\le<<num.R>>$,
 $1\le S<R$ and $k\le<<num.K>>$, while Merca's three inequalities hold there through
-$q^{<<num.N>>}$<<num.chk>> (\nolinkurl{c615/numerics.py}). The counterexample refutes only the
-misquotation. We found no source that notes the slip.
+$q^{<<num.N>>}$<<num.chk>>. The counterexample refutes only the
+misquotation.
 
 Let $x$ and $y$ be indeterminates and put $z=x$ and $Q=xy$, so that $x\mapsto q^S$,
 $y\mapsto q^{R-S}$ sends $z$ to $q^S$ and $Q$ to $q^R$. Let
@@ -252,17 +248,12 @@ nonnegativity, since $S\ge1$ and $R-S\ge1$; it maps $B$ to $\qp{q^S,q^{R-S}}{q^R
 $-(T_-+T_+)$, and $m_k$ to $q^{D_k}$.
 \end{proof}
 
-The identities of the proof were checked symbolically by \nolinkurl{c615/verify_identities.py}
-(<<T:merca:test_c615_identities>>), and again, as displayed here, by
-\texttt{make\_merca\_section.py}<<disp.A>>. The script \nolinkurl{c615/verify_proof.py}
-assembles the expansion piece by piece as an exact series in $x$ and $y$, asserting that every
+The identities of the proof were checked symbolically, and again as displayed
+here<<disp.A>>. A separate computation assembles the expansion piece by piece as an exact series in $x$ and $y$, asserting that every
 piece is nonnegative and every removed factor is a factor of $B$; it equals $G_k$ for
-$k\le<<vp.K>>$ and all exponents up to $<<vp.D>>$<<vp.chk>>
-(<<T:merca:test_c615_positive_expansion>> runs it in a smaller box). For $2S<R$,
-Theorem~\ref{thm:merca-A} is Wu's theorem and the proof is his. For $2S\ge R$ we found the
-statement in none of the sources we checked, among them He and Liu~\cite{HeLiu} and
-Xia~\cite{Xia}, of which we read only the reviews; but the extension is a remark on Wu's
-argument, not a new method.
+$k\le<<vp.K>>$ and all exponents up to $<<vp.D>>$<<vp.chk>>. For $2S<R$,
+Theorem~\ref{thm:merca-A} is Wu's theorem and the proof is his. For $2S\ge R$ the
+extension is a remark on Wu's argument, not a new method.
 
 The support of $G_k$ can be determined exactly. Write $G_k=m_k\sum c_k(\alpha,\beta)x^\alpha
 y^\beta$.
@@ -323,7 +314,7 @@ On the line $t-N=1$ the contributions of $Qx^2$ and $-Q^2x^3$ cancel except at $
 coefficient of $x^tQ^N$ vanishes for $t\ge N+1$ when $N\ge2$, and for $t\ge3$ when $N=1$; by
 symmetry it also vanishes for $t\le-N-1$. With $\alpha=t+N+1$ and $\beta=N-1$ these are the
 first three sets of $Z_1$. The four remaining points are the coefficients of $x^{\pm t}Q^t$
-for $t\in\{<<k1.isoN>>\}$, which were computed exactly (\nolinkurl{c615/twovar.py}).
+for $t\in\{<<k1.isoN>>\}$, which were computed exactly.
 \end{proof}
 
 For $k=1$ we prove only this containment: that $c_1(\alpha,\beta)>0$ for
@@ -390,18 +381,17 @@ $\sigma=R+S$ for (A).
 
 For (C) with $k\equiv\ell\pmod2$ this is the difference of Mao's asymptotics for
 $C'_{R,S,k}$ and $C'_{R,S,\ell}$; the lemma on $p(N)-p(N-h)$ is needed for (A). The moments
-were also checked by \texttt{make\_merca\_section.py}<<disp.ds>>, and $P(1)=0$ and $P'(1)$ in
-$<<ds.lemmacases>>$ cases by \nolinkurl{small/ds_large.py}<<ds.lemmachk>>. The threshold $N$ can be
+were also checked by computer<<disp.ds>>, as were $P(1)=0$ and $P'(1)$ in
+$<<ds.lemmacases>>$ cases<<ds.lemmachk>>. The threshold $N$ can be
 large: for $(R,S,k,\ell)=(3,1,3,1)$, the case excluded by $k\ge4$, the last negative coefficient
 through $q^{<<ds.N>>}$ is that of $q^{<<ds.331C>>}$ in reading (C) and of $q^{<<ds.331A>>}$ in
 reading (A), and for $(5,1,5,3)$ they are $q^{<<ds.5153C>>}$ and $q^{<<ds.5153A>>}$
 (Table~\ref{tab:merca-ds}). With $R\le<<dsn.R>>$,
 $k\le<<dsn.K>>$ and $n\le<<dsn.N>>$,
 none of the $<<dsn.odd>>$ cases with $k-\ell$ odd has a negative coefficient, in either reading,
-and each of the $<<dsn.even>>$ cases with $k-\ell$ even does<<dsn.chk>>
-(\nolinkurl{small/ds_numerics.py}). Version~3 of~\cite{DS24} cites Mao's earlier paper but
+and each of the $<<dsn.even>>$ cases with $k-\ell$ even does<<dsn.chk>>. Version~3 of~\cite{DS24} cites Mao's earlier paper but
 not~\cite{Mao}, and the later paper~\cite{DingSun26}, which cites~\cite{Mao}, does not return to
-Conjecture~7.1; we found no proof of it in the sources we checked.
+Conjecture~7.1.
 
 \subsection{The asymmetric inequality of Merca's 2022 paper}\label{sub:merca-dprime}
 
@@ -455,17 +445,15 @@ $1$ after $m'_k$, and the others have prefactors of positive degree.
 
 The combination identity and the coefficient formulas for $K_C$ (for $C\le<<disp.Cmax>>$,
 $a\le<<disp.amax>>$, $b\le<<disp.bmax>>$) were checked by
-\texttt{make\_merca\_section.py}<<disp.D>>. The script \nolinkurl{small/dprime.py} assembles
-the expansion as an exact series in $x$ and $y$ and finds it equal to $T_k/B$, with every
+computer<<disp.D>>. A separate computation assembles the expansion as an exact series in $x$ and $y$ and finds it equal to $T_k/B$, with every
 piece nonnegative, for $k\le<<dp.K>>$ and exponents up to $<<dp.D>>$; it checks
 $K_C\succeq0$ for $4\le C\le<<dp.C>>$ to total degree $<<dp.TD>>$; and it computes $D$ and
 $D'$ from their definitions, with $P$ as a product, for all $2\le R\le<<dp.R>>$, $1\le S<R$ and
 $k\le<<dp.KQ>>$ through $q^{<<dp.N>>}$: all $<<dp.nz>>$ nonzero coefficients of the
-$<<dp.cases>>$ series have the stated signs<<dp.chk>>
-(<<T:merca:test_merca_2022_asymmetric_half>> runs it in a smaller range). For $2S<R$,
+$<<dp.cases>>$ series have the stated signs<<dp.chk>>. For $2S<R$,
 Theorem~\ref{thm:merca-dprime} is Wu's theorem, with his proof; for $2S\ge R$ it extends
 Merca's inequality beyond the range of his conjecture, by the same remark on Wu's argument as
-for Theorem~\ref{thm:merca-A}. We found it in none of the sources we checked.
+for Theorem~\ref{thm:merca-A}.
 
 \subsection{The second class of KMR's product formulae}\label{sub:merca-second}
 
@@ -539,8 +527,8 @@ lower left entry of $\gamma_d$, which is why $\gamma_d$ is chosen modulo $M$ and
 $N_0$; and the bound on the exponents is preserved because the map permutes them. The theorem
 concerns generalized eta quotients, whose exponents are symmetric, while the search below accepts any
 periodic product; so the search does not use the theorem. Instead, the classes $b\ne1$ are
-covered directly, for $K\le<<srE.K>>$, by run E, which searches every class<<srE.chk>>, and by
-\nolinkurl{validate.py}, which finds the same product patterns, as functions of $u$, in all
+covered directly, for $K\le<<srE.K>>$, by run E, which searches every class<<srE.chk>>, and by a
+separate computation, which finds the same product patterns, as functions of $u$, in all
 $<<val.classes>>$ classes with $K<<<val.K2>>$<<val.chk>>. For the cusp criterion below the transfer
 is exact:
 $\vartheta_b$ is a multiple of $\vartheta_1|\gamma_d$ and $\Gamma(N_0)$ is normal, so the cusp
@@ -548,7 +536,7 @@ orders do not depend on $b$. In particular KMR's six theorems at $K=<<sc.K1>>$ a
 and their four at $K=<<sc.K2>>$ are another; KMR's Theorem~1 is their Theorem~5 under
 $g\mapsto19g$.
 
-\emph{The search.} For each $K$, with $b=1$, \nolinkurl{search_all.py} runs a depth-first search
+\emph{The search.} For each $K$, with $b=1$, we run a depth-first search
 over the even sign patterns $\psi$ of period $H=2h$, with $\psi(1)=1$, assigning signs to the
 roots in increasing order and computing the exponents of
 $F=\prod_{n\ge1}(1-q^n)^{e_n}$ exactly, by the logarithmic derivative and M\"obius inversion. A
@@ -574,8 +562,8 @@ for some $N$ and $c$, the quintuple product with $z=\pm q^c$ and $q\mapsto q^N$.
 The negative part is the exact search: every rejected pattern has an integer exponent with
 $|e_n|>B$. The hits are identities: KMR's Theorems~5 and~7; their images under
 $q\mapsto-q$, and the rescalings, which have the same roots with $q$ replaced by $q^2$ or $q^4$
-(\nolinkurl{qneg_check.py} matches the sign patterns exactly<<sc.qnegchk>>); and, for
-$n_\theta=2$, the quintuple product identity, which \nolinkurl{first_class.py} matches with every
+(the sign patterns match exactly<<sc.qnegchk>>); and, for
+$n_\theta=2$, the quintuple product identity, which we matched with every
 one of the $<<fc.A>>$ hits of run A and the $<<fc.B>>$ of run B, comparing the two series past
 one period of roots<<fc.chk>>.
 \end{proof}
@@ -628,7 +616,7 @@ but none is new: the images of KMR's Theorems~1--10 under $q\mapsto-q$, and the 
 identities, which are the quintuple product identity at $z=\pm q^c$; for example
 $\sum(-1)^{\lfloor(n+1)/2\rfloor}q^{a_n}=\qp{q,q^6,q^7}{q^7}\qp{q^5,q^9}{q^{14}}$ for the
 $m$ with $168m+1$ a square<<fc.exchk>>. We also proved samples by the valence formula on
-$\Gamma_1(N)$ (\nolinkurl{prove_hits.py}, <<T:merca:test_kmr_second_class_proofs>>); for
+$\Gamma_1(N)$; for
 instance, the images of KMR's Theorems~7--10 under $q\mapsto-q$ hold on $\Gamma_1(<<pv.240qN>>)$
 with bound $<<pv.240qB>>$, and that of Theorem~5 on $\Gamma_1(<<pv.840qN>>)$, with
 $<<pv.840qC>>$ cusps and bound $<<pv.840qB>>$ (Table~\ref{tab:merca-valence}). These proofs

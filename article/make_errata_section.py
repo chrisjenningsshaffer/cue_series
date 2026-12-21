@@ -1,4 +1,5 @@
-"""Write the article's last section (errata to the author's own papers).
+"""Write the errata to the author's own papers, for the separate document
+article/errata_supplement.tex.
 
 Run from the repository root:
 
@@ -5764,6 +5765,8 @@ def main():
         print(f"computed in {time.perf_counter() - t0:.1f} s")
         return
     tex, n = render(data)
+    # the separate document cannot \ref into the article: use the article's numbers
+    tex = mme.resolve_article_refs(tex, tex)
     OUT.write_text(tex)
     print(f"wrote {OUT.relative_to(ROOT)}")
     print(f"displays put on one line: {n}")

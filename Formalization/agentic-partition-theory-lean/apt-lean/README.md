@@ -1,4 +1,4 @@
-# APT — a Lean 4 formalization of *Agentic Partition Theory – Ego Death* (Jennings-Shaffer & Uncu)
+# APT — a Lean 4 formalization of *Agentic Partition Arithmetic* (Jennings-Shaffer & Uncu)
 
 Lean 4.15, **core only** (no Mathlib). Build with `lake build` (≈ 1 minute from clean).
 Every module is precompiled to native code (`precompileModules := true`), so the

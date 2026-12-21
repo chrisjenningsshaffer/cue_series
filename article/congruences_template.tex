@@ -1,6 +1,5 @@
 %% Template for sections/congruences.tex, filled by make_congruences.py.
-%% Every <<name>> is a value computed by the script; <<T:file:test>> prints the
-%% name of a test and the script checks that the test passed. Do not put numbers
+%% Every <<name>> is a value computed by the script. Do not put numbers
 %% from LOCALIZATION_CONGRUENCES.md here by hand.
 
 For $k\ge1$ let $d_k(n)$ be the number of $k$-elongated plane partition diamonds
@@ -14,17 +13,12 @@ $d_{15}$, $d_{19}$ and $d_{25}$ modulo powers of $5$
 (Theorems~\ref{thm:d15}--\ref{thm:d25}). The arguments follow the localization
 method of Smoot~\cite{Smoot} and of Banerjee and Smoot~\cite{BanerjeeSmoot5,BanerjeeSmoot}.
 
-The proofs are computer-assisted. Each argument is written out below, and every
-computation it uses is carried out in the test named with it, in
-\nolinkurl{tests/test_congruence_d1_mod5.py}, \nolinkurl{tests/test_congruence_d1_mod7.py}
-and \nolinkurl{tests/test_congruence_dk_mod5.py}. The computations rest on
-identities proved by the valence formula (the modular equations and the
-fundamental relations, by \texttt{u\_polynomial} and \texttt{prove\_U\_identity})
-and on exact integer arithmetic. The script
-\texttt{make\_congruences.py} in the \texttt{article} directory reruns these
-tests (<<pytest_count>> tests, all passed) and recomputes every number in this
-section and in Appendix~\ref{app:congruences}, where the longer data are
-collected.
+The proofs are computer-assisted. Each argument is written out below, together
+with the computations it uses. The computations rest on identities proved by the
+valence formula (the modular equations and the fundamental relations) and on exact
+integer arithmetic. Every number in this section and in
+Appendix~\ref{app:congruences}, where the longer data are collected, is recomputed
+by our code (Section~\ref{sec:availability}).
 
 We write $v_p$ for the $p$-adic valuation, $\eta(\tau)=q^{1/24}\qp{q}{q}$ with
 $q=e^{2\pi i\tau}$, and $U_\ell\bigl(\sum a(n)q^n\bigr)=\sum a(\ell n)q^n$. We use
@@ -40,21 +34,15 @@ In particular, for all $n\ge0$,
 
 The progressions for $a\le<<mod5.A>>$ are in Table~\ref{tab:cg-mod5-prog}.
 
-\emph{Literature.} We did not find Theorem~\ref{thm:d1mod5} in Andrews and
-Paule~\cite{AndrewsPauleXIII}, da Silva, Hirschhorn and
-Sellers~\cite{daSilvaHirschhornSellers}, Baruah, Das and
-Talukdar~\cite{BaruahDasTalukdar}, Banerjee and
-Smoot~\cite{BanerjeeSmoot5,BanerjeeSmoot}, Smoot~\cite{Smoot},
-Guadalupe~\cite{Guadalupe}, or Chen, Xu and Yin~\cite{ChenXuYin}. These give only
-congruences with a fixed modulus for $d_1$, such as <<mod5.lit_bdt>>, due to
-Baruah, Das and Talukdar, which is the case $a=2$ here, and <<mod5.lit_g>>, due to
-Guadalupe, on a different progression. Not finding a result is not a claim of
-novelty.
+\emph{Literature.} Congruences with a fixed modulus for $d_1$ are known, such as
+<<mod5.lit_bdt>>, due to Baruah, Das and Talukdar~\cite{BaruahDasTalukdar}, which is
+the case $a=2$ here, and <<mod5.lit_g>>, due to Guadalupe~\cite{Guadalupe}, on a
+different progression.
 
 \emph{Size of the power.} The exact power of $5$ dividing the numerator of
 $L_\alpha$ (defined below) is <<mod5.exact>> for $\alpha=1,\dots,<<mod5.exact_n>>$
-(<<T:mod5:test_conclusion_small_alpha>>); for $\alpha=5$ it is $5^3$, computed
-once, in about 25 minutes, outside the tests. Table~\ref{tab:cg-mod5-prog} gives
+; for $\alpha=5$ it is $5^3$, found in a single separate computation of about
+25 minutes. Table~\ref{tab:cg-mod5-prog} gives
 the least power of $5$ dividing $d_1(n)$ on each progression for $n<<<mod5.N>>$:
 the exponent $\lfloor a/2\rfloor$ is attained for every $a\le<<mod5.A>>$ except
 <<mod5.notsharp>>, where <<mod5.notsharp_extra>> occurs.
@@ -69,7 +57,7 @@ and $0$. Let
 \end{align*}
 The functions $x$ and $z$ are modular functions on $\Gamma_0(10)$ whose only pole is
 a simple pole at the cusp $0$, and $z=1+5x$; $A$ is a modular function on
-$\Gamma_0(50)$ (<<T:mod5:test_setup_identities>>). Since $x=q+O(q^2)$ has integer
+$\Gamma_0(50)$. Since $x=q+O(q^2)$ has integer
 coefficients, $z$ is a unit of $\mathbb Z[[q]]$ congruent to $1$ modulo $5$. The
 operators are $U^{(1)}=U_5$ and $U^{(0)}(f)=U_5(Af)$.
 
@@ -78,7 +66,7 @@ Then $\lambda_1=<<mod5.lam1>>$, $\lambda_{2b}=\lambda_{2b-1}+<<mod5.se>>\cdot5^{
 and $\lambda_{2b+1}=\lambda_{2b}+<<mod5.so>>\cdot5^{2b}$; by induction,
 $12\lambda_a-1$ is $<<mod5.lo>>\cdot5^a$ for odd $a$ and $<<mod5.le>>\cdot5^a$ for
 even $a$, since $<<mod5.lo>>+12\cdot<<mod5.se>>=<<mod5.le>>\cdot5$ and
-$<<mod5.le>>+12\cdot<<mod5.so>>=<<mod5.lo>>\cdot5$ (<<T:mod5:test_step0_lambda>>). Let
+$<<mod5.le>>+12\cdot<<mod5.so>>=<<mod5.lo>>\cdot5$. Let
 \[
   L_{2b-1}=\frac{1}{D_1(q^5)}\sum_{n\ge0}d_1(5^{2b-1}n+\lambda_{2b-1})\,q^{n+1},\qquad
   L_{2b}=\frac{1}{D_1(q)}\sum_{n\ge0}d_1(5^{2b}n+\lambda_{2b})\,q^{n+1}.
@@ -87,29 +75,25 @@ Then $L_1=U^{(0)}(1)$ and $L_{a+1}=U^{(a\bmod2)}(L_a)$, by the index shift of
 Smoot~\cite[Lemma~2.13]{Smoot}: $U_5(f(q^5)g(q))=f(q)U_5(g(q))$ gives
 $U_5(L_{2b-1})=L_{2b}$ and $U_5(AL_{2b})=L_{2b+1}$. Each $L_a$ is a modular
 function on $\Gamma_0(10)$, and the prefactors $1/D_1$ are units of $\mathbb Z[[q]]$.
-This is checked against the values of $d_1$ for $a\le3$ in
-<<T:mod5:test_step0_L_alpha_matches_d1>>.
+This is checked against the values of $d_1$ for $a\le3$.
 
 The modular equation
 \[
   x^5+\sum_{j=0}^{4}a_j(x(5\tau))\,x^j=0,
 \]
-with the coefficients below, is proved by the valence formula
-(<<T:mod5:test_setup_identities>>):
+with the coefficients below, is proved by the valence formula:
 \begin{align*}
 <<mod5.aj>>
 \end{align*}
 So are the ten fundamental relations $U^{(1)}(x^j)$ and $z^2U^{(0)}(x^j)$ in
 $\mathbb Z[x]$, $0\le j\le4$, listed in Appendix~\ref{app:cg-mod5}. Each is
-computed by \texttt{fundamental\_relation} with \texttt{u\_polynomial}, after
-\texttt{u\_operator\_order\_bound} has shown that $U_5$ of the eta quotient in
-question has no pole at the cusps of $\Gamma_0(10)$ other than $0$: the order of
+computed after checking that $U_5$ of the eta quotient in question has no pole at the cusps of $\Gamma_0(10)$ other than $0$: the order of
 $U_5$ of an eta quotient on $\Gamma_0(50)$ at a cusp of $\Gamma_0(10)$ is bounded
 below by its orders at the cusps above it.
 
 Substituting $x=(z-1)/5$ turns the modular equation into
 $\sum_{k=0}^{5}B_k(z(5\tau))\,z^k=0$ with $B_5=1$ and
-$B_0=<<mod5.B0>>$ (<<T:mod5:test_setup_z_equation>>). Writing $B_k(z)$ for its
+$B_0=<<mod5.B0>>$. Writing $B_k(z)$ for its
 value at $z=1+5x$, as a polynomial in $x$, let
 $w(k)=B_k(z)(1+5x)^{5(k-1)}\in\mathbb Z[x]$ for $1\le k\le5$. For $n\ge6$, since
 $z^{-n}=z(5\tau)^{-5}\sum_{k=1}^{5}B_k(z(5\tau))\,z^{k-n}$,
@@ -144,13 +128,11 @@ $P_{m,n}\in\mathbb Z[x]$, that it has no terms below $x^{r_i(m)}$, and that its
 coefficient of $x^r$ has $v_5\ge\pi_i(m,r)$.
 
 \emph{Base cases}, $0\le m\le4$ and $1\le n\le5$: these are computed exactly from
-the fundamental relations (<<T:mod5:test_step1_base_cases>>;
-Table~\ref{tab:cg-mod5-base}).
+the fundamental relations (Table~\ref{tab:cg-mod5-base}).
 
 \emph{Induction on $m$}, for $1\le n\le5$, by $(R_m)$:
 $P_{m,n}=-\sum_ja_j(x)P_{m-5+j,n}$. Each $a_j$ has $a_j(0)=0$, and its coefficient of
-$x^l$ has $v_5\ge\lfloor(5l+j)/6\rfloor$
-(<<T:mod5:test_step1_modular_equation_valuations>>). Since
+$x^l$ has $v_5\ge\lfloor(5l+j)/6\rfloor$. Since
 $r_i(m-5+j)+1\ge r_i(m)$, the lowest term is right. With $A=5r-m+\varepsilon$, where
 $\varepsilon=<<mod5.pi1>>$ for $i=1$ and $\varepsilon=<<mod5.pi0>>$ for $i=0$, the
 bound for $x^{r-l}$ in $P_{m-5+j,n}$ is $\max(0,\lfloor(A-5l+5-j)/6\rfloor)$, and
@@ -160,14 +142,12 @@ at $0$ only helps, and for $i=1$ the bound for $m'=0$ is larger than the general
 formula, which is what the step uses.
 
 \emph{Induction on $n$}, for all $m$, by $(R_n)$: $P_{m,n}=\sum_{k=1}^{5}w(k)P_{m,n-k}$
-for $n\ge6$. Each coefficient of $x^l$ in $w(k)$ has $v_5\ge\lfloor(5l+5)/6\rfloor$
-(<<T:mod5:test_step1_z_equation_valuations>>), and
+for $n\ge6$. Each coefficient of $x^l$ in $w(k)$ has $v_5\ge\lfloor(5l+5)/6\rfloor$, and
 $\pi_i(m,r)-\pi_i(m,r-l)\le\lfloor(5l+5)/6\rfloor$. The base cases $n\le5$ come
 from the induction on $m$.
 \end{proof}
 
-The bound is also checked away from the base cases, for instance at $(m,n)=(20,15)$, in
-<<T:mod5:test_step1_spot_checks>>.
+The bound is also checked away from the base cases, for instance at $(m,n)=(20,15)$.
 
 \subsubsection{The spaces and the induction}
 
@@ -199,7 +179,7 @@ which is $\theta_0(r)+1$ for $r\ge2$; at $r=1$ it is $0$. Second inequality,
 $m\ge3$: the left side is at least $\lfloor(5r+4m-25)/6\rfloor\ge\lfloor(5r-13)/6\rfloor$
 and at least $0$, so it is at least $\theta_1(r)$; for $m\le2$, $\theta_0(m)=0$ and
 $\pi_0(m,r)\ge\max(0,\lfloor(5r-13)/6\rfloor)$. Both inequalities are also checked
-on a range in <<T:mod5:test_step2_inequalities>>.
+by computer on a range.
 \end{proof}
 
 \begin{lemma}\label{lem:mod5-C}
@@ -215,9 +195,8 @@ So $c_i(m,n,r)\bmod25$ depends only on $n\bmod 25$.
 The polynomials $w(1),\dots,w(4)$ are $0$ modulo $5$, and $w(5)\equiv1\pmod5$.
 Modulo $25$ every coefficient of $x^l$, $l\ge1$, of each $w(k)$ vanishes, and the
 constant terms are $<<mod5.w0>>$, the coefficients of $1-(1-X)^5$
-(<<T:mod5:test_step3_recurrences_mod_5_and_25>>; Table~\ref{tab:cg-mod5-w}). The
-companion matrix of the recurrence has order $<<mod5.period>>$ modulo $25$
-(<<T:mod5:test_step3_period_25>>).
+(Table~\ref{tab:cg-mod5-w}). The
+companion matrix of the recurrence has order $<<mod5.period>>$ modulo $25$.
 \end{proof}
 
 \begin{proposition}[The $U^{(1)}$ step]\label{prop:mod5-D}
@@ -230,8 +209,8 @@ By Theorem~\ref{thm:mod5-A}, the coefficient of $x^r$ in $z^{5n}U^{(1)}(f)$ is
 $\sum_ms(m)h_1(m,n,r)5^{\theta_1(m)+\pi_1(m,r)}$, and $r\ge r_1(m)\ge1$. By
 Lemma~\ref{lem:mod5-B} every term is divisible by $5^{\theta_0(r)+1}$, except for
 $r=1$ and $m\le3$, where the terms sum to $\sum_{m\le3}s(m)c_1(m,n,1)$. Now
-$c_1(m,2,1)=<<mod5.devcoef>>$ for $m=1,2,3$, all $\equiv<<mod5.devres>>\pmod5$
-(<<T:mod5:test_step3_deviant_coefficients>>), so by Lemma~\ref{lem:mod5-C},
+$c_1(m,2,1)=<<mod5.devcoef>>$ for $m=1,2,3$, all $\equiv<<mod5.devres>>\pmod5$,
+so by Lemma~\ref{lem:mod5-C},
 $c_1(m,n,1)\equiv<<mod5.devres>>\pmod5$ for $n\equiv2\pmod5$, and the sum is
 $\Omega(f)\equiv0\pmod5$.
 \end{proof}
@@ -263,8 +242,8 @@ $m\le5r\le15$ occurs. So $\Omega(f')\bmod5$ is a linear form in
 $s(1),\dots,s(15)$ whose coefficients depend only on $c_1(m,n,r)\bmod25$ ($m\le15$,
 $r\le3$) and on $c_0(r,5n,w)\bmod5$ ($r,w\le3$); by Lemma~\ref{lem:mod5-C} these
 depend only on $n\bmod25$. For each of $n=<<mod5.reps>>$,
-<<T:mod5:test_step4_kernel_is_stable>> computes this form on the kernel of
-$\Omega$, parametrized by $s(1)=5u-s(2)-s(3)$, and finds every coefficient $0$
+we compute this form on the kernel of
+$\Omega$, parametrized by $s(1)=5u-s(2)-s(3)$, and find every coefficient $0$
 modulo $5$ (Table~\ref{tab:cg-mod5-F}).
 \end{proof}
 
@@ -273,7 +252,7 @@ By the fundamental relation for $U^{(0)}(1)$,
 \[
   L_1=U^{(0)}(1)=z^{-2}\bigl(<<mod5.L1>>\bigr)\in V^{(1)}_2,
 \]
-and $\Omega(L_1)=<<mod5.omegaL1>>\equiv0\pmod5$ (<<T:mod5:test_step4_base_case>>). Let
+and $\Omega(L_1)=<<mod5.omegaL1>>\equiv0\pmod5$. Let
 $\psi(1)=2$, $\psi(2b)=5\psi(2b-1)$ and $\psi(2b+1)=5\psi(2b)+2$, so that
 $\psi(a)=\lfloor5^{a+1}/12\rfloor$ and $\psi(2b-1)\equiv2\pmod5$. By induction with
 Propositions~\ref{prop:mod5-D}, \ref{prop:mod5-E} and~\ref{prop:mod5-F},
@@ -282,8 +261,8 @@ Propositions~\ref{prop:mod5-D}, \ref{prop:mod5-E} and~\ref{prop:mod5-F},
 \]
 So $L_a=5^{\lfloor a/2\rfloor}z^{-\psi(a)}P_a(x)$ with $P_a\in\mathbb Z[x]$. Since $z$
 and the prefactor of $L_a$ are units of $\mathbb Z[[q]]$,
-$d_1(5^an+\lambda_a)\equiv0\pmod{5^{\lfloor a/2\rfloor}}$ for all $n\ge0$. The test
-<<T:mod5:test_conclusion_small_alpha>> follows the induction directly for $a\le4$.
+$d_1(5^an+\lambda_a)\equiv0\pmod{5^{\lfloor a/2\rfloor}}$ for all $n\ge0$. The induction has
+also been followed directly, by computer, for $a\le4$.
 \end{proof}
 
 \subsection{\texorpdfstring{$d_1$ modulo powers of $7$}{d\_1 modulo powers of 7}}\label{sub:d1mod7}
@@ -296,53 +275,47 @@ In particular, for all $n\ge0$,
 
 The progressions for $a\le<<mod7.A>>$ are in Table~\ref{tab:cg-mod7-prog}.
 
-\emph{Literature.} We did not find Theorem~\ref{thm:d1mod7} in the sources listed
-for Theorem~\ref{thm:d1mod5}, nor in Smoot's conjectural classification of
-congruence families~\cite{SmootClassification}, which mentions the elongated
-partition diamonds only in general. Baruah, Das and Talukdar~\cite{BaruahDasTalukdar}
+\emph{Literature.} Baruah, Das and Talukdar~\cite{BaruahDasTalukdar}
 give $d_1(49n+j)\equiv0\pmod7$ for $j\in\{<<mod7.bdt>>\}$; $j=<<mod7.lam2>>$ is the
 case $a=2$ here.
 
 \emph{Size of the power.} The exact power of $7$ dividing the numerator of
-$L_\alpha$ is <<mod7.exact>> for $\alpha=1,\dots,<<mod7.exact_n>>$
-(<<T:mod7:test_conclusion_small_alpha>>), and the least power of $7$ dividing
+$L_\alpha$ is <<mod7.exact>> for $\alpha=1,\dots,<<mod7.exact_n>>$, and the least power of $7$ dividing
 $d_1(n)$ on each progression, for $n<<<mod7.N>>$, is <<mod7.sharp>>
 (Table~\ref{tab:cg-mod7-prog}).
 
 \subsubsection{Setup}
 
 The curve is $X_0(14)$, of genus $1$, with four cusps. As in Banerjee and Smoot's
-proof for $d_2$~\cite{BanerjeeSmoot}, reproduced in
-\nolinkurl{tests/test_localization_genus1.py}, let
+proof for $d_2$~\cite{BanerjeeSmoot}, whose computations we have reproduced,
+let
 \[
   z=<<mod7.z_eta>>,\quad x=\frac{z-1}{7},\qquad y_0=<<mod7.y0_eta>>,\quad y=\frac{y_0-1}{<<mod7.y0q>>},
 \]
 so that the functions with a pole only at the cusp $0$ are
 $\mathbb Q[x]+y\,\mathbb Q[x]$, and $x,y\in q\mathbb Z[[q]]$. The modular equation
 $x^{14}+\sum_{j=0}^{13}a_j(x(7\tau))\,x^j=0$ is theirs~\cite[Appendix]{BanerjeeSmoot},
-proved again in that test file. The only new ingredient is
+and we have proved it again. The only new ingredient is
 \[
   A_1=<<mod7.A_eta>>=q^{<<mod7.A_ord>>}\,\frac{D_1(q)}{D_1(q^{49})},
 \]
-a modular function on $\Gamma_0(98)$ (<<T:mod7:test_setup_A1>>). The operators are
+a modular function on $\Gamma_0(98)$. The operators are
 $U^{(1)}=U_7$ and $U^{(0)}(f)=U_7(A_1f)$. With $\lambda_1=<<mod7.lam1>>$,
 $\lambda_{2b}=\lambda_{2b-1}+<<mod7.se>>\cdot7^{2b-1}$ and
 $\lambda_{2b+1}=\lambda_{2b}+<<mod7.so>>\cdot7^{2b}$, one has
 $12\lambda_a-1=<<mod7.lo>>\cdot7^a$ for odd $a$ and $<<mod7.le>>\cdot7^a$ for even
-$a$ (<<T:mod7:test_step0_lambda>>), so $12\lambda_a\equiv1\pmod{7^a}$ and
+$a$, so $12\lambda_a\equiv1\pmod{7^a}$ and
 $0<\lambda_a<7^a$. Let
 \[
   L_{2b-1}=\frac{1}{D_1(q^7)}\sum_{n\ge0}d_1(7^{2b-1}n+\lambda_{2b-1})\,q^{n+1},\qquad
   L_{2b}=\frac{1}{D_1(q)}\sum_{n\ge0}d_1(7^{2b}n+\lambda_{2b})\,q^{n+1}.
 \]
 The same index shift as before gives $L_1=U^{(0)}(1)$ and
-$L_{a+1}=U^{(a\bmod2)}(L_a)$, checked against $d_1$ for $a\le3$ in
-<<T:mod7:test_step0_L_alpha_matches_d1>>.
+$L_{a+1}=U^{(a\bmod2)}(L_a)$, checked against $d_1$ for $a\le3$.
 
 The <<mod7.nrel>> fundamental relations $U^{(i)}(y^bx^j)$, $0\le j\le13$,
 $b\in\{0,1\}$, are found and proved by the valence formula; the
-<<mod7.nrel_half>> for $U^{(1)}$ are Banerjee and Smoot's, and the
-<<mod7.nrel_half>> for $U^{(0)}$ are new. Their denominators are $z^{<<mod7.kappa1>>}$
+<<mod7.nrel_half>> for $U^{(1)}$ are Banerjee and Smoot's. Their denominators are $z^{<<mod7.kappa1>>}$
 for $U^{(1)}$ and $z^{<<mod7.kappa0>>}$ for $U^{(0)}$
 (Table~\ref{tab:cg-mod7-rel}). Substituting $x=(z-1)/7$ gives
 $\sum_{k=0}^{14}B_k(z(7\tau))\,z^k=0$ with $B_{14}=1$ and $B_0=<<mod7.B0>>$, and
@@ -372,14 +345,14 @@ are integers, vanish for $r<1-g$, and have $v_7\ge\pi^{(i)}_{bg}(m,r)$.
 \begin{proof}
 As for Theorem~\ref{thm:mod5-A}.
 
-\emph{Base cases}, $m\le13$, $n\le14$, all blocks (<<T:mod7:test_step1_base_cases>>;
-Table~\ref{tab:cg-mod7-base}). They include the auxiliary case $b=0$, $m=0$, which
+\emph{Base cases}, $m\le13$, $n\le14$, all blocks
+(Table~\ref{tab:cg-mod7-base}). They include the auxiliary case $b=0$, $m=0$, which
 $(R_m)$ uses as an input. Its bounds hold, except that $U_7(1/z^n)$ has a constant
 term (the coefficient of $x^0$, not of $yx^0$), which is only an integer; in $(R_m)$
 it occurs only multiplied by $a_0$, and $a_0(0)=0$.
 
 \emph{Induction on $m$}, by $(R_m)$. Each coefficient of $x^l$ in $a_j$ has
-$v_7\ge\lfloor(7l+j-6)/9\rfloor$ (<<T:mod7:test_step1_modular_equation_valuations>>),
+$v_7\ge\lfloor(7l+j-6)/9\rfloor$,
 which is exactly what $\lfloor A/9\rfloor-\lfloor(A-t)/9\rfloor\le\lfloor(t+8)/9\rfloor$
 with $t=7l-14+j$ needs when the inputs $m'=m-14+j$ have bounds of the form
 $\max(0,\lfloor(7r-m'+\varepsilon)/9\rfloor)$. This is so for all inputs when $m\ge18$,
@@ -387,8 +360,8 @@ since then $m'\ge4$. For $m=14,\dots,17$ some inputs have $m'\le3$, where Banerj
 Smoot's $\pi^{(1)}$ are not of that form, and for $b=1$, $m'=0$ two of them are one
 smaller than that form gives: <<mod7.special>>, and these are attained. There the
 floor bound on $a_0$ is not enough, but its actual valuations are:
-<<mod7.a0v>>. The test <<T:mod7:test_step1_m_induction_small_inputs>> checks the
-step for $m=14,\dots,17$ with the actual valuations of all $a_j$; with the floor
+<<mod7.a0v>>. We check the
+step for $m=14,\dots,17$ by computer, with the actual valuations of all $a_j$; with the floor
 bound alone it fails exactly at those two inputs, through the coefficients of
 <<mod7.failcoef>> in $a_0$. Both sides are floor-linear in $r$ with slope $7/9$ for
 $r-l\ge12$, so $r<60$ covers all $r$.
@@ -396,11 +369,10 @@ $r-l\ge12$, so $r<60$ covers all $r$.
 \emph{Induction on $n$}, by $(R_n)$. The constant terms of $w(k)$ are units for
 $k\in\{<<mod7.unitk>>\}$ (they are <<mod7.unitw>>) and divisible by $7$ for the
 other $k$, and every coefficient of $x^l$, $l\ge1$, has $v_7\ge\lfloor(7l+17)/9\rfloor$
-(<<T:mod7:test_step1_z_equation_valuations>>; Table~\ref{tab:cg-mod7-w}). For each
+(Table~\ref{tab:cg-mod7-w}). For each
 $\pi$, $\pi(m,r)-\pi(m,r-l)$ is at most $\lfloor(7l+17)/9\rfloor$ for $l\ge1$ and at
 most $0$ for $l=0$: for the forms $\max(0,\lfloor(7r+M)/9\rfloor)$ by the same floor
-estimate, and for the exceptional $m$ directly
-(<<T:mod7:test_step1_pi_differences>>).
+estimate, and for the exceptional $m$ directly.
 \end{proof}
 
 \subsubsection{The spaces and the induction}
@@ -431,7 +403,7 @@ $<<mod7.bsc>>$, and the target constant $C'\le<<mod7.Cmax>>$. They give a defici
 of at least $\lfloor(6m-54)/9\rfloor-1\ge0$; a clamped $\theta'(r)=0$ is covered by
 $\theta(m)\ge1$. For $m<30$, every term is, for $r\ge12$, of the form
 $\lfloor(7r+\mathrm{const})/9\rfloor$, so the deficit is periodic in $r$ with period
-$9$, and <<T:mod7:test_step2_inequalities>> checks all $r<45$.
+$9$, and we check all $r<45$ by computer.
 \end{proof}
 
 \begin{lemma}\label{lem:mod7-C}
@@ -443,8 +415,7 @@ $n\bmod<<mod7.period>>$.
 
 \begin{proof}
 Every coefficient of $x^l$, $l\ge1$, of each $w(k)$ is divisible by $49$, and the
-companion matrix of the recurrence has order $<<mod7.period>>$ modulo $49$
-(<<T:mod7:test_step3_scalar_recurrence>>).
+companion matrix of the recurrence has order $<<mod7.period>>$ modulo $49$.
 \end{proof}
 
 \begin{proposition}\label{prop:mod7-D}
@@ -456,7 +427,7 @@ $U^{(1)}(f)/7\in V^{(0)}_{7n}$.
 By Lemma~\ref{lem:mod7-B}, only the coefficient of $x^1$ is in question. It is
 $\sum s_b(m)c^{(1)}_{b0}(m,n,1)$ over the five deviant $(b,m)$, and these
 coefficients are $<<mod7.devcoef>>$ modulo $7$ for every $n\equiv2\pmod 7$
-(<<T:mod7:test_step4_deviant_coefficients>>, using Lemma~\ref{lem:mod7-C}), the
+(using Lemma~\ref{lem:mod7-C}), the
 coefficients of $\Omega$.
 \end{proof}
 
@@ -483,7 +454,7 @@ So $\Omega(f')\bmod7$ is a linear form in those <<mod7.nsmall>> coordinates,
 determined by $c^{(1)}$ modulo $49$ and $c^{(0)}(\cdot,7n,\cdot)$ modulo $7$, which
 by Lemma~\ref{lem:mod7-C} depend only on $n\bmod<<mod7.period>>$. For each of the
 <<mod7.nreps>> values $n\equiv2\pmod7$ below <<mod7.period>>,
-<<T:mod7:test_step4_kernel_is_stable>> finds every coefficient of the form on the
+we find every coefficient of the form on the
 kernel of $\Omega$, $s_0(1)=<<mod7.kernel>>$, to be $0$ modulo $7$.
 \end{proof}
 
@@ -493,7 +464,7 @@ We have
   L_1=U^{(0)}(1)&=z^{-2}\bigl((<<mod7.L1a>>)\\
   &\qquad+y\,(<<mod7.L1b>>)\bigr)\in V^{(1)}_2,
 \end{align*}
-with $\Omega(L_1)=<<mod7.omegaL1>>$ (<<T:mod7:test_step4_base_case>>). Let
+with $\Omega(L_1)=<<mod7.omegaL1>>$. Let
 $\psi(1)=2$, $\psi(2b)=7\psi(2b-1)$ and $\psi(2b+1)=7\psi(2b)+2$, so that
 $\psi(a)=\lfloor7^{a+1}/24\rfloor$ and $\psi(2b-1)\equiv2\pmod7$.
 Propositions~\ref{prop:mod7-D}, \ref{prop:mod7-E} and~\ref{prop:mod7-F} give by
@@ -502,7 +473,7 @@ induction
   L_{2b-1}/7^{b-1}\in V^{(1)}_{\psi(2b-1)}\ \text{with}\ \Omega=0,\qquad L_{2b}/7^{b}\in V^{(0)}_{\psi(2b)},
 \]
 and, since $z$ and the prefactors are units of $\mathbb Z[[q]]$, the theorem. The
-test <<T:mod7:test_conclusion_small_alpha>> follows the induction for $a\le3$.
+induction has also been followed by computer for $a\le3$.
 \end{proof}
 
 Unlike Banerjee and Smoot's proof for $d_2$, no non-integral ``anomalous'' term
@@ -522,8 +493,7 @@ $a$, and that of Theorem~\ref{thm:d25} at even $a$.
 
 \emph{Status.} The proofs are computer-assisted, with the same standard and trust
 base as Theorem~\ref{thm:d1mod5}: the valence-formula proofs of
-\texttt{u\_polynomial} and \texttt{prove\_U\_identity} (the modular equation and the
-fundamental relations), and exact integer arithmetic for everything else. The
+the modular equation and the fundamental relations, and exact integer arithmetic for everything else. The
 conditions and the constants below were found by computer search.
 
 \emph{Literature.} The first cases are published.
@@ -539,23 +509,17 @@ Guadalupe~\cite[Thms.~1.2, 1.4 and 1.5]{Guadalupe}; these are $a=2$ of
 Theorem~\ref{thm:d25} and $a=3$ of Theorems~\ref{thm:d19} and~\ref{thm:d15}, and
 they give $a=3$, $4$, $4$ respectively by restriction.
 
-We did not find the infinite families in the literature, nor the first cases beyond
-these: <<dk.lit_new>>. Sources searched: those listed for
-Theorem~\ref{thm:d1mod5}, and Smoot's classification~\cite{SmootClassification}.
-Banerjee and Smoot's family~\cite{BanerjeeSmoot5} is for $d_5$
-($4n\equiv1\pmod{5^a}$); the lifting theorem of Baruah, Das and
-Talukdar~\cite[Thm.~5.1]{BaruahDasTalukdar} does not give these families; Guadalupe
-\cite[\S7]{Guadalupe} suggests the localization method for lifting such
-congruences but does not carry it out. Not finding a result is not a claim of
-novelty.
+The first cases beyond these are <<dk.lit_new>>. Banerjee and
+Smoot~\cite{BanerjeeSmoot5} prove an infinite family for $d_5$
+($4n\equiv1\pmod{5^a}$), and Guadalupe~\cite[\S7]{Guadalupe} suggests the
+localization method for lifting such congruences.
 
 \emph{Size of the power.} For $n<<<dk.N>>$, the least power of $5$ dividing $d_k(n)$
 on each progression is exactly $5^{e(a)}$ for every $a\le<<dk.A>>$ and each of the
-three $k$ (<<T:dk:test_congruences_numerically>>; Table~\ref{tab:cg-dk-prog}), so the
+three $k$ (Table~\ref{tab:cg-dk-prog}), so the
 exponents are sharp there; unlike $d_1$ at $a=5$, no extra power occurs. The exact
 power of $5$ dividing the numerator of $L_a$ (defined below) is $5^{e(a)}$ for
-$a\le2$ (<<T:dk:test_base_case>>, <<T:dk:test_conclusion_L2>>); it was also computed
-once, outside the tests, to be $5^{e(a)}$ for $a\le5$ ($d_{15}$ and $d_{19}$) and
+$a\le2$; it was also found, in a single separate computation, to be $5^{e(a)}$ for $a\le5$ ($d_{15}$ and $d_{19}$) and
 $a\le4$ ($d_{25}$).
 
 \subsubsection{What is shared with the proof for \texorpdfstring{$d_1$}{d\_1}}
@@ -581,7 +545,7 @@ row-span check, which holds for every $n$, not only on a class of $n$
 \end{enumerate}
 For $k=1$ all of the following specializes to the proof of
 Theorem~\ref{thm:d1mod5} ($\kappa_0=<<mod5.kappa0>>$, $\varepsilon_0=<<mod5.pi0>>$,
-$\Phi_1=\{\Omega\}$, $\Phi_0$ empty), and the tests run $d_1$ through the same checks
+$\Phi_1=\{\Omega\}$, $\Phi_0$ empty), and we run $d_1$ through the same checks
 as a control.
 
 \subsubsection{Setup and the link with \texorpdfstring{$d_k$}{d\_k}}\label{sub:dk-setup}
@@ -590,13 +554,13 @@ Let
 \[
   A_k=\frac{\eta(2\tau)^k\,\eta(25\tau)^{3k+1}}{\eta(\tau)^{3k+1}\,\eta(50\tau)^k}=q^{k+1}\,\frac{D_k(q)}{D_k(q^{25})},
 \]
-a modular function on $\Gamma_0(50)$ with trivial character (<<T:dk:test_setup_A_k>>).
+a modular function on $\Gamma_0(50)$ with trivial character.
 The operators are $U^{(1)}=U_5$ and $U^{(0)}(f)=U_5(A_kf)$. The five fundamental
 relations $z^{k+1}U^{(0)}(x^j)=T_j(x)\in\mathbb Z[x]$, $0\le j\le4$, are proved by
-\texttt{u\_polynomial}: $U_5(A_kx^jz(5\tau)^{k+1})$ has order at least $0$ at every
-cusp of $\Gamma_0(10)$ other than $0$ (\texttt{fundamental\_relation\_0}). $T_j$ has
+the valence formula: $U_5(A_kx^jz(5\tau)^{k+1})$ has order at least $0$ at every
+cusp of $\Gamma_0(10)$ other than $0$. $T_j$ has
 degree $6k+3+5j$ and lowest term $x^{\lceil(j+k+1)/5\rceil}$
-(<<T:dk:test_setup_fundamental_relations>>; Table~\ref{tab:cg-dk-rel}). They are too
+(Table~\ref{tab:cg-dk-rel}). They are too
 long to print; $T_0$ begins <<dk.T0>>, whose leading coefficients are <<dk.T0n>>.
 
 With $s_a=(k+1)(25^{b+1}-1)/24$, $b=\lfloor(a-1)/2\rfloor$ (so $s_1=s_2=k+1$ and
@@ -613,8 +577,8 @@ since $s_{2b}=s_{2b-1}$; and
 \]
 Since $-24s_a=(k+1)-(k+1)5^{2b+2}$ and $2b+2\ge a$, the numbers $5^aN-s_a$ are exactly
 the $n$ with $24n\equiv k+1\pmod{5^a}$, and the residue in
-Table~\ref{tab:cg-dk-prog} is $-s_a\bmod5^a$ (<<T:dk:test_step0_s_a>>; checked
-against the values of $d_k$ for $a\le2$ in <<T:dk:test_step0_L_alpha_matches_dk>>).
+Table~\ref{tab:cg-dk-prog} is $-s_a\bmod5^a$ (checked
+against the values of $d_k$ for $a\le2$).
 The prefactors are units of $\mathbb Z[[q]]$.
 
 \subsubsection{The action of \texorpdfstring{$U^{(0)}$}{U(0)}}\label{sub:dk-A}
@@ -639,9 +603,9 @@ $\varepsilon=-(6k+4)$. They use only $(R_m)$, $(R_n)$, $a_j(0)=0$, the valuation
 the $a_j$ and the $w(k)$, the inequality $r_0(m-5+j)+1\ge r_0(m)$, and two floor
 inequalities that hold for every $\varepsilon$. Only the base cases $0\le m\le4$,
 $1\le n\le5$ change; they are computed exactly
-(<<T:dk:test_theoremA_base_cases>>; Table~\ref{tab:cg-dk-A}), and for each $k$ the
+(Table~\ref{tab:cg-dk-A}), and for each $k$ the
 largest $\varepsilon$ they allow is $-(6k+4)$, so this is the best possible constant
-of this form. The test <<T:dk:test_theoremA_spot_checks>> checks the bound away from
+of this form. The bound is also checked by computer away from
 the base cases.
 \end{proof}
 
@@ -683,7 +647,7 @@ So $\delta_i\ge0$ for $m\ge m_{\mathrm{hi}}$, where $m_{\mathrm{hi}}$ is
 <<dk.mhi>> (steps $U^{(1)}$ and $U^{(0)}$). For each $m<m_{\mathrm{hi}}$, once
 $5r\ge m-\varepsilon$ and $5r\ge-C_j$ no clamp is active and
 $\delta_i(m,r+6)=\delta_i(m,r)$, so the $r$ below that point and one period after it
-decide everything; <<T:dk:test_deviant_lemma>> lists them.
+decide everything, and a finite computation lists the deviants.
 \end{proof}
 
 So $5E_i$ is integral everywhere, and $E_i$ is integral except at the deviants. In a
@@ -701,26 +665,24 @@ For $d_{25}$, $\Phi_0$ is empty and $\Phi_1$ consists of
   \rho_r=<<dk.rho>>,\qquad 1\le r\le7,
 \]
 where the terms with $m\le0$ or $m\ge<<dk.rho_top>>$ are dropped (so
-$\rho_1=<<dk.rho1>>$ and $\rho_7=<<dk.rho7>>$); the test lists the seven forms in
-echelon form (Table~\ref{tab:cg-dk-forms}). Let
+$\rho_1=<<dk.rho1>>$ and $\rho_7=<<dk.rho7>>$); Table~\ref{tab:cg-dk-forms} lists the seven forms in
+echelon form. Let
 \[
   \Lambda^{(i)}_n=\{f\in V^{(i)}_n : \varphi(f)\equiv0\pmod5\ \text{for every}\ \varphi\in\Phi_i\}.
 \]
-The forms are not a choice (<<T:dk:test_conditions_are_forced>>). For $d_{15}$ and
+The forms are not a choice. For $d_{15}$ and
 $d_{19}$, the <<dk.nrows15>> (<<dk.nrows19>>) deviant rows of the $U^{(0)}$ step,
 read modulo $5$ as forms in $t$, are multiples of $\Phi_0$, <<dk.zero15>>
 (<<dk.zero19>>) of them zero; so $\Phi_0$ is exactly what the integrality of
 $U^{(0)}(g)/5$ requires. Pulling $\Phi_0$ back through $U^{(1)}$ gives
 <<dk.pull15>> ($d_{15}$) or <<dk.pull19>> ($d_{19}$), the same at every $n$. Pulling
 $\Phi_1$ back through $U^{(0)}$ gives nothing new. For $d_{25}$, the seven deviant
-rows of the $U^{(1)}$ step are $\rho_1,\dots,\rho_7$ modulo $5$, at every $n$
-(<<T:dk:test_d25_conditions_closed_form>>), and the $U^{(0)}$ step pulls back
+rows of the $U^{(1)}$ step are $\rho_1,\dots,\rho_7$ modulo $5$, at every $n$, and the $U^{(0)}$ step pulls back
 nothing. For $d_1$, the same procedure gives $\Omega$ on $V^{(1)}$ and nothing on
 $V^{(0)}$.
 
 A condition on one space only, as for $d_1$, does not work for $d_{15}$ and
-$d_{19}$: without $\Phi_1$ the $U^{(1)}$ step fails to preserve $\Phi_0$
-(<<T:dk:test_negative_controls>>).
+$d_{19}$: without $\Phi_1$ the $U^{(1)}$ step fails to preserve $\Phi_0$.
 
 \subsubsection{Periodicity in \texorpdfstring{$n$}{n}}\label{sub:dk-period}
 
@@ -740,8 +702,7 @@ $x^{m-5}$). In $\mathbb Z[[q]]=\mathbb Z[[x]]$, $z^{-n}=(1+5x)^{-n}\equiv1-5nx$ 
 $z^{5n}\equiv1$ modulo $25$. $U^{(i)}$ maps $\mathbb Z[[q]]$ to itself ($A_k$ is in
 $\mathbb Z[[q]]$) and is $\mathbb Z$-linear, so it maps $25\mathbb Z[[q]]$ into
 itself, and $z^{\kappa_i}U^{(i)}(x^mz^{-n})\equiv T_m-5nT_{m+1}\pmod{25}$. Multiplying
-by $z^{5n}\equiv1\pmod{25}$ gives the claim (<<T:dk:test_period_identity>>,
-<<T:dk:test_period_on_the_data_used>>).
+by $z^{5n}\equiv1\pmod{25}$ gives the claim.
 \end{proof}
 
 This is sharper than Lemma~\ref{lem:mod5-C} (period $5$, not $25$, modulo $25$) and
@@ -790,7 +751,7 @@ $\psi_\varphi\equiv0\pmod5$ (test on $5e_m$) and $\psi_\varphi/5\bmod5$ is in th
 span.
 
 \emph{Finitely many entries.} Rows: only $r$ in $R_i$ and in the supports of $\Phi_j$
-occur, and on all of them $\theta_j(r)=0$ (<<T:dk:test_rows_and_columns>>), so
+occur, and on all of them $\theta_j(r)=0$, so
 $5E_i(m,r)=5^{1+\theta_i(m)-g_i}c_i(m,n,r)$, with exponent at least $0$. Columns: if
 $\theta_i(m)-g_i\ge1$, then $5E_i(m,r)\equiv0\pmod{25}$ on these rows, and column $m$
 affects neither (I) nor (II). This holds for $m>M_i$, with $M_i$ as in
@@ -800,15 +761,14 @@ modulo $5$, which by Lemma~\ref{lem:dk-C} depend only on $n\bmod5$.
 
 So Propositions~\ref{prop:dk-D}, \ref{prop:dk-E} and~\ref{prop:dk-F} for all $n\ge1$
 amount to $\mathbb F_5$ rank conditions on the matrices $(5E_i(m,r)\bmod25)$,
-$m\le M_i$, at $n=1,\dots,5$. The test <<T:dk:test_propositions_DEF>> computes these
-matrices exactly and finds that all the conditions hold
+$m\le M_i$, at $n=1,\dots,5$. We compute these
+matrices exactly and find that all the conditions hold
 (Table~\ref{tab:cg-dk-DEF}).
 \end{proof}
 
-Two further checks are not part of the proof. The test <<T:dk:test_basis_images>>
-applies $U^{(1)}$ and $U^{(0)}$ to a basis of $\Lambda^{(i)}$ on $m\le40$ at $n=1$
-and $5$, and checks every row of each image. The test
-<<T:dk:test_negative_controls>> confirms that the check fails without $\Phi_0$ (at
+Two further checks are not part of the proof. We apply $U^{(1)}$ and
+$U^{(0)}$ to a basis of $\Lambda^{(i)}$ on $m\le40$ at $n=1$ and $5$, and check
+every row of each image. We also confirm that the check fails without $\Phi_0$ (at
 the $U^{(0)}$ step for $d_{15}$ and $d_{19}$), without $\Phi_1$ (at the $U^{(1)}$
 step), and with one coefficient of $\Phi_1$ changed.
 
@@ -816,8 +776,7 @@ step), and with one coefficient of $\Phi_1$ changed.
 
 $L_1=U^{(0)}(1)=z^{-(k+1)}T_0(x)$, so $L_1/5^{e(1)}$ is in $\Lambda^{(1)}_{k+1}$: its
 coordinates $[x^m]T_0/5^{e(1)+\theta_1(m)}$ are integers for every $m$ ($T_0$ has
-degree <<dk.degT0>>), they satisfy $\Phi_1$, and $5^{e(1)}$ is the exact power
-(<<T:dk:test_base_case>>). Let $\psi(1)=k+1$, $\psi(2b)=5\psi(2b-1)$ and
+degree <<dk.degT0>>), they satisfy $\Phi_1$, and $5^{e(1)}$ is the exact power. Let $\psi(1)=k+1$, $\psi(2b)=5\psi(2b-1)$ and
 $\psi(2b+1)=5\psi(2b)+k+1$, so that $\psi(2b-1)=(k+1)(5^{2b}-1)/24$ and $L_a$ has
 denominator $z^{\psi(a)}$. Since $e(a+1)=e(a)+g_{a\bmod2}$ (for $d_{15}$ and
 $d_{19}$ the exponent goes up at the $U^{(0)}$ step, for $d_{25}$ at the $U^{(1)}$
@@ -829,12 +788,12 @@ induction
 So $L_a=5^{e(a)}z^{-\psi(a)}P_a(x)$ with $P_a\in\mathbb Z[x]$. Since $z$ and the
 prefactor of $L_a$ are units of $\mathbb Z[[q]]$, $d_k(5^aN-s_a)\equiv0\pmod{5^{e(a)}}$
 for all $N$, which is Theorems~\ref{thm:d15}, \ref{thm:d19} and~\ref{thm:d25}. The
-test <<T:dk:test_conclusion_L2>> checks the case $a=2$ directly.
+case $a=2$ is also checked directly by computer.
 
 \subsection{Candidates (open cases)}\label{sub:candidates}
 
 The numerical scan that found the families above found further candidates, for which
-we found only first-power congruences in the literature: $d_2$ and $d_{11}$ modulo
+first-power congruences are known: $d_2$ and $d_{11}$ modulo
 powers of $11$, and $d_3$ modulo powers of $13$, on $X_0(22)$ and $X_0(26)$, both of
 genus $2$. These are open: we have not proved them, nor determined the exact
 progressions and exponents, and we state them only as directions for the method.

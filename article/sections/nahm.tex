@@ -24,12 +24,8 @@ for 872 other rational members it is not. In particular we answer
 Storzer's question for $\frac13\bigl(\begin{smallmatrix}8&1\\1&2\end{smallmatrix}\bigr)$
 with two combinations, in agreement with his guess.
 
-The computations are carried out in \nolinkurl{tests/test_nahm_family.py} and in
-the scripts of \nolinkurl{scripts/nahm_family/} that it runs. The script
-\texttt{make\_\allowbreak{}nahm\_\allowbreak{}section.py} in the \texttt{article} directory reruns these
-tests, including the slow one (10 tests, all passed), and the
-checking scripts that the tests do not run. It also recomputes every number in this
-section and in Appendix~\ref{app:nahm}, where the longer data are collected. Every
+Every number in this section and in Appendix~\ref{app:nahm}, where the longer data
+are collected, is recomputed by our code (Section~\ref{sec:availability}). Every
 displayed identity between a Nahm sum and a product was compared, coefficient by
 coefficient, with the Nahm sums computed from their definition, through $q^{500}$;
 every theta identity below is typeset from the same data that the valence-formula
@@ -215,8 +211,7 @@ $(t^2;t^2)_i(t;t^2)_{i+1}=(t;t)_{2i+1}$, the right side becomes
   \sum_{m\ge0}\frac{t^{m^2}}{(t;t)_m}=G(t),
 \]
 by the first Rogers--Ramanujan identity. So $F_{1/2}=\qp{-t}q\,G(-t)$. The product form follows because the factors $1+t^m$ with
-$m\equiv\pm1\pmod{10}$ cancel. The script \nolinkurl{family/prove_n2.py}
-checks each step as series (Table~\ref{tab:nahm-scripts}).
+$m\equiv\pm1\pmod{10}$ cancel. Each step was also checked as series (Table~\ref{tab:nahm-checks}).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:nahm-4}]
@@ -245,9 +240,8 @@ $s\ne\infty$ the order of $f$, in the local parameter, is at least the least ord
 the three terms; Table~\ref{tab:nahm-v-n4} lists these orders, grouped by the
 denominator of the cusp. If $f\ne0$, the valence formula bounds its order at $\infty$
 by minus their sum, which is $4$. The expansion of $f$ vanishes through
-$q^{4}$ (and through $q^{10}$), so $f=0$
-(\texttt{test\_\allowbreak{}n2\_\allowbreak{}and\_\allowbreak{}n4}). The script \nolinkurl{family/prove_n4.py} also checks
-Rogers' identities and the functional equation as series (Table~\ref{tab:nahm-scripts}).
+$q^{4}$ (and through $q^{10}$), so $f=0$.
+Rogers' identities and the functional equation were also checked as series (Table~\ref{tab:nahm-checks}).
 \end{proof}
 
 In the terminology of the theorem, the left side of the identity is a ``minus''
@@ -347,8 +341,8 @@ $T_{4L-(2N-4)r+4}=T_{c+4-8L}$, with $8L\equiv0$ on $\Lambda_0$ and $8L\equiv4\pm
 $\Lambda_1$.
 \end{proof}
 
-For $N=3$, $5$, $6$ and $7$ the proposition was checked as series by the scripts that verify the
-decompositions below (Table~\ref{tab:nahm-scripts}). We also need the unary theta
+For $N=3$, $5$, $6$ and $7$ the proposition was checked as series, along with the
+decompositions below (Table~\ref{tab:nahm-checks}). We also need the unary theta
 functions as products. By Jacobi's triple product, for $1\le N\le7$,
 \begin{gather*}
   T_0-T_4=\varphi(-q^{1/N}),\qquad T_1+T_3=q^{1/(16N)}\psi(q^{1/(2N)}),\qquad
@@ -433,8 +427,8 @@ first part is (B1), and the second, $q^{n+1}\sum_s(-1)^sq^{3s^2+3s}\genfrac{[}{]
 vanishes under $s\mapsto-1-s$.
 \end{proof}
 
-The scripts check (B1)--(B6) exactly for $n\le30$, and the instances of Andrews'
-sums, the reversal and the two inversions (Table~\ref{tab:nahm-scripts}). The single sums are evaluated with four of Slater's
+We checked (B1)--(B6) exactly for $n\le30$, and the instances of Andrews'
+sums, the reversal and the two inversions (Table~\ref{tab:nahm-checks}). The single sums are evaluated with four of Slater's
 identities~\cite{Slater} (see also~\cite{MSZ},~\cite[Appendix~A]{Sills}). Let
 \begin{gather*}
   Y(x)=\frac{J_2}{\langle2\rangle_{14}\langle3\rangle_{14}\langle4\rangle_{14}J_1},\qquad C(x)=\frac{J_2}{\langle2\rangle_{14}\langle5\rangle_{14}\langle6\rangle_{14}J_1},\\
@@ -488,7 +482,7 @@ $20736$ in $\mathrm{PSL}_2(\mathbb Z)$ and $480$ cusps; at
 $232$ of the cusps other than $\infty$ the least order of the terms is negative
 (Table~\ref{tab:nahm-v-n3a}). By the valence formula a nonzero $f$ has order at most
 $1008$ at $\infty$. The expansion vanishes through $t^{1008}$ (and through
-$t^{2018}$), so $f=0$ (\texttt{test\_\allowbreak{}n3\_\allowbreak{}theta\_\allowbreak{}identities}).
+$t^{2018}$), so $f=0$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:nahm-storzer}]
@@ -538,10 +532,8 @@ $1008$, exactly as in the proof of Theorem~\ref{thm:nahm-3}
 (Table~\ref{tab:nahm-v-n3b}).
 \end{proof}
 
-The decompositions of Steps 1--5 of both proofs were checked as series by the scripts
-\nolinkurl{n3/verify_T_decomp.py} and \nolinkurl{n3/verify_T_decomp2.py}, and
-Lemma~\ref{lem:nahm-theta} for all six $b$ by \nolinkurl{n3/verify_step1.py}
-(Table~\ref{tab:nahm-scripts}).
+The decompositions of Steps 1--5 of both proofs, and Lemma~\ref{lem:nahm-theta} for all
+six $b$, were checked as series (Table~\ref{tab:nahm-checks}).
 
 \subsection{The cases \texorpdfstring{$N=5$ and $N=6$}{N = 5 and N = 6}}\label{sub:nahm-56}
 
@@ -560,7 +552,7 @@ $H_n(-Q)=(Q^2;Q^2)_n/(-Q;-Q)_n$, and with $H_n(x)=x^nH_n(1/x)$,
   \text{(V)}&\quad\sum_r(-1)^rQ^r\genfrac{[}{]}{0pt}{}{2n}{n+r}=(-1)^nQ^{-n}(Q;Q^2)_n(-Q^2;Q^2)_n,\\
   \text{(W)}&\quad\sum_\rho(-1)^{\rho+1}Q^\rho\genfrac{[}{]}{0pt}{}{2n+1}{n-\rho}=(-1)^nQ^{-n-1}(Q;Q^2)_{n+1}(-Q^2;Q^2)_n.
 \end{align*}
-These five identities were checked exactly for $n\le30$ (Table~\ref{tab:nahm-scripts}). The single
+These five identities were checked exactly for $n\le30$ (Table~\ref{tab:nahm-checks}). The single
 sums are evaluated by Rogers' identities: Rogers' mod~$14$ identity (Slater's (61)),
 $\sum q^{n^2}/((q)_n(q;q^2)_n)=\langle6\rangle_{14}J_{14}/J_1$~\cite{Rogers94}; the Rogers--Selberg
 identity (Slater's (31)), $\sum q^{2n(n+1)}(q;q^2)_{n+1}/(q^2;q^2)_{2n+1}=S(q)$ with $S$ as in
@@ -597,7 +589,7 @@ and the theorem is equivalent to the identity
   &\quad = \qp{-q^{1/2}}{q}J_{15}\bigl(\langle7\rangle_{15} - q\langle2\rangle_{15} + 2q^{2/3}\langle3\rangle_{15}\bigr),
 \end{align*}
 which is proved by the valence formula on $\Gamma_1(180)$, with bound
-$624$ (Table~\ref{tab:nahm-v-n6}; \texttt{test\_\allowbreak{}n6}).
+$624$ (Table~\ref{tab:nahm-v-n6}).
 \end{proof}
 
 \subsection{The case \texorpdfstring{$N=7$}{N = 7}}\label{sub:nahm-7}
@@ -633,8 +625,7 @@ and Theorem~\ref{thm:nahm-7} is equivalent to the identity
   &\quad = \frac{1}{2}\bigl(\qp{-q^{1/2}}{q}\varphi(q^{1/14}) + \qp{q^{1/2}}{q}\varphi(-q^{1/14})\bigr),
 \end{align*}
 which is proved by the valence formula on $\Gamma_1(224)$, with bound
-$1152$ (Table~\ref{tab:nahm-v-n7}). The test \texttt{test\_\allowbreak{}n7\_\allowbreak{}reduction} runs
-this proof.
+$1152$ (Table~\ref{tab:nahm-v-n7}).
 
 The method of Section~\ref{sub:nahm-3} does not apply directly to $D_1$. Its inner sums
 \[
@@ -650,8 +641,7 @@ $q^{n^2/2}$~\cite[(S2), (S3)]{BIS}; running it backwards is the Bailey lemma wit
 since Bailey's lemma is its own inverse under $\rho_i\mapsto aq/\rho_i$~\cite[\S2]{BIS}; inverse
 Bailey lattices are treated by Dousse, Jouhet and Konan~\cite{DJK}. In Lovejoy's
 terms~\cite[Lemma~2.5]{Lovejoy14}, the pair of $D_1$ is the dual of the image of Slater's C(1)
-under the half step. So every move below is known; we did not find their combination, nor
-$D_1$ and $D_2$, in the sources we checked.
+under the half step. So every move below is known.
 
 \begin{lemma}\label{lem:nahm-LA}
 For $n\ge0$ and $|r|\le n$, and for $n\ge0$ and $-n-1\le r\le n$, respectively,
@@ -753,9 +743,7 @@ all $(a,b)$ with $a+b$ odd. With $a=N+1+t$, $b=N-t$, Cauchy's identity with $K=|
 
 All the finite identities of this proof were checked exactly for $n\le60$, the
 certificates verified as identities of rational functions, and every intermediate series of the
-two proofs checked through $q^{300}$ (Appendix~\ref{app:nahm-7};
-\texttt{test\_\allowbreak{}n7\_\allowbreak{}chain}, \texttt{test\_\allowbreak{}n7\_\allowbreak{}finite\_\allowbreak{}identities} and
-\texttt{test\_\allowbreak{}n7\_\allowbreak{}certificates}). In the variables $j=L-2s$, $k=L+2s$,
+two proofs checked through $q^{300}$ (Appendix~\ref{app:nahm-7}). In the variables $j=L-2s$, $k=L+2s$,
 \[
   D_1=\sum_{\substack{j,k\ge0\\ j\equiv k\ (4)}}\frac{(-1)^{(k-j)/4}q^{(j^2+6jk+k^2)/16+k/2}}{(q)_j(q)_k},
 \]
@@ -815,14 +803,12 @@ $c=D_1$ and $D_m=0$ for $m\ge2$. For each of the 872 values of $\gamma$, $D_2$ w
 an interval that does not contain $0$, so no such $f$ exists.
 \end{proof}
 
-\emph{The certificates.} The script \nolinkurl{family/nonmod.py} computes $Q$, $V$, $C$ and
-$D_1,D_2,D_3$ in interval arithmetic (\texttt{mpmath.iv}, $40$ digits), with the saddle point
-enclosed by a Krawczyk test, and the script \texttt{make\_\allowbreak{}nahm\_\allowbreak{}section.py} reran it for all
-879 rationals $a/b\in(\frac18,5]$ with $b\le24$
-(\texttt{test\_\allowbreak{}non\_\allowbreak{}modularity\_\allowbreak{}certificates} runs it on a sample). The seven values $1/N$ are
+\emph{The certificates.} We computed $Q$, $V$, $C$ and $D_1,D_2,D_3$ in interval
+arithmetic (with mpmath, $40$ digits), with the saddle point enclosed by a Krawczyk test,
+for all 879 rationals $a/b\in(\frac18,5]$ with $b\le24$. The seven values $1/N$ are
 excluded; the other 872 enclosures of $D_2$ all exclude $0$, with radius at most
 $2.07\cdot10^{-32}$, and the smallest $|D_2|$ is $4.43\cdot10^{-9}$, at $\gamma=6/23$. They agree to six
-digits with the log of the original run, \nolinkurl{family/nonmod_list_24_5.txt}. The
+digits with the log of the original run. The
 values are listed in Appendix~\ref{app:nahm-nonmod}.
 
 \emph{Calibration.} For $N=1,\dots,7$ the function $q^cF_{1/N}$ is modular, so the argument of

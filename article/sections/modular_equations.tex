@@ -61,8 +61,6 @@ formula, a nonzero $P(u,v)$ would have order at most $197$ at $\infty$. Every
 coefficient of its $q$-expansion through $q^{197}$ is $0$, so $P(u,v)=0$.
 \end{proof}
 
-These equations are not in Cooper~\cite{Cooper}, Berndt~\cite{Berndt}, Evans~\cite{Evans}, Duke~\cite{Duke} or Liu~\cite{Liu}, which were checked; this is not a claim of novelty.
-
 \FloatBarrier
 
 \subsection{Level $9$}\label{sub:level9}
@@ -110,10 +108,6 @@ Let $u = t(\tau)$ and $v = t(5\tau)$. Then
 The 32 monomials $u^iv^j$ are modular functions on $\Gamma_1(45)$. By Table~\ref{tab:level9deg5}, a nonzero $P(u,v)$ has order at most $197$ at $\infty$.
 \end{proof}
 
-The equation of degree $2$ is also proved, in the variable $t-1=\eta_{9,4}^2/(\eta_{9,1}\eta_{9,2})$, as the worked example of the library's README; it is Theorem~\ref{thm:level9deg2} after the substitution.
-
-These equations are not in Cooper~\cite{Cooper}, Berndt~\cite{Berndt}, Evans~\cite{Evans}, Duke~\cite{Duke} or Liu~\cite{Liu}, which were checked; this is not a claim of novelty.
-
 \FloatBarrier
 
 \subsection{Level $11$}\label{sub:level11}
@@ -138,8 +132,6 @@ Let $u = t(\tau)$ and $v = t(2\tau)$. Then
 The 26 monomials $u^iv^j$ are modular functions on $\Gamma_1(22)$. By Table~\ref{tab:level11deg2}, a nonzero $P(u,v)$ has order at most $33$ at $\infty$.
 \end{proof}
 
-The literature for this level has not been checked.
-
 \FloatBarrier
 
 \subsection{Level $13$}\label{sub:level13}
@@ -162,8 +154,6 @@ Let $u = t(\tau)$ and $v = t(2\tau)$. Then
 \begin{proof}
 The ten monomials $u^iv^j$ are modular functions on $\Gamma_1(26)$. By Table~\ref{tab:level13deg2}, a nonzero $P(u,v)$ has order at most $17$ at $\infty$.
 \end{proof}
-
-This equation is not in Cooper~\cite{Cooper}; Cooper and Ye~\cite{CooperYe2014,CooperYe2015} and Bruin, Derickx and Stoll~\cite{BDS} treat other quotients of $X_1(13)$.
 
 \FloatBarrier
 
@@ -214,15 +204,15 @@ With $a = 2r-2$ ($=6$, $4$, $2$), the denominator is $t^3-(a+2)t^2+(a-1)t+1$. It
 \[
   u^3(v-1)^2 - u^2(av^2-av+1) - uv(v^2-av+a-3) - v = 0 ;
 \]
-both statements were checked by computer algebra in this run. The equations of degrees $3$ and $5$ do not follow so simple a pattern in $a$.
+both statements were checked by computer algebra. The equations of degrees $3$ and $5$ do not follow so simple a pattern in $a$.
 
-Theorems~\ref{thm:cover7} and~\ref{thm:cover9} are known. Theorem~\ref{thm:cover7} is (4.24) of Elkies~\cite{Elkies}, whose coordinate $d$ on $X_1(7)$ has the $q$-expansion of $t$. Both appear in the proof of Corollary~4.3 of Kim and Koo~\cite{KimKoo}, for Hauptmoduln of $\Gamma_1(7)$ and $\Gamma_1(9)$ whose $q$-expansions are those of $t-3$ and $t-2$. Theorem~\ref{thm:cover13} follows in a few lines from Entry~8(i) of Chapter~20 of Berndt~\cite{Berndt} and Theorem~7.1 of Evans~\cite{Evans}, but we did not find it stated in these sources, in Cooper~\cite{Cooper}, Duke~\cite{Duke} or Liu~\cite{Liu}, or in Bruin, Derickx and Stoll~\cite{BDS}.
+Theorems~\ref{thm:cover7} and~\ref{thm:cover9} are known. Theorem~\ref{thm:cover7} is (4.24) of Elkies~\cite{Elkies}, whose coordinate $d$ on $X_1(7)$ has the $q$-expansion of $t$. Both appear in the proof of Corollary~4.3 of Kim and Koo~\cite{KimKoo}, for Hauptmoduln of $\Gamma_1(7)$ and $\Gamma_1(9)$ whose $q$-expansions are those of $t-3$ and $t-2$. Theorem~\ref{thm:cover13} follows in a few lines from Entry~8(i) of Chapter~20 of Berndt~\cite{Berndt} and Theorem~7.1 of Evans~\cite{Evans}.
 
 \FloatBarrier
 
 \subsection{Groups strictly between $\Gamma_1(N)$ and $\Gamma_0(N)$}\label{sub:intermediate}
 
-Up to level $100$, the groups $\Gamma_H(N)$ of genus $0$ strictly between $\Gamma_1(N)$ and $\Gamma_0(N)$ are at levels $13$, $16$, $25$, and those of genus $1$ at levels $15$, $17$, $19$, $20$, $21$, $24$, $27$, $32$ (computed with \texttt{gammaH\_subgroups} and \texttt{gammaH\_genus}). The groups below are not of the form $\Gamma_1(M)\cap\Gamma_0(Mp)$ or conjugate to a classical group. Identities from \texttt{tests/test\_gammaH.py}.
+Up to level $100$, the groups $\Gamma_H(N)$ of genus $0$ strictly between $\Gamma_1(N)$ and $\Gamma_0(N)$ are at levels $13$, $16$, $25$, and those of genus $1$ at levels $15$, $17$, $19$, $20$, $21$, $24$, $27$, $32$ (computed here). The groups below are not of the form $\Gamma_1(M)\cap\Gamma_0(Mp)$ or conjugate to a classical group.
 
 \subsubsection{\texorpdfstring{$\Gamma_H(13)$, $H=\{\pm1,\allowbreak \pm5\}$}{Gamma_H(13), H = {+-1, +-5}}}\label{sub:gh13-4}
 
@@ -232,7 +222,7 @@ Let
 \]
 On $\Gamma_H(13)$, $t$ is a modular function of degree $1$. The group has index $3$ in $\Gamma_0(13)$ and genus $0$. Here $t$ is the function of Section~\ref{sub:level13}.
 
-The modular equation of degree $2$ for $t$ is Theorem~\ref{thm:level13deg2}; its proof in \texttt{tests/test\_gammaH.py} was rerun with the same data.
+The modular equation of degree $2$ for $t$ is Theorem~\ref{thm:level13deg2}; its proof was rerun with the same data.
 
 \begin{theorem}\label{thm:gh13-4-deg3}
 Let $u = t(\tau)$ and $v = t(3\tau)$. Then
@@ -244,8 +234,6 @@ Let $u = t(\tau)$ and $v = t(3\tau)$. Then
 \begin{proof}
 The 14 monomials $u^iv^j$ are modular functions on $\Gamma_1(39)$. By Table~\ref{tab:gh13-4-deg3}, a nonzero $P(u,v)$ has order at most $79$ at $\infty$.
 \end{proof}
-
-These identities are not in the sources named in Section~\ref{sub:level7}; they were not searched for specifically.
 
 \FloatBarrier
 
@@ -315,8 +303,6 @@ Let $u = t(\tau)$ and $v = t(2\tau)$. Then
 The 21 monomials $u^iv^j$ are modular functions on $\Gamma_1(34)$. By Table~\ref{tab:gh17-4-deg2}, a nonzero $P(u,v)$ has order at most $66$ at $\infty$.
 \end{proof}
 
-These identities are not in the sources named in Section~\ref{sub:level7}; they were not searched for specifically.
-
 \FloatBarrier
 
 \subsubsection{\texorpdfstring{$\Gamma_H(17)$, $H=\{\pm1,\allowbreak \pm2,\allowbreak \pm4,\allowbreak \pm8\}$}{Gamma_H(17), H = {+-1, +-2, +-4, +-8}}}\label{sub:gh17-8}
@@ -339,8 +325,6 @@ Let $u = t(\tau)$ and $v = t(2\tau)$. Then
 \begin{proof}
 The 17 monomials $u^iv^j$ are modular functions on $\Gamma_1(34)$. By Table~\ref{tab:gh17-8-deg2}, a nonzero $P(u,v)$ has order at most $72$ at $\infty$.
 \end{proof}
-
-These identities are not in the sources named in Section~\ref{sub:level7}; they were not searched for specifically.
 
 \FloatBarrier
 
@@ -376,8 +360,6 @@ Let $u = t(\tau)$ and $v = t(2\tau)$. Then
 The 23 monomials $u^iv^j$ are modular functions on $\Gamma_1(38)$. By Table~\ref{tab:gh19-6-deg2}, a nonzero $P(u,v)$ has order at most $113$ at $\infty$.
 \end{proof}
 
-These identities are not in the sources named in Section~\ref{sub:level7}; they were not searched for specifically.
-
 \FloatBarrier
 
 \subsubsection{\texorpdfstring{$\Gamma_H(21)$, $H=\{\pm1,\allowbreak \pm4,\allowbreak \pm5\}$}{Gamma_H(21), H = {+-1, +-4, +-5}}}\label{sub:gh21-6}
@@ -400,15 +382,13 @@ Let $u = t(\tau)$ and $v = t(2\tau)$. Then
 The 25 monomials $u^iv^j$ are modular functions on $\Gamma_1(42)$. By Table~\ref{tab:gh21-6-deg2}, a nonzero $P(u,v)$ has order at most $92$ at $\infty$.
 \end{proof}
 
-These identities are not in the sources named in Section~\ref{sub:level7}; they were not searched for specifically.
-
 \FloatBarrier
 
 \FloatBarrier
 
 \subsection{Groups of genus $2$}\label{sub:genus2}
 
-The groups $\Gamma_H(N)$ of genus $2$ up to level $100$ are $\Gamma_1(13)$, $\Gamma_1(16)$, $\Gamma_1(18)$, $\Gamma_0(22)$, $\Gamma_0(23)$, $\Gamma_0(26)$, $\Gamma_0(28)$, $\Gamma_0(29)$, $\Gamma_0(31)$, $\Gamma_0(37)$, $\Gamma_0(50)$ (computed here). $\Gamma_0(23)$, $\Gamma_0(29)$ and $\Gamma_0(31)$ have no eta quotient of degree at most $3$ with a pole at $\infty$ (search recorded in the tests, not rerun). In each model $x$ has degree $2$ and $y$ degree $3$. Identities from \texttt{tests/test\_genus2.py}.
+The groups $\Gamma_H(N)$ of genus $2$ up to level $100$ are $\Gamma_1(13)$, $\Gamma_1(16)$, $\Gamma_1(18)$, $\Gamma_0(22)$, $\Gamma_0(23)$, $\Gamma_0(26)$, $\Gamma_0(28)$, $\Gamma_0(29)$, $\Gamma_0(31)$, $\Gamma_0(37)$, $\Gamma_0(50)$ (computed here). $\Gamma_0(23)$, $\Gamma_0(29)$ and $\Gamma_0(31)$ have no eta quotient of degree at most $3$ with a pole at $\infty$ (computer search, not rerun). In each model $x$ has degree $2$ and $y$ degree $3$.
 
 \subsubsection{\texorpdfstring{$\Gamma_1(13)$}{Gamma1(13)}}\label{sub:g2-13}
 
@@ -576,15 +556,15 @@ The six monomials $x^iy^j$ are modular functions on $\Gamma_1(50)$. By Table~\re
 
 \FloatBarrier
 
-The models for $\Gamma_0(26)$ and $\Gamma_0(50)$ have the same shape, $x^3y-2rx^2y-cx^2-xy^2-2rxy+y=0$ with $(M,r,c)=(13,2,13)$ and $(25,1,5)$, where $(\eta(\tau)/\eta(M\tau))^r$ is a Hauptmodul for $\Gamma_0(M)$ (checked in this run).
+The models for $\Gamma_0(26)$ and $\Gamma_0(50)$ have the same shape, $x^3y-2rx^2y-cx^2-xy^2-2rxy+y=0$ with $(M,r,c)=(13,2,13)$ and $(25,1,5)$, where $(\eta(\tau)/\eta(M\tau))^r$ is a Hauptmodul for $\Gamma_0(M)$ (checked by computer).
 
-Theorems~\ref{thm:g2-26-model} and~\ref{thm:g2-50-model} are Ramanujan's $P$--$Q$ identities, Entries~57 and~58 of Chapter~25 of his second notebook~\cite{BerndtIV}. In Entry~57, with $P=J_1/(q^{1/2}J_{13})$ and $Q=J_2/(qJ_{26})$, we have $x=(Q/P)^2$ and $y=Q^2$; in Entry~58 after $q\mapsto q^5$, with $P=J_1/(qJ_{25})$ and $Q=J_2/(q^2J_{50})$, we have $x=Q/P$ and $y=Q$. For the other models the literature has not been checked: hyperelliptic models of $X_0(N)$ built from eta quotients are classical (for example Gonz\'alez~\cite{Gonzalez}), and $X_1(13)$, $X_1(16)$, $X_1(18)$ have standard models (Sutherland~\cite{Sutherland}), but the forms above may still differ from published ones.
+Theorems~\ref{thm:g2-26-model} and~\ref{thm:g2-50-model} are Ramanujan's $P$--$Q$ identities, Entries~57 and~58 of Chapter~25 of his second notebook~\cite{BerndtIV}. In Entry~57, with $P=J_1/(q^{1/2}J_{13})$ and $Q=J_2/(qJ_{26})$, we have $x=(Q/P)^2$ and $y=Q^2$; in Entry~58 after $q\mapsto q^5$, with $P=J_1/(qJ_{25})$ and $Q=J_2/(q^2J_{50})$, we have $x=Q/P$ and $y=Q$. Hyperelliptic models of $X_0(N)$ built from eta quotients are classical (for example Gonz\'alez~\cite{Gonzalez}), and $X_1(13)$, $X_1(16)$, $X_1(18)$ have standard models (Sutherland~\cite{Sutherland}).
 
 \FloatBarrier
 
 \subsection{Groups of genus $3$ to $7$}\label{sub:genus3to7}
 
-There are $87$ groups $\Gamma_H(N)$ of genus $3$ to $7$ up to level $100$ (computed here). The search of \texttt{tests/test\_genus3to7.py} covered eta quotients of degree at most $4$ with poles at $\infty$ and at most one other cusp; below are the models and modular equations of degree $2$ it found that are proved on $\Gamma_1(L)$ with $L\le 50$; the others are in the separate document. A group is called primitive when $H$ is not the full preimage of a subgroup $H'$ modulo a proper divisor $M$ of $N$; otherwise $\Gamma_H(N)=\Gamma_{H'}(M)\cap\Gamma_0(N)$. The primitive groups first, then the other intermediate groups, then $\Gamma_1(N)$ and $\Gamma_0(N)$.
+There are $87$ groups $\Gamma_H(N)$ of genus $3$ to $7$ up to level $100$ (computed here). Our computer search covered eta quotients of degree at most $4$ with poles at $\infty$ and at most one other cusp; below are the models and modular equations of degree $2$ it found that are proved on $\Gamma_1(L)$ with $L\le 50$; the others are in the separate document. A group is called primitive when $H$ is not the full preimage of a subgroup $H'$ modulo a proper divisor $M$ of $N$; otherwise $\Gamma_H(N)=\Gamma_{H'}(M)\cap\Gamma_0(N)$. The primitive groups first, then the other intermediate groups, then $\Gamma_1(N)$ and $\Gamma_0(N)$.
 
 \subsubsection{\texorpdfstring{$\Gamma_H(24)$, $H=\{\pm1,\allowbreak \pm5\}$, genus $3$, primitive}{Gamma_H(24), H = {+-1, +-5}, genus 3, primitive}}\label{sub:g37-Gamma-H-24-5}
 
@@ -1318,17 +1298,17 @@ The four monomials $x^iy^j$ are modular functions on $\Gamma_1(48)$. By Table~\r
 
 \FloatBarrier
 
-The literature has not been checked: models of $X_0(N)$ and $X_1(N)$ from eta quotients are classical in form, the correspondence curves $\Gamma_{H'}(M)\cap\Gamma_0(N)$ carry modular equations of lower-level functions, and the primitive groups at levels $24$, $25$, $28$ and $29$ are the least likely to have been treated.
+Models of $X_0(N)$ and $X_1(N)$ from eta quotients are classical in form, and the correspondence curves $\Gamma_{H'}(M)\cap\Gamma_0(N)$ carry modular equations of lower-level functions.
 
 \FloatBarrier
 
 \subsection{Least degrees of eta quotients on primitive groups}\label{sub:g8}
 
-Table~\ref{tab:g8-least} lists the 65 primitive intermediate groups $\Gamma_H(N)$, $N\le 100$, of genus at least $8$ with Abramovich bound at most $4$, together with the primitive groups of genus $4$ to $7$ at levels $31$, $33$, $37$, $40$ and $41$ that Section~\ref{sub:genus3to7} left without functions, with the least degree of a nonconstant generalized eta quotient on each, with no restriction on its poles. These degrees are results of the search of \texttt{tests/test\_genus8.py}: the divisors of eta quotients form a lattice, a divisor of degree $d$ has $\ell^2$ norm at most $d\sqrt2$, and all candidates of degree $d$ were found by enumerating short vectors after LLL, upward from the Abramovich bound. That search was not rerun here; the witnesses of the least degree were (their modularity and degree on $\Gamma_H(N)$).
+Table~\ref{tab:g8-least} lists the 65 primitive intermediate groups $\Gamma_H(N)$, $N\le 100$, of genus at least $8$ with Abramovich bound at most $4$, together with the primitive groups of genus $4$ to $7$ at levels $31$, $33$, $37$, $40$ and $41$ that Section~\ref{sub:genus3to7} left without functions, with the least degree of a nonconstant generalized eta quotient on each, with no restriction on its poles. These degrees are results of a computer search: the divisors of eta quotients form a lattice, a divisor of degree $d$ has $\ell^2$ norm at most $d\sqrt2$, and all candidates of degree $d$ were found by enumerating short vectors after LLL, upward from the Abramovich bound. That search was not rerun here; the witnesses of the least degree were rechecked (their modularity and degree on $\Gamma_H(N)$).
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}lrrrrrrrrrrr@{}}
-\caption{Least degrees of eta quotients on the primitive groups (65 groups). Genus and index from the library; the Abramovich bound is $\lceil 7[\mathrm{PSL}_2(\mathbb Z):\Gamma_H(N)]/800\rceil$; the least degree is the degree of the witness eta quotient of the tests, recomputed here.}\label{tab:g8-least}\\
+\caption{Least degrees of eta quotients on the primitive groups (65 groups). The Abramovich bound is $\lceil 7[\mathrm{PSL}_2(\mathbb Z):\Gamma_H(N)]/800\rceil$; the least degree is the degree of a witness eta quotient, recomputed here.}\label{tab:g8-least}\\
 \toprule
 \endfirsthead
 \multicolumn{12}{@{}l}{\emph{Table~\ref{tab:g8-least}, continued}} \\
@@ -1840,17 +1820,17 @@ The 108 monomials $x^iy^j$ are modular functions on $\Gamma_1(48)$. By Table~\re
 
 \FloatBarrier
 
-The literature has not been checked: gonalities of $X_0(N)$, $X_1(N)$ and some intermediate curves are known (Abramovich~\cite{Abramovich}, Najman and Orli\'c~\cite{NajmanOrlic}, Derickx and van Hoeij~\cite{DerickxvanHoeij}), but the least degree of an eta quotient only bounds the gonality from above.
+Gonalities of $X_0(N)$, $X_1(N)$ and some intermediate curves are known (Abramovich~\cite{Abramovich}, Najman and Orli\'c~\cite{NajmanOrlic}, Derickx and van Hoeij~\cite{DerickxvanHoeij}); the least degree of an eta quotient only bounds the gonality from above.
 
 \FloatBarrier
 
 \subsection{Least degrees of eta quotients on non-primitive groups}\label{sub:g8np}
 
-Table~\ref{tab:g8np-least} lists the 79 non-primitive intermediate groups $\Gamma_H(N)$, $N\le 100$, of genus at least $8$ with Abramovich bound at most $4$; each is $\Gamma_{H'}(M)\cap\Gamma_0(N)$ for the least proper divisor $M$ of $N$ given in the table, with the least degree of a nonconstant generalized eta quotient on each, with no restriction on its poles. These degrees are results of the search of \texttt{tests/test\_genus8\_nonprimitive.py}: the divisors of eta quotients form a lattice, a divisor of degree $d$ has $\ell^2$ norm at most $d\sqrt2$, and all candidates of degree $d$ were found by enumerating short vectors after LLL, upward from the Abramovich bound. That search was not rerun here; the witnesses of the least degree were (their modularity and degree on $\Gamma_H(N)$).
+Table~\ref{tab:g8np-least} lists the 79 non-primitive intermediate groups $\Gamma_H(N)$, $N\le 100$, of genus at least $8$ with Abramovich bound at most $4$; each is $\Gamma_{H'}(M)\cap\Gamma_0(N)$ for the least proper divisor $M$ of $N$ given in the table, with the least degree of a nonconstant generalized eta quotient on each, with no restriction on its poles. These degrees are results of a computer search: the divisors of eta quotients form a lattice, a divisor of degree $d$ has $\ell^2$ norm at most $d\sqrt2$, and all candidates of degree $d$ were found by enumerating short vectors after LLL, upward from the Abramovich bound. That search was not rerun here; the witnesses of the least degree were rechecked (their modularity and degree on $\Gamma_H(N)$).
 
 {\small\setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}lrrrrrrrrr@{}}
-\caption{Least degrees of eta quotients on the non-primitive groups (79 groups). Genus and index from the library; the Abramovich bound is $\lceil 7[\mathrm{PSL}_2(\mathbb Z):\Gamma_H(N)]/800\rceil$; the least degree is the degree of the witness eta quotient of the tests, recomputed here. For these non-primitive groups, $\Gamma_H(N)=\Gamma_{H'}(M)\cap\Gamma_0(N)$. $^*$No eta quotient of degree at most this exists (search of the tests, stopped; not rerun).}\label{tab:g8np-least}\\
+\caption{Least degrees of eta quotients on the non-primitive groups (79 groups). The Abramovich bound is $\lceil 7[\mathrm{PSL}_2(\mathbb Z):\Gamma_H(N)]/800\rceil$; the least degree is the degree of a witness eta quotient, recomputed here. For these non-primitive groups, $\Gamma_H(N)=\Gamma_{H'}(M)\cap\Gamma_0(N)$. $^*$No eta quotient of degree at most this exists (computer search, stopped; not rerun).}\label{tab:g8np-least}\\
 \toprule
 \endfirsthead
 \multicolumn{10}{@{}l}{\emph{Table~\ref{tab:g8np-least}, continued}} \\
@@ -2242,13 +2222,13 @@ The 77 monomials $x^iy^j$ are modular functions on $\Gamma_1(48)$. By Table~\ref
 
 \FloatBarrier
 
-The literature has not been checked; these curves cover the curves of the lower levels $M$, so their eta quotients include those pulled back from level $M$.
+These curves cover the curves of the lower levels $M$, so their eta quotients include those pulled back from level $M$.
 
 \FloatBarrier
 
 \subsection{Known identities reproduced}\label{sub:known}
 
-The same method reproduces known identities. Those below are proved with \texttt{prove\_gamma1\_identity} in \texttt{tests/test\_generalized\_eta.py}, and are given the same treatment.
+The same method reproduces known identities. Those below are given the same treatment.
 
 \begin{theorem}[{Alladi; \cite[(3)]{HPR}}]\label{thm:hpr3}
 With the G\"ollnitz--Gordon functions
@@ -2264,7 +2244,7 @@ $P(f_1,f_2) = f_1 - f_2 - 1 = 0$ with
   f_1 &= \langle 1\rangle_{32}^{-1}\,\langle 3\rangle_{32}^{-1}\,\langle 4\rangle_{32}^{-1}\,\langle 5\rangle_{32}^{-1}\,\langle 6\rangle_{32}^{-1}\,\langle 7\rangle_{32}^{-1}\,\langle 8\rangle_{32}^{-1}\,\langle 9\rangle_{32}^{-1}\,\langle 10\rangle_{32}^{-1}\,\langle 11\rangle_{32}^{-1}\,\langle 13\rangle_{32}^{-1}\,\langle 15\rangle_{32}^{-1},\\
   f_2 &= q\,\langle 1\rangle_{32}^{-1}\,\langle 2\rangle_{32}^{-1}\,\langle 3\rangle_{32}^{-1}\,\langle 5\rangle_{32}^{-1}\,\langle 7\rangle_{32}^{-1}\,\langle 8\rangle_{32}^{-1}\,\langle 9\rangle_{32}^{-1}\,\langle 11\rangle_{32}^{-1}\,\langle 12\rangle_{32}^{-1}\,\langle 13\rangle_{32}^{-1}\,\langle 14\rangle_{32}^{-1}\,\langle 15\rangle_{32}^{-1},
 \end{align*}
-the quotients that the library's \texttt{from\_series} finds for the terms.
+the quotients found by computer for the terms.
 The three terms are modular functions on $\Gamma_1(32)$. By Table~\ref{tab:hpr3}, a nonzero $P(f_1,f_2)$ has order at most $8$ at $\infty$.
 \end{proof}
 
@@ -2279,7 +2259,7 @@ $P(f_1,f_2) = f_1 - f_2 - 1 = 0$ with
 \[
   f_1 = \frac{J_{2}\,J_{16}^2\,\langle 8\rangle_{32}\,\langle 12\rangle_{32}}{J_{1}\,J_{4}\,J_{8}\,\langle 6\rangle_{32}\,\langle 10\rangle_{32}}, f_2 = q\,\frac{J_{2}\,J_{16}^2\,\langle 4\rangle_{32}\,\langle 8\rangle_{32}}{J_{1}\,J_{4}\,J_{8}\,\langle 2\rangle_{32}\,\langle 14\rangle_{32}},
 \]
-the quotients that the library's \texttt{from\_series} finds for the terms.
+the quotients found by computer for the terms.
 The three terms are modular functions on $\Gamma_1(32)$. By Table~\ref{tab:hpr4}, a nonzero $P(f_1,f_2)$ has order at most $8$ at $\infty$.
 \end{proof}
 
@@ -2295,7 +2275,7 @@ $P(f_1,f_2) = f_1 + f_2 - 1 = 0$ with
   f_1 &= \frac{\qp{q}{q}\,\qp{q^4}{q^4}^2\,\qp{q^2,q^{30}}{q^{32}}\,\qp{q^{14},q^{18}}{q^{32}}}{\qp{q^2}{q^2}^3\,\qp{q^4,q^{28}}{q^{32}}\,\qp{q^8,q^{24}}{q^{32}}},\\
   f_2 &= q\,\frac{\qp{q}{q}\,\qp{q^4}{q^4}^2\,\qp{q^6,q^{26}}{q^{32}}\,\qp{q^{10},q^{22}}{q^{32}}}{\qp{q^2}{q^2}^3\,\qp{q^8,q^{24}}{q^{32}}\,\qp{q^{12},q^{20}}{q^{32}}},
 \end{align*}
-the quotients that the library's \texttt{from\_series} finds for the terms.
+the quotients found by computer for the terms.
 The three terms are modular functions on $\Gamma_1(32)$. By Table~\ref{tab:hpr6}, a nonzero $P(f_1,f_2)$ has order at most $8$ at $\infty$.
 \end{proof}
 
@@ -2308,23 +2288,5 @@ $R(q) = q^{1/2}\qp{q,q^7}{q^8}/\qp{q^3,q^5}{q^8}$,
 \begin{proof}
 The four terms are modular functions on $\Gamma_1(16)$. By Table~\ref{tab:hpr7}, a nonzero $P(R(q)^2,R(q^2))$ has order at most $5$ at $\infty$.
 \end{proof}
-
-Other known identities reproduced, by other methods or outside the test
-suite, need no tables here:
-\begin{itemize}
-\item $j$ as a rational function of Hauptmoduln of $\Gamma_0(9)$, $\Gamma_0(16)$,
-$\Gamma_0(25)$ and $\Gamma_1(8)$, from the expansions at all cusps
-(\nolinkurl{tests/test_cusp_expansions.py}, \nolinkurl{tests/test_generalized_eta.py});
-\item the modular equations of degrees $2$ and $5$ for Ramanujan's $k=r(q)r^2(q^2)$
-\cite[Prop.~3.6]{LeePark2020} and of degrees $3$ and $5$ for
-$h=q\qp{q,q^{11}}{q^{12}}/\qp{q^5,q^7}{q^{12}}$ \cite[Thms.~3.5, 3.6]{MNDS}, found
-again for $1/k$ and $1/h$ by the same search (not in the test suite);
-\item Ramanujan's $\sum p(5n+4)q^n = 5\qp{q^5}{q^5}^5/\qp{q}{q}^6$ as a $U_5$
-identity, and the computations of Smoot's localization proof~\cite{Smoot} on
-$X_0(6)$ (\nolinkurl{tests/test_localization.py}), including a misprint in its
-Corollary~3.8;
-\item the computations of Banerjee and Smoot's genus $1$ localization
-proof~\cite{BanerjeeSmoot} on $X_0(14)$ (\nolinkurl{tests/test_localization_genus1.py}).
-\end{itemize}
 
 \FloatBarrier

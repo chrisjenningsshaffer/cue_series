@@ -1,0 +1,130 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\allowdisplaybreaks
+
+% Captions of long tables in the same style as amsart's float captions
+% ("Table 3. ..."), not longtable's default ("Table 3: ...").
+\makeatletter
+\setlength{\LTcapwidth}{\textwidth}
+\def\LT@makecaption#1#2#3{%
+  \LT@mcol\LT@cols c{\hbox to\z@{\hss\parbox[t]\LTcapwidth{%
+    \@makecaption{#2}{#3}\vskip\abovecaptionskip}\hss}}}
+\makeatother
+
+\newcommand{\qp}[2]{(#1;#2)_\infty}
+
+\title{Agentic Partition Arithmetic:\\ the many errors of Chris Jennings-Shaffer}
+\author{Chris Jennings-Shaffer}
+\author{Ali Uncu}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{The many errors of Chris Jennings-Shaffer}\label{sec:errata}
+
+\input{sections/errata}
+
+\begin{thebibliography}{99}
+
+\bibitem{JS160808132}
+C.~Babecki, C.~Jennings-Shaffer and G.~Sangston, \emph{Higher order smallest parts functions and rank-crank moment inequalities from Bailey pairs}, arXiv:1608.08132 (2016).
+
+\bibitem{JS161208219}
+K.~Bringmann, C.~Jennings-Shaffer and K.~Mahlburg, \emph{On a modularity conjecture of Andrews, Dixit, Schultz, and Yee for a variation of Ramanujan's $\omega(q)$}, arXiv:1612.08219 (2016).
+
+\bibitem{JS180603217}
+K.~Bringmann, C.~Jennings-Shaffer, K.~Mahlburg and R.~Rhoades, \emph{Peak positions of strongly unimodal sequences}, arXiv:1806.03217 (2018).
+
+\bibitem{JS180906089}
+K.~Bringmann, C.~Jennings-Shaffer and K.~Mahlburg, \emph{Proofs and reductions of various conjectured partition identities of Kanade and Russell}, arXiv:1809.06089 (2018).
+
+\bibitem{JS181203709}
+K.~Bringmann and C.~Jennings-Shaffer, \emph{Unimodal sequence generating functions arising from partition ranks}, arXiv:1812.03709 (2018).
+
+\bibitem{JS190701236}
+K.~Bringmann and C.~Jennings-Shaffer, \emph{Some $q$-series identities extending work of Andrews, Crippa, and Simon on sums of divisors functions}, arXiv:1907.01236 (2019).
+
+\bibitem{JS191003036}
+K.~Bringmann, C.~Jennings-Shaffer and K.~Mahlburg, \emph{On a Tauberian theorem of Ingham and Euler--Maclaurin summation}, arXiv:1910.03036 (2019).
+
+\bibitem{JS191010790}
+K.~Bringmann, C.~Jennings-Shaffer and K.~Mahlburg, \emph{The asymptotic distribution of the rank for unimodal sequences}, arXiv:1910.10790 (2019).
+
+\bibitem{JS210505660}
+K.~Bringmann, C.~Jennings-Shaffer and A.~Milas, \emph{Graph schemes, graph series, and modularity}, arXiv:2105.05660 (2021).
+
+\bibitem{JS13061521}
+F.~Garvan and C.~Jennings-Shaffer, \emph{Hecke-type congruences for Andrews' spt-function modulo $16$ and $32$}, Int. J. Number Theory, doi:10.1142/S1793042113500991; arXiv:1306.1521.
+
+\bibitem{JS13113680}
+F.~Garvan and C.~Jennings-Shaffer, \emph{The spt-crank for overpartitions}, arXiv:1311.3680 (2013).
+
+\bibitem{JS150106843}
+F.~Garvan and C.~Jennings-Shaffer, \emph{Exotic Bailey--Slater SPT-functions II: Hecke--Rogers-type double sums and Bailey pairs from groups A, C, E}, Adv. Math. \textbf{299} (2016), 605--639; arXiv:1501.06843.
+
+\bibitem{JS14025098}
+C.~Jennings-Shaffer, \emph{Higher order spt functions for overpartitions, overpartitions with smallest part even, and partitions without repeated odd parts}, arXiv:1402.5098 (2014).
+
+\bibitem{JS14041883}
+C.~Jennings-Shaffer, \emph{Rank and crank moments for partitions without repeated odd parts}, arXiv:1404.1883 (2014).
+
+\bibitem{JS14085061}
+C.~Jennings-Shaffer, \emph{Congruences for partition pairs with conditions}, arXiv:1408.5061 (2014).
+
+\bibitem{JS14085395}
+C.~Jennings-Shaffer, \emph{Exotic Bailey--Slater SPT-functions I: Group A}, arXiv:1408.5395 (2014).
+
+\bibitem{JS150405120}
+C.~Jennings-Shaffer, \emph{Exotic Bailey--Slater SPT-functions III: Bailey pairs from groups B, F, G, and J}, arXiv:1504.05120 (2015).
+
+\bibitem{JS150506467}
+C.~Jennings-Shaffer, \emph{Two partition functions with congruences modulo $3$, $5$, $7$, and $13$}, arXiv:1505.06467 (2015).
+
+\bibitem{JS150605344}
+C.~Jennings-Shaffer, \emph{Some smallest parts functions from variations of Bailey's lemma}, arXiv:1506.05344 (2015).
+
+\bibitem{JS150605354}
+C.~Jennings-Shaffer, \emph{Ranks for two partition quadruple functions}, arXiv:1506.05354 (2015).
+
+\bibitem{JSOverpartition}
+C.~Jennings-Shaffer, \emph{Overpartition rank differences modulo $7$ by Maass
+forms}, J. Number Theory \textbf{163} (2016), 331--358.
+
+\bibitem{JSM2}
+C.~Jennings-Shaffer, \emph{The generating function of the $M_2$-rank of
+partitions without repeated odd parts as a mock modular form}, Trans. Amer. Math.
+Soc. \textbf{371} (2019), no.~1, 249--277; arXiv:1601.06674.
+
+\bibitem{JS170600521}
+C.~Jennings-Shaffer and H.~Swisher, \emph{Mock modularity of the $M_d$-rank of overpartitions}, J. Math. Anal. Appl. \textbf{466} (2018), no.~2, 1144--1189; arXiv:1706.00521.
+
+\bibitem{JS171107288}
+C.~Jennings-Shaffer, D.~R.~Skinner and E.~C.~Waymire, \emph{When fourth moments are enough}, arXiv:1711.07288 (2017).
+
+\bibitem{JS180511319}
+C.~Jennings-Shaffer and D.~Reihill, \emph{Asymptotic formulas related to the $M_2$-rank of partitions without repeated odd parts}, arXiv:1805.11319 (2018).
+
+\bibitem{JS200111368}
+C.~Jennings-Shaffer and A.~Milas, \emph{On $q$-series identities for false theta series}, arXiv:2001.11368 (2020).
+
+\bibitem{JS200513620}
+C.~Jennings-Shaffer and A.~Milas, \emph{Further $q$-series identities and conjectures relating false theta functions and characters}, arXiv:2005.13620 (2020).
+
+\end{thebibliography}
+
+\end{document}

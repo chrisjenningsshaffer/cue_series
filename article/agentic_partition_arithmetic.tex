@@ -26,18 +26,63 @@
 
 \newcommand{\qp}[2]{(#1;#2)_\infty}
 
-\title{Agentic Partition Theory -- Ego Death}
+\title{Agentic Partition Arithmetic}
 \author{Chris Jennings-Shaffer}
 \author{Ali Uncu}
 \date{\today}
 
 \begin{document}
 
+\begin{abstract}
+We demonstrate just how easily AI agents find, verify, and prove both known and new identities for integer partitions.
+This covers modular equations, partition congruences, dissections of generating functions, Nahm sums, tails of colored Jones polynomials, truncated theta series, and the circle method.
+All results are found and proved by AI agents when gently prompted. Further, the agents write the proofs as well as the Lean formalizations.
+\end{abstract}
+
 \maketitle
 
 \section{Introduction}
 
-\emph{[Placeholder: the introduction will be written last.]}
+Integer partitions span a wide range of number theory, while also finding themselves in other areas of mathematics.
+Recall a partition of an integer $n$ is a monotone decreasing (or instead increasing, if you prefer) sequence of positive integers summing to $n$.
+Partitions are often written additively.
+For example, the partitions of $5$ are: $5$, $4+1$, $3+2$, $3+1+1$, $2+2+1$, $2+1+1+1$, and $1+1+1+1+1$.
+We do not give an extensive history of the topic, as that is not the point.
+Such introductions and discussions are widely available.
+
+In Section~\ref{sec:modular}, we prove 98 modular equations, of which 8 are certainly known.
+The number of modular equations is actually much higher, but we restrict levels and degrees in this manuscript.
+In Section~\ref{sec:congruences}, we prove infinite families of congruences modulo powers of $5$ and $7$ for specific $k$-elongated plane partition diamonds.
+In Section~\ref{sec:spt}, we correct a formula of the first author for a bound on cusp orders of Zwegers' $\tilde\mu$ function.
+Along with known formulas for modular forms, most mock theta and theta function identities are proved by expanding a series to a given number of terms.
+As a demonstration, we give the modulo $5$, $7$, and $13$ dissections of Andrews' celebrated smallest parts partition function (a mixed mock modular form).
+In Section~\ref{sec:nahm}, we consider a one-parameter family of rank $2$ Nahm sums, which includes a matrix of Storzer~\cite{Storzer}.
+We prove both when the family is modular and give a range of values where it is not.
+In Section~\ref{sec:knots}, we turn to tails of colored Jones polynomials.
+We prove the $8_5$ case is neither modular nor quasimodular of spread at most $6$, give a full asymptotic expansion, and prove seven pretzel tails are also not modular.
+In Section~\ref{sec:merca}, we finish a conjecture of Merca, extend an inequality, and prove a conjecture of Ding and Sun.
+In Section~\ref{sec:circle}, we apply the circle method to a few mock theta functions.
+In doing so, we fill in various missing cases and conjectures throughout the literature.
+We credit known results to their authors where we could identify them.
+A result without attribution may not be new, and may already exist in the literature.
+
+Much more could be done with partitions and $q$-series, but at some point enough is enough.
+Further, this style of mathematics is not restricted to partitions.
+The results are of interest on their own, but the method necessitates discussion and introspection.
+This is what one can do without trying, so imagine what could be done if someone tried.
+While many mathematicians give formalizations like we have here, we suspect not all are being honest in their use of AI.
+If you obtained a result through AI prompts, then you must say so; anything less is academic dishonesty.
+Simply saying ``computer assisted'' is not good enough.
+Because AI yields such a plethora of results, advisors and editors are in an awkward position and must step up to the challenge.
+For advisors, if you are considering a research problem for a PhD student, you must check that it is not a nearly free result with AI agents.
+In particular, it is no longer good enough to hand them a generalization of your recent work.
+Nor is it enough to have them code your algorithms.
+For editors, you must require submissions be honest and you must become fluent in the use of AI in your subject.
+This is an opportunity to fix an obvious problem with math journals: there are a huge number of published articles with ``new'' results that are exercises of known techniques.
+Published mathematics should advance theory, not just CV length and impact factor.
+Lastly, current AI agents are fantastic at finding and correcting small mistakes.
+In a separate document, available in our repository, they find and correct many errors in the first author's published papers.
+We could make published sign errors a thing of the past.
 
 \section{Modular equations}\label{sec:modular}
 
@@ -72,9 +117,13 @@ algorithm~\cite{HPR} and used it to reproduce known relations as a check.
 
 \input{sections/circle}
 
-\section{The many errors of Chris Jennings-Shaffer}\label{sec:errata}
+\section{Implementation and availability}\label{sec:availability}
 
-\input{sections/errata}
+Our calculations and code base are freely available at \url{https://github.com/chrisjenningsshaffer/cue_series}.
+All results are reproducible and formalized in Lean.
+While everyone is welcome to use our code, we do not actually recommend doing so.
+Anyone can just as easily ask a current AI model to create a similar repository from scratch.
+The code repository and written proofs were constructed entirely by Claude Opus 5.5.
 
 \appendix
 
@@ -184,9 +233,6 @@ Topol. \textbf{13} (2013), no.~5, 2809--2826; arXiv:1112.3995.
 A.~O.~L.~Atkin and P.~Swinnerton-Dyer, \emph{Some properties of partitions}, Proc. London
 Math. Soc. (3) \textbf{4} (1954), 84--106.
 
-\bibitem{JS160808132}
-C.~Babecki, C.~Jennings-Shaffer and G.~Sangston, \emph{Higher order smallest parts functions and rank-crank moment inequalities from Bailey pairs}, arXiv:1608.08132 (2016).
-
 \bibitem{BF}
 C.~Ballantine and B.~Feigon, \emph{Truncated theta series related to the Jacobi triple product
 identity}, Discrete Math. \textbf{348} (2025), no.~2, Paper No.~114319; arXiv:2401.04019.
@@ -239,30 +285,6 @@ K.~Bringmann, \emph{Asymptotics for rank partition functions}, Trans. Amer. Math
 K.~Bringmann, C.~Cossaboom and W.~Craig, \emph{Overpartitions with parts separated by
 parity}, Canad. Math. Bull. \textbf{69} (2026), 1043--1053; arXiv:2507.16769.
 
-\bibitem{JS161208219}
-K.~Bringmann, C.~Jennings-Shaffer and K.~Mahlburg, \emph{On a modularity conjecture of Andrews, Dixit, Schultz, and Yee for a variation of Ramanujan's $\omega(q)$}, arXiv:1612.08219 (2016).
-
-\bibitem{JS180603217}
-K.~Bringmann, C.~Jennings-Shaffer, K.~Mahlburg and R.~Rhoades, \emph{Peak positions of strongly unimodal sequences}, arXiv:1806.03217 (2018).
-
-\bibitem{JS180906089}
-K.~Bringmann, C.~Jennings-Shaffer and K.~Mahlburg, \emph{Proofs and reductions of various conjectured partition identities of Kanade and Russell}, arXiv:1809.06089 (2018).
-
-\bibitem{JS181203709}
-K.~Bringmann and C.~Jennings-Shaffer, \emph{Unimodal sequence generating functions arising from partition ranks}, arXiv:1812.03709 (2018).
-
-\bibitem{JS190701236}
-K.~Bringmann and C.~Jennings-Shaffer, \emph{Some $q$-series identities extending work of Andrews, Crippa, and Simon on sums of divisors functions}, arXiv:1907.01236 (2019).
-
-\bibitem{JS191003036}
-K.~Bringmann, C.~Jennings-Shaffer and K.~Mahlburg, \emph{On a Tauberian theorem of Ingham and Euler--Maclaurin summation}, arXiv:1910.03036 (2019).
-
-\bibitem{JS191010790}
-K.~Bringmann, C.~Jennings-Shaffer and K.~Mahlburg, \emph{The asymptotic distribution of the rank for unimodal sequences}, arXiv:1910.10790 (2019).
-
-\bibitem{JS210505660}
-K.~Bringmann, C.~Jennings-Shaffer and A.~Milas, \emph{Graph schemes, graph series, and modularity}, arXiv:2105.05660 (2021).
-
 \bibitem{BringmannLovejoy}
 K.~Bringmann and J.~Lovejoy, \emph{Overpartitions and class numbers of binary quadratic
 forms}, arXiv:0712.0631 (2007).
@@ -280,11 +302,6 @@ applications to partitions without sequences}, Amer. J. Math. \textbf{133} (2011
 \bibitem{BringmannOno06}
 K.~Bringmann and K.~Ono, \emph{The $f(q)$ mock theta function conjecture and partition
 ranks}, Invent. Math. \textbf{165} (2006), 243--266.
-
-\bibitem{BDS}
-P.~Bruin, M.~Derickx and M.~Stoll, \emph{Elliptic curves with a point of order
-$13$ defined over cyclic cubic fields}, Funct. Approx. Comment. Math. \textbf{65}
-(2021), 191--197.
 
 \bibitem{Bruinier}
 J.~H.~Bruinier, \emph{Borcherds Products on O(2,$l$) and Chern Classes of Heegner Divisors},
@@ -310,11 +327,6 @@ arXiv:2303.14025 (2023).
 \bibitem{ChanHoMao}
 S.~H.~Chan, T.~P.~N.~Ho and R.~Mao, \emph{Truncated series from the quintuple product identity},
 J. Number Theory \textbf{169} (2016), 420--438.
-
-\bibitem{ChenXuYin}
-D.~Chen, T.~Xu and S.~Yin, \emph{Congruences modulo powers of $7$ for
-$k$-elongated plane partitions}, Ramanujan J. \textbf{71} (2026), no.~4,
-Paper No.~47; arXiv:2508.09723.
 
 \bibitem{ChenYao}
 Y.~Chen and O.~X.~M.~Yao, \emph{Proofs of some conjectures of Merca on truncated series involving
@@ -410,14 +422,8 @@ F.~G.~Garvan, \emph{Congruences for Andrews' spt-function modulo powers of $5$,
 $7$ and $13$}, Trans. Amer. Math. Soc. \textbf{364} (2012), no.~9, 4847--4873;
 arXiv:1011.1955.
 
-\bibitem{JS13061521}
-F.~Garvan and C.~Jennings-Shaffer, \emph{Hecke-type congruences for Andrews' spt-function modulo $16$ and $32$}, Int. J. Number Theory, doi:10.1142/S1793042113500991; arXiv:1306.1521.
-
 \bibitem{JS13113680}
 F.~Garvan and C.~Jennings-Shaffer, \emph{The spt-crank for overpartitions}, arXiv:1311.3680 (2013).
-
-\bibitem{JS150106843}
-F.~Garvan and C.~Jennings-Shaffer, \emph{Exotic Bailey--Slater SPT-functions II: Hecke--Rogers-type double sums and Bailey pairs from groups A, C, E}, Adv. Math. \textbf{299} (2016), 605--639; arXiv:1501.06843.
 
 \bibitem{GasperRahman}
 G.~Gasper and M.~Rahman, \emph{Basic Hypergeometric Series}, 2nd ed., Encyclopedia
@@ -443,10 +449,6 @@ V.~J.~W.~Guo and J.~Zeng, \emph{Two truncated identities of Gauss}, J. Combin. T
 \bibitem{Hajij}
 M.~Hajij, \emph{The Bubble skein element and applications}, J. Knot Theory
 Ramifications \textbf{23} (2014), no.~14, Paper No.~1450076; arXiv:1212.2224.
-
-\bibitem{HeLiu}
-B.~He and S.~Liu, \emph{A conjecture of Merca on nonnegativity of theta series}, J. Number
-Theory \textbf{269} (2025), 17--36.
 
 \bibitem{Hejhal}
 D.~A.~Hejhal, \emph{The Selberg Trace Formula for PSL(2,$\mathbb R$), Volume~2}, Lecture
@@ -481,27 +483,6 @@ series}, Messenger of Math. \textbf{57} (1928), 169--187.
 \bibitem{JS14025098}
 C.~Jennings-Shaffer, \emph{Higher order spt functions for overpartitions, overpartitions with smallest part even, and partitions without repeated odd parts}, arXiv:1402.5098 (2014).
 
-\bibitem{JS14041883}
-C.~Jennings-Shaffer, \emph{Rank and crank moments for partitions without repeated odd parts}, arXiv:1404.1883 (2014).
-
-\bibitem{JS14085061}
-C.~Jennings-Shaffer, \emph{Congruences for partition pairs with conditions}, arXiv:1408.5061 (2014).
-
-\bibitem{JS14085395}
-C.~Jennings-Shaffer, \emph{Exotic Bailey--Slater SPT-functions I: Group A}, arXiv:1408.5395 (2014).
-
-\bibitem{JS150405120}
-C.~Jennings-Shaffer, \emph{Exotic Bailey--Slater SPT-functions III: Bailey pairs from groups B, F, G, and J}, arXiv:1504.05120 (2015).
-
-\bibitem{JS150506467}
-C.~Jennings-Shaffer, \emph{Two partition functions with congruences modulo $3$, $5$, $7$, and $13$}, arXiv:1505.06467 (2015).
-
-\bibitem{JS150605344}
-C.~Jennings-Shaffer, \emph{Some smallest parts functions from variations of Bailey's lemma}, arXiv:1506.05344 (2015).
-
-\bibitem{JS150605354}
-C.~Jennings-Shaffer, \emph{Ranks for two partition quadruple functions}, arXiv:1506.05354 (2015).
-
 \bibitem{JSOverpartition}
 C.~Jennings-Shaffer, \emph{Overpartition rank differences modulo $7$ by Maass
 forms}, J. Number Theory \textbf{163} (2016), 331--358.
@@ -513,18 +494,6 @@ Soc. \textbf{371} (2019), no.~1, 249--277; arXiv:1601.06674.
 
 \bibitem{JS170600521}
 C.~Jennings-Shaffer and H.~Swisher, \emph{Mock modularity of the $M_d$-rank of overpartitions}, J. Math. Anal. Appl. \textbf{466} (2018), no.~2, 1144--1189; arXiv:1706.00521.
-
-\bibitem{JS171107288}
-C.~Jennings-Shaffer, D.~R.~Skinner and E.~C.~Waymire, \emph{When fourth moments are enough}, arXiv:1711.07288 (2017).
-
-\bibitem{JS180511319}
-C.~Jennings-Shaffer and D.~Reihill, \emph{Asymptotic formulas related to the $M_2$-rank of partitions without repeated odd parts}, arXiv:1805.11319 (2018).
-
-\bibitem{JS200111368}
-C.~Jennings-Shaffer and A.~Milas, \emph{On $q$-series identities for false theta series}, arXiv:2001.11368 (2020).
-
-\bibitem{JS200513620}
-C.~Jennings-Shaffer and A.~Milas, \emph{Further $q$-series identities and conjectures relating false theta functions and characters}, arXiv:2005.13620 (2020).
 
 \bibitem{KimKoo}
 C.~H.~Kim and J.~K.~Koo, \emph{Generation of Hauptmoduln of $\Gamma_1(N)$ by
@@ -554,14 +523,6 @@ Y.~Lee and Y.~K.~Park, \emph{The level $13$ analogue of the Rogers--Ramanujan
 continued fraction and its modularity}, J. Number Theory \textbf{168} (2016),
 306--333.
 
-\bibitem{LeePark2020}
-Y.~Lee and Y.~K.~Park, \emph{Ramanujan's function $k(\tau)=r(\tau)r^2(2\tau)$ and
-its modularity}, Open Math. \textbf{18} (2020), 1727--1741.
-
-\bibitem{Liu}
-Z.-G.~Liu, \emph{On certain identities of Ramanujan}, J. Number Theory \textbf{83}
-(2000), 59--75.
-
 \bibitem{LiuLiao}
 J.-C.~Liu and K.-L.~Liao, \emph{On the positive coefficients of two families of $q$-series},
 Exp. Math., published online 2025; arXiv:2411.04726.
@@ -569,10 +530,6 @@ Exp. Math., published online 2025; arXiv:2411.04726.
 \bibitem{Lovejoy14}
 J.~Lovejoy, \emph{Bailey pairs and indefinite quadratic forms}, J. Math. Anal. Appl.
 \textbf{410} (2014), no.~2, 1002--1013.
-
-\bibitem{MNDS}
-M.~S.~Mahadeva Naika, B.~N.~Dharmendra and K.~Shivashankara, \emph{A continued
-fraction of order twelve}, Cent. Eur. J. Math. \textbf{6} (2008), 393--404.
 
 \bibitem{Mao}
 R.~Mao, \emph{Asymptotics for the coefficients of the truncated theta series}, Appl. Math.
@@ -657,10 +614,6 @@ N.~A.~Smoot, \emph{A congruence family for $2$-elongated plane partitions: an
 application of the localization method}, J. Number Theory \textbf{242} (2023),
 112--153; arXiv:2111.07131.
 
-\bibitem{SmootClassification}
-N.~A.~Smoot, \emph{On the classification of modular congruence families},
-preprint (2024); arXiv:2403.10681.
-
 \bibitem{Storzer}
 M.~Storzer, \emph{$q$-Series, their Modularity, and Nahm's Conjecture}, Ph.D. thesis,
 Rheinische Friedrich-Wilhelms-Universit\"at Bonn, 2024.
@@ -693,10 +646,6 @@ H.~Wu, \emph{Positivity of Jacobi theta tails with finite denominators}, preprin
 \bibitem{WuUni}
 H.~Wu, \emph{Unimodality and coefficientwise inequalities for Jacobi tails with finite
 denominators}, preprint, Zenodo (2026), doi:10.5281/zenodo.24152756.
-
-\bibitem{Xia}
-E.~X.~W.~Xia, \emph{New truncated sums on the Jacobi triple product identity and the quintuple
-product identity}, J. Number Theory \textbf{281} (2026), 562--587.
 
 \bibitem{Zagier}
 D.~Zagier, \emph{The dilogarithm function}, in: Frontiers in Number Theory, Physics,

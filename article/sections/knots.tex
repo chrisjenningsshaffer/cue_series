@@ -37,11 +37,8 @@ its coefficient of $h^2$ is an explicit positive number in the cubic field gener
 root of $x^3+x^2+x-1$. Theorem~\ref{thm:knots-expansion} also proves the limit (5.6) of
 Osburn and Storzer.
 
-The computations are carried out in \nolinkurl{tests/test_knot_tails.py} and in the
-scripts of \nolinkurl{scripts/knot_tails/} that it runs. The script
-\texttt{make\_\allowbreak{}knot\_\allowbreak{}section.py} in the \texttt{article} directory reruns these tests
-(6 tests, all passed) and the scripts, and recomputes every number in this
-section and in Appendix~\ref{app:knots}, where the longer data are collected.
+Every number in this section and in Appendix~\ref{app:knots}, where the longer data are
+collected, is recomputed by our code (Section~\ref{sec:availability}).
 
 \subsection{Generalized Nahm sums with positive summands}\label{sub:knots-setting}
 
@@ -234,10 +231,9 @@ $\Psi_h(\lambda^*)=F(\lambda^*)/h+G_0(\lambda^*)+hG_1(\lambda^*)+h^3G_3(\lambda^
 up to an exponentially smaller error. This is the theorem.
 \end{proof}
 
-The computation of the $c_m$, or of the $d_m$, is what \nolinkurl{laplace_generic.py}
-carries out, in floating point or in interval arithmetic for any datum, with the term
-$\sigma h/24$ and the values $G_{2r-1}(\lambda^*)$ placed inside the Gaussian expectation, and
-\nolinkurl{perturbative.py} carries it out exactly over $\mathbb Q(X)$ for $8_5$.
+We carry out the computation of the $c_m$, or of the $d_m$, in floating point or in interval
+arithmetic for any datum, with the term $\sigma h/24$ and the values $G_{2r-1}(\lambda^*)$ placed
+inside the Gaussian expectation, and exactly over $\mathbb Q(X)$ for $8_5$.
 
 \subsection{The pretzel knots}\label{sub:knots-pretzel}
 
@@ -333,13 +329,12 @@ Gaussian expectation~(K6).
 \end{proof}
 
 The proof of Theorem~\ref{thm:knots-constants} is computer-assisted in one respect: the values of
-$d_1,\dots,d_4$ are the output of a finite exact computation. It was carried out by
-\nolinkurl{perturbative.py} and, for $d_1$, $d_2$, $d_3$ and $\det H'$, by
-\nolinkurl{exact_d2_independent.py}, which shares no code with it; the two agree
-exactly. Independently, \nolinkurl{laplace_generic.py} enclosed $V_1$, $C$ and
-$d_1,\dots,d_8$ in interval arithmetic, with the saddle point certified by a Krawczyk test, and the
-exact values, evaluated on the enclosure of $X$, meet these enclosures (Table~\ref{tab:knots-enclosures};
-\texttt{test\_\allowbreak{}interval\_\allowbreak{}certificates\_\allowbreak{}for\_\allowbreak{}8\_\allowbreak{}5}). The algebraic identities of the proof were checked
+$d_1,\dots,d_4$ are the output of a finite exact computation. It was carried out exactly over
+$\mathbb Q(X)$, and independently, for $d_1$, $d_2$, $d_3$ and $\det H'$, by a second computation
+that shares no code with the first; the two agree exactly. Independently,
+$V_1$, $C$ and $d_1,\dots,d_8$ were enclosed in interval arithmetic, with the saddle point certified
+by a Krawczyk test, and the exact values, evaluated on the enclosure of $X$, meet these enclosures
+(Table~\ref{tab:knots-enclosures}). The algebraic identities of the proof were checked
 in $E$ with \texttt{sympy}, and the denominators of $d_1,\dots,d_4$ are divisible only by
 the primes $2,3,5,11$.
 
@@ -432,10 +427,9 @@ subgroup of finite index of $\mathrm{SL}_2(\mathbb Z)$, with any multiplier syst
 
 \begin{proof}
 By Proposition~\ref{prop:knots-concave} and Theorem~\ref{thm:knots-obstruction} it suffices that
-$d_2\ne0$, and for each of these $(k,u)$ the interval enclosure of $d_2$, computed by
-\nolinkurl{laplace_generic.py} with a Krawczyk-certified saddle point at $40$ digits, lies in
-$[0.12,1.37]$ (Table~\ref{tab:knots-pretzel}; \texttt{test\_\allowbreak{}pretzel\_\allowbreak{}d2\_\allowbreak{}certified\_\allowbreak{}nonzero}
-for the first three).
+$d_2\ne0$, and for each of these $(k,u)$ the interval enclosure of $d_2$, computed
+with a Krawczyk-certified saddle point at $40$ digits, lies in
+$[0.12,1.37]$ (Table~\ref{tab:knots-pretzel}).
 \end{proof}
 
 The theorem concerns the series $\Phi_{k,u}$ as given by~\cite[(5.4)]{OsburnStorzer}. Its
@@ -460,7 +454,7 @@ that vanishes on torsion. At the complex embedding $X\mapsto X_2=-0.7718445063\l
 \[
   D(X_2^2)-4D(X_2)\in[3.17729327860032597635382762494,\ 3.17729327860032597635382762495],
 \]
-an enclosure computed in interval arithmetic by \nolinkurl{certify_85.py}, with the dilogarithm
+an enclosure computed in interval arithmetic, with the dilogarithm
 series at $1/z$ and an explicit bound for its tail. So the image of $\xi$ is not $0$.
 \end{proof}
 
