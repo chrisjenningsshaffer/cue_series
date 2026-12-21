@@ -5,6 +5,9 @@
 *.fdb_latexmk
 *.out
 *.pdf
+!agentic_partition_arithmetic.pdf
+!modular_equations_supplement.pdf
+!errata_supplement.pdf
 *.synctex.gz
 # measured display widths: a cache, rebuilt in about a minute
 display_widths.json
