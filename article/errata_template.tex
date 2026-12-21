@@ -1,0 +1,599 @@
+%% Template for sections/errata.tex, filled by make_errata_section.py.
+%% Every <<name>> is a value computed by the script. Do not put numbers from
+%% THE_MANY_ERRORS_OF_JENNINGS_SHAFFER.md or errata/ here by hand.
+
+Printed text is shown with its errors in red. A correction is proved unless a range is given.
+
+\newcounter{erratum}
+\newcommand{\erratum}{\par\medskip\noindent\refstepcounter{erratum}\textbf{\arabic{erratum}.}\ }
+
+
+\erratum\cite{JS13061521}, Section~1, the operator quoted from Ono:
+\[
+  T_{\chi_{12}}(\ell^2) - \chi_{12}(\ell)\textcolor{red}{\ell}(1+\ell).
+\]
+Corrected: $T_{\chi_{12}}(\ell^2)-\chi_{12}(\ell)(1+\ell)$.<<p1306_1521.onochk>>
+
+\erratum\cite{JS13061521}, Theorem~1.5, first case of the definition of $\beta$ (and the sentence after the theorem):
+\[
+  3 \quad \text{if} \quad \ell \equiv 7,\textcolor{red}{9} \pmod{24}.
+\]
+Corrected: $3$ if $\ell\equiv 5,7\pmod{24}$.<<p1306_1521.chk>>
+
+\erratum\cite{JS13061521}, Theorem~2.3, quoted from Garvan:
+\begin{align*}
+  \ell\Xi(z)\eta(z)\Delta(z)^{s_\ell}
+  &= -\sum_{n=0}^{s_\ell} c_{n,\ell}E_4(z)^{3n-1}\Delta(z)^{s_\ell-n}\bigl(24nE_6(z)+E_4(z)E_2(z)\bigr)\\*
+  &\quad +\textcolor{red}{\chi_{12}(\ell)(1+\ell)}E_2(z)\Delta(z)^{s_\ell}.
+\end{align*}
+Corrected: $\chi_{12}(\ell)\ell(1+\ell)E_2(z)\Delta(z)^{s_\ell}$ in the last term.<<p1306_1521.garvanchk>>
+
+\erratum\cite{JS13113680}, Section~6, the identity for the rank of overpartition pairs:
+\[
+  \frac{4}{(1+z)(1+z^{-1})}
+  + \sum_{n=1}^\infty \frac{(-1,-1;q)_nq^n}{(zq,z^{-1}q;q)_n}
+  = \frac{4(-q;q)_\infty^2}{\textcolor{red}{(zq,z^{-1}q;q)_\infty}}.
+\]
+Corrected: the right side is $\frac{4(-q;q)_\infty^2}{(1+z)(1+z^{-1})(zq,z^{-1}q;q)_\infty}$. Checked at $z=<<p1311_3680.zs>>$
+through $q^{<<p1311_3680.N6>>}$.<<p1311_3680.pairchk>>
+
+\erratum\cite{JS14025098}, Section~1.2:
+\[
+  \overline{\mathrm{spt2}}(n) = \overline{\mu 2}_{\textcolor{red}{2k}}(n) - \overline{\eta 2}_{\textcolor{red}{2k}}(n).
+\]
+Corrected: $\overline{\mathrm{spt2}}(n) = \overline{\mu 2}_{2}(n) - \overline{\eta 2}_{2}(n)$.<<!p1402_5098.k2>><<p1402_5098.sptchk>>
+
+\erratum\cite{JS14025098}, equation~(4.3), quoted from Bringmann, Lovejoy and Osburn:
+\[
+  (2n^2+n+2)\overline{M}_2(n) + (n^2+4n+\textcolor{red}{2})\overline{M2}_2(n) \equiv 0 \pmod{5}.
+\]
+Corrected: $(2n^2+n+2)\overline{M}_2(n) + (n^2+4n+3)\overline{M2}_2(n) \equiv 0 \pmod{5}$. Checked for $n\le<<p1402_5098.N>>$.<<!p1402_5098.n>><<p1402_5098.chk>>
+
+\erratum\cite{JS14041883}, Section~3, before Corollary~3.3: ``The overpartitions of $4$ are $4$, $\overline{4}$, $3+1$,
+$3+\overline{1}$, $\overline{3}+1$, $\overline{3}+\overline{1}$, $2+2$, \textcolor{red}{$\overline{2}+2$, $1+1+1+1$}, and
+$\overline{1}+1+1+1$''. Corrected: the list also has $2+1+1$, $\overline{2}+1+1$, $2+\overline{1}+1$ and
+$\overline{2}+\overline{1}+1$.<<!p1404_1883.pbar>><<p1404_1883.pbarchk>>
+
+\erratum\cite{JS14041883}, Theorem~4.1, third congruence:
+\[
+  \mathrm{M2spt}(5n+3)\equiv0\pmod{\textcolor{red}{3}}.
+\]
+Corrected: $\mathrm{M2spt}(5n+3)\equiv0\pmod{5}$.<<!p1404_1883.n>><<!p1404_1883.arg>><<!p1404_1883.val>><<p1404_1883.chk>>
+
+\erratum\cite{JS14085061}, Section~1, the partition pairs counted by $\widetilde{\mathrm{pp}}(m)$: ``where each part of
+$\pi_2$ is strictly between $s(\pi_1)$ and $2s(\textcolor{red}{\pi_2})$''. Corrected: $2s(\pi_1)$.<<!p1408_5061.pairs>><<p1408_5061.pairschk>>
+
+\erratum\cite{JS14085061}, Theorem~1.3, the definition of $B_0$:
+\[
+  B_0(q) = -\frac{\zeta_5+\zeta_5^4}{(q^5;q^5)_\infty}
+  \left(q^{\textcolor{red}{15}}\Sigma(7,10,15) +q^{25}\Sigma(13,25,15)\right).
+\]
+Corrected: $q^{12}\Sigma(7,10,15)$ in place of $q^{15}\Sigma(7,10,15)$.<<!p1408_5061.e>><<!p1408_5061.N>><<p1408_5061.chk>>
+
+\erratum\cite{JS14085061}, Lemma~4.2, the third term on the right side:
+\[
+  \Sigma\bigl(b_2,a_1a_2a_3a_4a_5a_6\textcolor{red}{b_3^4},q\bigr).
+\]
+Corrected: $\Sigma(b_2,a_1a_2a_3a_4a_5a_6b_2^4,q)$.<<p1408_5061.l42>>
+
+\erratum\cite{JS14085061}, Proposition~4.3, equation~(4.2), with $[z;q]_\infty=(z,q/z;q)_\infty$:
+\begin{align*}
+  &\Sigma(1,-26,15) + q\Sigma(1,-11,15) + q^{2}\Sigma(4,-14,15) + q^{6}\Sigma(4,1,15)\\*
+  &\qquad= -\frac{[q^{2};q^{5}]_\infty}{[q;q^{5}]_\infty}\left(q^{13}\Sigma(10,10,15)+q^{23}\Sigma(10,25,15)\right)
+  + \frac{(q^3;q^3)_\infty^3}{(q^5;q^5)_\infty[q;q^{\textcolor{red}{15}}]_\infty^2}.
+\end{align*}
+Corrected: $[q;q^5]_\infty^2$ in place of $[q;q^{15}]_\infty^2$.<<!p1408_5061.e42>><<p1408_5061.e42chk>>
+
+\erratum\cite{JS14085395}, Theorem~1.4, the second sum on the left-hand side:
+\[
+  \sum_{n=-\infty}^\infty \frac{q^{6n^2+5n+1}}{(1-\zeta_5\textcolor{red}{z}q^{3n+1})(1-\zeta_5^{-1}q^{3n+1})}.
+\]
+Corrected: $(1-\zeta_5q^{3n+1})$ in place of $(1-\zeta_5zq^{3n+1})$.<<p1408_5395.chk1>>
+
+\erratum\cite{JS14085395}, Theorem~1.7, the right-hand side:
+\[
+  (q^{49};q^{49})_\infty\left(A_{370}(q^7)+qA_{371}(q^7)+\dotsb+q^5A_{375}(q^7)+q^6A_{376}(q^{\textcolor{red}{6}})\right).
+\]
+Corrected: $q^6A_{376}(q^7)$.<<!p1408_5395.first17>><<p1408_5395.chk2>>
+
+\erratum\cite{JS14085395}, Lemma~2.5, the first term on the right-hand side:
+\[
+  g(\textcolor{red}{3\ell^2-3b\ell-2\ell},q^{3\ell^2}).
+\]
+Corrected: $g(q^{3\ell^2-3b\ell-2\ell},q^{3\ell^2})$.<<p1408_5395.chk3>>
+
+\erratum\cite{JS14085395}, Lemma~2.7, the last identity:
+\[
+  h(z,q)+h(\textcolor{red}{z/q},q)=0.
+\]
+Corrected: $h(z,q)+h(q/z,q)=0$.<<p1408_5395.chk4>>
+
+\erratum\cite{JS150106843}, after Theorem~2.4, among the coefficients shown to be zero:
+$q^{5n+\textcolor{red}{4}}$ in $S_{C1}(\zeta_5,q)$. Corrected: $q^{5n+3}$ in $S_{C1}(\zeta_5,q)$.<<!p1501_06843.c1e>><<!p1501_06843.c1v>><<!p1501_06843.c1N>><<p1501_06843.c1chk>>
+
+\erratum\cite{JS150106843}, after Theorem~2.5 (twice): $\mathrm{spt}_{A3}(5n+\textcolor{red}{3})\equiv 0\pmod{5}$. Corrected:
+$\mathrm{spt}_{A3}(5n+1)\equiv 0\pmod{5}$.<<!p1501_06843.a3n>><<!p1501_06843.a3arg>><<!p1501_06843.a3>><<!p1501_06843.a3N>><<p1501_06843.a3chk>>
+
+\erratum\cite{JS150106843}, Theorem~2.8, a term of the dissection of $(1-\zeta_5)(1-\zeta_5^{-1})S_{C5}(\zeta_5,q)$:
+\[
+  \textcolor{red}{-}2(\zeta_5+\zeta_5^{-1})q^2\frac{(q^{50};q^{50})_\infty[q^{15};q^{50}]_\infty}{[q^{10};q^{25}]_\infty}.
+\]
+Corrected: $+2(\zeta_5+\zeta_5^{-1})q^2$ in place of $-2(\zeta_5+\zeta_5^{-1})q^2$.<<!p1501_06843.c5first>><<p1501_06843.c5chk>>
+
+\erratum\cite{JS150106843}, Theorem~2.8, the dissection of $S_{E2}(\zeta_3,q)$:
+\[
+  S_{E2}(\zeta_3,q) = -q\frac{(q^{18};q^{18})_\infty(q^9;q^9)_\infty}{(q^3;q^3)_\infty}
+  + \textcolor{red}{q^2}\frac{(q^{18};q^{18})_\infty^4}{(q^9;q^9)_\infty^2(q^6;q^6)_\infty}.
+\]
+Corrected: $2q^2$ in place of $q^2$. Checked through $q^{<<p1501_06843.N3>>}$.<<!p1501_06843.e2>><<p1501_06843.e2chk>>
+
+\erratum\cite{JS150106843}, Proposition~5.2, the dissection of $R_1(\zeta_3,q)$:
+\begin{align*}
+  R_1(\zeta_3,q) &= \frac{(q^9;q^9)_\infty^4(q^6;q^6)_\infty}{(q^3;q^3)_\infty^2(q^{18};q^{18})_\infty^2}
+  - 4q\frac{(q^{18};q^{18})_\infty(q^9;q^9)_\infty}{(q^3;q^3)_\infty}\\*
+  &\quad + \textcolor{red}{q^2}\frac{(q^{18};q^{18})_\infty^4}{(q^9;q^9)_\infty^2(q^6;q^6)_\infty}.
+\end{align*}
+Corrected: $4q^2$ in place of $q^2$. Checked through $q^{<<p1501_06843.N3>>}$.<<!p1501_06843.r1>><<p1501_06843.r1chk>>
+
+\erratum\cite{JS150405120}, Proposition~5.2, the summand on the left of~(5.7), and the same with $\zeta_7$ in~(5.8):
+\[
+  \frac{(1-\zeta_5)(1-\zeta_5^{-1})q^n(1+q^{2n})}{(1-\zeta_5q^{2n})(1-\textcolor{red}{\zeta_5}q^{2n})}.
+\]
+Corrected: $(1-\zeta_5^{-1}q^{2n})$, and $(1-\zeta_7^{-1}q^{2n})$ in~(5.8).<<p1504_05120.chk1>>
+
+\erratum\cite{JS150506467}, Section~1, an example in the notation of Zwegers:
+\[
+  \frac{q^2}{E(9)P(1)}\sum_{n=-\infty}^\infty\frac{(-1)^nq^{\frac{9n^2+15n}{2}}}{(1-q^{9n+3})}
+  =\textcolor{red}{i}q^{\frac18}\mu(3\tau,3\tau;9\tau).
+\]
+Corrected: $-iq^{\frac18}\mu(3\tau,3\tau;9\tau)$.<<p1505_06467.chk4>>
+
+\erratum\cite{JS150605344}, Introduction, the congruence of Ahlgren, Bringmann and Lovejoy, for $\ell\ge5$ prime, $m\ge1$
+and $\left(\frac{-n}{\ell}\right)=1$:
+\[
+  \mathrm{spt}\left(\frac{\ell^{\textcolor{red}{2}}n+1}{24}\right)\equiv 0\pmod{\ell^m}.
+\]
+Corrected: $\ell^{2m}$ in place of $\ell^2$.<<!p1506_05344.ell>><<!p1506_05344.m>><<!p1506_05344.n>><<!p1506_05344.a>><<!p1506_05344.r>><<!p1506_05344.mod>><<p1506_05344.chk>>
+
+\erratum\cite{JS150605344}, Section~2, the definitions of $S_{F1}(q)$ and of $S_X(z,q)$ for $X=L_i,F1,G_i$:
+\[
+  S_{F1}(q)=\sum_{n=\textcolor{red}{1}}^\infty \mathrm{spt}_{F1}(n)q^n,\qquad
+  S_{X}(z,q)=\sum_{n=\textcolor{red}{1}}^\infty\sum_{m=-\infty}^\infty M_{X}(m,n)z^mq^n.
+\]
+Corrected: $\sum_{n=0}^\infty$ in both.<<p1506_05344.f1chk>>
+
+\erratum\cite{JS150605344}, Section~2, the combinatorial interpretation of $\mathrm{spt}_{L9}$: ``the number of occurrences of
+the smallest part in the partition pairs $(\pi_1,\pi_2)$ of $n$, where $s(\pi_1)<s(\pi_2)$ and all parts of $\pi_2$ larger than
+$2s(\textcolor{red}{\pi_2})$ must be even''. Corrected: $2s(\pi_1)$.<<!p1506_05344.l9n>><<p1506_05344.l9chk>>
+
+\erratum\cite{JS150605344}, Lemma~2.5, equation~(2.21), quoted from Lovejoy, for $(\alpha,\beta)$ a Bailey pair relative
+to $(a^2q^2,q^2)$:
+\[
+  \sum_{n=0}^\infty (aq;q)_{\textcolor{red}{n}}\,q^{2n}\beta_n
+  =\frac{(aq;q)_\infty}{\textcolor{red}{(a^2q^4;q^2)_\infty}}
+  \sum_{r,n\ge 0}\frac{q^{\frac{n(n+1)}{2}+2nr+2r+n}a^n}{1-aq^{2r+1}}\alpha_r.
+\]
+Corrected: $(aq;q)_{2n}$ on the left and $(q^2,a^2q^4;q^2)_\infty$ in the denominator on the right. Checked for the
+coefficient of each $\alpha_r$ with $r\le<<p1506_05344.l7R>>$.<<p1506_05344.l7chk>>
+
+\erratum\cite{JS150605354}, Section~1, the definitions of $F$ and $G$:
+\begin{align*}
+  F(\rho_1,\rho_2,z;q)&=\frac{(q;q)_\infty}{(z,z^{-1},\rho_1,\rho_2;q)_\infty}
+  \sum_{n=1}^\infty\frac{(z,z^{-1},\rho_1,\rho_2;q)_n\left(\frac{q}{\textcolor{red}{\rho_2}\rho_2}\right)^n}{(q;q)_{2n}},\\*
+  G(\rho_1,\rho_2,z;q)&=\frac{(q;q)_\infty}{(z,z^{-1},\rho_1,\rho_2;q)_\infty}
+  \sum_{n=1}^\infty\frac{(z,z^{-1},\rho_1,\rho_2;q)_n\left(\frac{q^2}{\textcolor{red}{\rho_2}\rho_2}\right)^n}{(q;q)_{2n}}.
+\end{align*}
+Corrected: $\rho_1\rho_2$ in both.<<p1506_05354.chk>>
+
+\erratum\cite{JSOverpartition}, Corollary~2.2, the definition of $P(a,c;\tau)$:
+\[
+  P(a,c;\tau)=\frac{(-q;q)_\infty\textcolor{red}{(q^2;q^2)_\infty}}{(q;q)_\infty[\zeta_c^{2a};q^2]_\infty}.
+\]
+Corrected: $(q^2;q^2)_\infty^2$ in place of $(q^2;q^2)_\infty$.<<p1601_06671.c22chk>>
+
+\erratum\cite{JSOverpartition}, Corollary~3.2, for $A=\left(\begin{smallmatrix}\alpha&\beta\\\gamma&\delta\end{smallmatrix}\right)\in
+\Gamma_0(2)\cap\Gamma_0(c)$:
+\begin{align*}
+  N(a,c;A\tau)
+  &=\nu({}^2A)^{-3}(-1)^{\beta+\frac{\alpha-1}{2}+\frac{\textcolor{red}{\alpha}\gamma}{c}}
+  \exp\left(-\pi i\left(\frac{-2a^2\gamma\delta}{c^2}+\frac{2a(1-\delta)}{c}+\frac{\alpha\beta}{2}\right)\right)\\*
+  &\quad\times\sqrt{\gamma\tau+\delta}\,N(a\delta,c;\tau).
+\end{align*}
+Corrected: $(-1)^{\beta+\frac{\alpha-1}{2}+\frac{a\gamma}{c}}$.<<p1601_06671.c32chk>>
+
+\erratum\cite{JSOverpartition}, Section~4, $P(a,c;\tau)$ through the Klein forms:
+\[
+  P(a,c;\tau)=\frac{-\zeta_c^{\textcolor{red}{a}}\eta(2\tau)}{\eta(\tau)^2\,t_{0,\frac{2a}{c}}(2\tau)}.
+\]
+Corrected: $-\zeta_c^{-a}$, with $t$ and $P$ as corrected above.<<p1601_06671.pkchk>>
+
+\erratum\cite{JSOverpartition}, Proposition~5.2, for $A\in\Gamma_1(14)\cap\Gamma_0(98)$:
+\[
+  N_7(k;\textcolor{red}{\tau})=\nu({}^2A)^{-3}(-1)^{\beta+\frac{\alpha-1}{2}}i^{-\alpha\beta}\sqrt{\gamma\tau+\delta}\,N_7(k;\tau).
+\]
+Corrected: $N_7(k;A\tau)$ on the left.<<p1601_06671.p52chk>>
+
+\erratum\cite{JSOverpartition}, Section~5, for $f_{N,\rho}(\tau)=q^{\frac{(N-2\rho)^2}{8N}}(q^{\rho},q^{N-\rho},q^N;q^N)_\infty$:
+``We note that $\textcolor{red}{f_{N,\rho}(\tau)}=f_{N,N+\rho}(\tau)=f_{N,-\rho}(\tau)$.'' Corrected:
+$f_{N,N+\rho}(\tau)=f_{N,-\rho}(\tau)=-f_{N,\rho}(\tau)$.<<p1601_06671.fchk>>
+
+\erratum\cite{JSOverpartition}, Corollary~6.2 (also \cite{JSM2}, Proposition~5.1, and \cite{JS170600521},
+Corollary~2.2), the function $k$ in the lower bound $\tilde\nu(u,w)$ for the orders of $\tilde\mu$:
+\[
+  k(u,w)=\begin{cases}\nu(\{u\},\{w\})&\text{if }\textcolor{red}{\{u\}-\{w\}\ne\pm\frac12},\\[2pt]
+  \min\bigl(\frac18,\nu(\{u\},\{w\})\bigr)&\text{if }\textcolor{red}{\{u\}-\{w\}=\pm\frac12}.\end{cases}
+\]
+Corrected: $k(u,w)=\nu(\{u\},\{w\})$ if $|\{u\}-\{w\}|<\frac12$, and $\frac12|\{u\}-\{w\}|-\frac18$ if
+$|\{u\}-\{w\}|\ge\frac12$ (Proposition~\ref{prop:mu-orders}).
+
+\erratum\cite{JSOverpartition}, Proposition~6.5, the invariant order of $P(a,c;\tau)$ at the cusp $\frac{\alpha}{\gamma}$
+for $\gamma$ odd:
+\[
+  \frac{1}{4}\left\{\frac{\textcolor{red}{a}\gamma}{c}\right\}-\frac{1}{4}\left\{\frac{\textcolor{red}{a}\gamma}{c}\right\}^2-\frac{1}{16}.
+\]
+Corrected: $\frac14\{\frac{2a\gamma}{c}\}-\frac14\{\frac{2a\gamma}{c}\}^2-\frac1{16}$.<<p1601_06671.p65chk>>
+
+\erratum\cite{JSM2}, Section~4, before (4.6), for $f_{N,\rho}(\tau)=q^{\frac{(N-2\rho)^2}{8N}}(q^{\rho},q^{N-\rho},q^N;q^N)_\infty$:
+``We note that $\textcolor{red}{f_{N,\rho}(\tau)}=f_{N,-\rho}(\tau)=f_{N,\rho+N}(\tau)$''. Corrected:
+$f_{N,-\rho}(\tau)=f_{N,\rho+N}(\tau)=-f_{N,\rho}(\tau)$.<<p1601_06674.fchk>>
+
+\erratum\cite{JS160808132}, Introduction, the third Bailey pair quoted from \cite{JS13113680}, relative to $(1,q^2)$:
+\[
+  \beta_n=\frac{1}{(-q,q^2;q^2)_n},\qquad
+  \alpha_n=(-1)^n\textcolor{red}{2}q^{2n^2-n}(1+q^{2n})\quad\text{if } n\ge1.
+\]
+Corrected: $\alpha_n=(-1)^nq^{2n^2-n}(1+q^{2n})$.<<!p1608_08132.pairn>><<p1608_08132.pairchk>>
+
+\erratum\cite{JS160808132}, Corollary~2.2(13), the second sum in $R_{X4}(z,q)$:
+\[
+  \sum_{n=1}^{\infty}\frac{(1-z)(1-z^{-1})q^{8n^2+\textcolor{red}{2}}(1+q^{4n})}{(1-zq^{4n})(1-z^{-1}q^{4n})}.
+\]
+Corrected: $q^{8n^2+2n}$.<<p1608_08132.r42chk>>
+
+\erratum\cite{JS160808132}, Table~1, the range for $M^{X4}_{2k}(n)>N^{X4}_{2k}(n)$: $n\ge\textcolor{red}{1}$. Corrected:
+$n\ge2$.<<p1608_08132.x4chk>>
+
+\erratum\cite{JS160808132}, Corollary~2.3:
+\[
+  \sum_{n=1}^\infty\left(\eta^{A5}_{2k}(n)-\eta^{A3}_{2k}(n)\right)q^n
+  =\sum_{n_k\ge\dotsb\ge n_1\ge1}\frac{q^{\textcolor{red}{n_1}+\dotsb+n_k}}
+  {(q^{n_1+1};q)_{n_1}(q^{n_1};q)_{\infty}(1-q^{n_k})^{2}\dotsm(1-q^{n_2})^2}\sum_{j=0}^{n_1-2}q^{jn_1}.
+\]
+Corrected: $q^{2n_1+n_2+\dotsb+n_k}$.<<p1608_08132.cor23chk>>
+
+\erratum\cite{JS160808132}, Section~4, twice: ``To determine what the functions $\mathrm{spt}^X_{\textcolor{red}{2k}}(n)$ are
+counting'' and ``we expect to find that $\mathrm{spt}^X_{\textcolor{red}{2k}}(n)$ is the number of vector partitions [\dots]
+weighted by $\omega_k$''. Corrected: $\mathrm{spt}^X_{k}(n)$.
+
+\erratum\cite{JS160808132}, Definition~4.1, $S^{X5}$: ``the parts $m$ of $\pi_3$ are distinct and satisfy $n+1\leq m$; and
+the parts $m$ of $\textcolor{red}{\pi_3}$ satisfy $n+1\leq m \leq 2n-1$''. Corrected: the second condition is on $\pi_4$.<<p1608_08132.x5chk>>
+
+\erratum\cite{JS161208219}, Lemma~4.2, the elliptic transformation of $\widehat{G}$:
+\begin{align*}
+&\widehat{G}(z_1+n_1\tau+m_1,z_2+n_2\tau+m_2,z_3+n_3\tau+m_3)\\*
+&\quad=(-1)^{n_1+\frac{n_2}{2}+\frac{n_3}{2}+m_1+\frac{m_2}{2}+\frac{m_3}{2}}
+\zeta_1^{\textcolor{red}{n_1-n_2-n_3}}\zeta_2^{\frac{n_2}{4}-\frac{n_1}{2}}\zeta_3^{\frac{n_3}{4}-\frac{n_1}{2}}
+q^{\frac{n_1^2}{2}+\frac{n_2^2}{8}+\frac{n_3^2}{8}-\frac{n_1n_2}{2}-\frac{n_1n_3}{2}}\widehat{G}(z_1,z_2,z_3).
+\end{align*}
+Corrected: $\zeta_1^{n_1-\frac{n_2}{2}-\frac{n_3}{2}}$.<<p1612_08219.ellchk>>
+
+\erratum\cite{JS161208219}, Section~4, the multipliers defined before Theorem~4.4 (and used in the remark
+after Theorem~1.1):
+\begin{align*}
+\chi_1\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)&:=\textcolor{red}{\psi\left(\begin{smallmatrix}a&4b\\ \frac{c}{4}&d\end{smallmatrix}\right)},\qquad
+\chi_2\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right):=\textcolor{red}{\begin{cases}i^{\frac{c}{8}}(-1)^{\frac{d-1}{4}} & \text{if } 8\mid c,\\
+ie^{-\frac{\pi ic}{16}} & \text{if } 4\parallel c,\end{cases}}\\*
+\chi_4\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)&:=\textcolor{red}{\frac{\psi\left(\begin{smallmatrix}a&2b\\ \frac{c}{2}&d\end{smallmatrix}\right)^5}{\psi\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)^2\psi\left(\begin{smallmatrix}a&4b\\ \frac{c}{4}&d\end{smallmatrix}\right)^2}}.
+\end{align*}
+Corrected:
+\[
+  \chi_1:=\psi\left(\begin{smallmatrix}a&4b\\ \frac{c}{4}&d\end{smallmatrix}\right)^3,\qquad \chi_2:=\psi\left(\begin{smallmatrix}a&4b\\ \frac{c}{4}&d\end{smallmatrix}\right)^{-3},\qquad \chi_4:=\frac{\psi\left(\begin{smallmatrix}a&2b\\ \frac{c}{2}&d\end{smallmatrix}\right)^2}{\psi\left(\begin{smallmatrix}a&4b\\ \frac{c}{4}&d\end{smallmatrix}\right)},
+\]
+the last with $f_4$ corrected as in the next entry. For $\chi_2$, checked at $<<p1612_08219.n2>>$ matrices in $\Gamma$.<<p1612_08219.multchk>>
+
+\erratum\cite{JS161208219}, Theorem~4.4~iii), and the definition of $f_4$ before it:
+\[
+  L\left(\widehat{P}_\omega\right)=\frac{e^{\frac{3\pi i}{4}}\sqrt{2}}{\pi} f_1f_2
+  -\frac{\textcolor{red}{e^{\frac{\pi i}{4}}}}{2\sqrt{2}\pi}f_3f_4,\qquad
+  f_4(\tau):= v^{\frac12}\frac{\eta(-2\overline{\tau})^{\textcolor{red}{5}}}
+  {\textcolor{red}{\eta(-\overline{\tau})^2}\eta(-4\overline{\tau})^{\textcolor{red}{2}}}.
+\]
+Corrected:
+\[
+  L\left(\widehat{P}_\omega\right)=\frac{e^{\frac{3\pi i}{4}}\sqrt{2}}{\pi} f_1f_2
+  -\frac{1}{2\sqrt{2}\pi}f_3f_4,\qquad
+  f_4(\tau):= v^{\frac12}\frac{\eta(-2\overline{\tau})^2}{\eta(-4\overline{\tau})}.
+\]
+Checked numerically at $<<p1612_08219.points>>$ points $\tau$, to $<<p1612_08219.agree>>$.<<!p1612_08219.off>><<p1612_08219.chk>>
+
+\erratum\cite{JS170600521}, Theorem~1.1(1), the first line of the holomorphic part of $\widetilde{\mathcal{O}}_d(a,b,c;\tau)$:
+\[
+  \frac{(1+\zeta_c^aq^{\frac{b}{c}})}{(1-\zeta_c^aq^{\frac{b}{c}})}
+  q^{\textcolor{red}{\frac{b^2}{c^2d^2}}}
+  \mathcal{O}_d(\zeta_c^aq^{\frac{b}{c}};q)
+  -
+  q^{-\frac{b^2}{c^2d^2}}
+  +
+  (-1)^n\zeta_c^{2na}\delta_{b,cd^2}
+\]
+Corrected: $q^{-\frac{b^2}{c^2d^2}}$ in the first term.<<!p1706_00521.odd.off>><<!p1706_00521.odd.n>><<p1706_00521.odd.chk>>
+
+\erratum\cite{JS170600521}, Theorem~1.2(1): ``where $n=\left\lfloor\frac{2b}{cd^2}\right\rfloor$, $\delta_{b,cd^2}=1$ if
+$\textcolor{red}{cd^2\mid b}$ and $\delta_{b,cd^2}=0$ otherwise''. Corrected:
+$\delta_{b,cd^2}=1$ if $cd^2\mid 2b$.<<!p1706_00521.even.case>><<!p1706_00521.even.off>><<p1706_00521.even.chk>>
+
+\erratum\cite{JS170600521}, Theorem~1.2(2), for $d\equiv0\pmod4$ and $c$ odd (the same $S_d(r,c;\cdot)$ appears in the
+display after it):
+\begin{align*}
+  \frac{(1+\zeta_c^a)}{(1-\zeta_c^a)}\mathcal{O}_d(\zeta_c^a;q)
+  -
+  \sum_{r=1}^{c-1}(-1)^{\frac{dr}{2}}\zeta_c^{-ar}S_{d}\left(\textcolor{red}{r,c};
+  \frac{c^2d^2\tau}{2}\right)
+  &=
+  \widetilde{\mathcal{O}}_d(a,0,c;\tau)
+  \\*&\quad
+  -
+  \sum_{r=1}^{c-1}(-1)^{\frac{dr}{2}} \zeta_c^{-ar}\widetilde{S}_{d}\left(\textcolor{red}{r,c};
+  \frac{c^2d^2\tau}{2}\right).
+\end{align*}
+Corrected: $S\bigl(2r,2c;\frac{c^2d^2\tau}{2}\bigr)$ and
+$\widetilde{S}\bigl(2r,2c;\frac{c^2d^2\tau}{2}\bigr)$.<<!p1706_00521.p2.case>><<!p1706_00521.p2.tau>><<!p1706_00521.p2.diff>><<p1706_00521.p2.chk>>
+
+\erratum\cite{JS170600521}, equation~(2.4):
+\[
+  \textcolor{red}{f_{N,\rho}(\tau)}=f_{N,-\rho}(\tau)=f_{N,\rho+N}(\tau).
+\]
+Corrected: $f_{N,-\rho}(\tau)=f_{N,\rho+N}(\tau)=-f_{N,\rho}(\tau)$.<<p1706_00521.fmodchk>>
+
+\erratum\cite{JS170600521}, Proposition~3.4, the case $d\equiv0\pmod 4$ (the same in (3.9)), whose sum
+includes $k=\frac{d}{4}$:
+\[
+  \sum_{k=0}^{\frac{d}{2}-1}(-1)^{k+1}\frac{\eta(2\tau)\eta(\frac{d^2\tau}{2})^2
+  \textcolor{red}{f_{d^2,\frac{d^2}{2}+2dk}(\tau)}}{\eta(\tau)^2\eta(d^2\tau)
+  \textcolor{red}{f_{\frac{d^2}{2},\frac{d^2}{4}+dk}(\tau)}}\cdot\widetilde{M}_{d,k}\left(a,b,c;\frac{d^2\tau}{2}\right).
+\]
+Corrected: for $k=\frac{d}{4}$ both $f$ vanish, and
+\[
+  \frac{\eta(\frac{d^2\tau}{2})^2f_{d^2,\frac{d^2}{2}+2dk}(\tau)}{\eta(d^2\tau)f_{\frac{d^2}{2},\frac{d^2}{4}+dk}(\tau)}
+  \quad\text{is to be read as}\quad\frac{2\eta(d^2\tau)^2}{\eta(\frac{d^2\tau}{2})}.
+\]<<p1706_00521.p34chk>>
+
+\erratum\cite{JS170600521}, Proposition~4.6, $d$ even: ``the invariant order of the holomorphic part
+of $\widetilde{M}_{d,k}(a,b,c;\textcolor{red}{\frac{d^2}{2}A\tau})$ at the cusp $\frac{\alpha}{\gamma}$''. Corrected: $\widetilde{M}_{d,k}(a,b,c;\frac{d^2\tau}{2})$.
+
+\erratum\cite{JS171107288}, the counterexample to Theorem~1.1(a), for $\mathbb{E}S_1^4(p)=p-4p^2+6p^3-3p^4$ (and the same
+in the sentence before it):
+\[
+  {\rm argmax}_{0\le p\le 1}\mathbb{E}S_1^4(p)=\frac12\pm\textcolor{red}{\frac{\sqrt{2}}{4}}.
+\]
+Corrected: $\frac12\pm\frac{\sqrt3}{6}$.<<!p1711_07288.deriv>><<!p1711_07288.max>><<!p1711_07288.printed>><<p1711_07288.chk>>
+
+\erratum\cite{JS180511319}, Introduction, the conjecture of Andrews and Dragonette for the coefficients
+$\alpha(n)$ of $R(-1;q)$:
+\[
+  \alpha(n)=\sum_{k=1}^\infty
+  \frac{(-1)^{\lfloor\frac{k+1}{2}\rfloor}\mathcal{A}_{2k}\left(n-\frac{k(1+(-1)^k)}{4}\right)
+  \textcolor{red}{\exp}\left(\frac{\pi}{k}\sqrt{\frac{n}{6}-\frac{1}{144}}\right)}{\sqrt{k\left(4n-\frac{1}{6}\right)}}.
+\]
+Corrected: $2\sinh$ in place of $\exp$.<<p1805_11319.alchk>>
+
+\erratum\cite{JS180511319}, Theorem~2.2, the definition of $D_{a,c,k,n}$:
+\begin{align*}
+D_{a,c,k,n}
+&:=
+\sum_{\substack{0\leq h<k,\\ (h,k)=1}}
+\sin\left(\tfrac{\pi\left(2\left\lfloor\frac{2ka}{c}\right\rfloor+1\right)k}{4}\right)
+\xi\left(4h,\tfrac{[-h]_k}{4},k\right)\\*
+&\qquad\times\exp\left(-\tfrac{2\pi inh}{k}
++\tfrac{\pi i[-h]_k}{4k}\left(-\left\lfloor\tfrac{2ka}{c}\right\rfloor^2
+-\textcolor{red}{\left\lfloor\tfrac{2k}{c}\right\rfloor}-\tfrac{1}{4}\right)\right).
+\end{align*}
+Corrected: $-\lfloor\frac{2ka}{c}\rfloor^2-\lfloor\frac{2ka}{c}\rfloor-\frac14$.<<!p1805_11319.a>><<!p1805_11319.c>><<!p1805_11319.n>><<!p1805_11319.errp>><<!p1805_11319.errf>><<p1805_11319.chk1>>
+
+\erratum\cite{JS180511319}, Proposition~3.3, the last term in the case $h\equiv2\pmod4$:
+\[
+  -\frac{i}{\textcolor{red}{\sqrt{2k}}}\sum_{\ell=0}^{k-1}\xi^{\mp}_\ell(h,k)
+  \exp\left(-\tfrac{\pi}{4kz}\pm\tfrac{\pi u}{z}\mp\pi i\alpha^{\pm}(\ell,k)\right).
+\]
+Corrected: $2\sqrt{k}$ in place of $\sqrt{2k}$. Checked for $k\le<<p1805_11319.p33K>>$.<<p1805_11319.p33chk>>
+
+\erratum\cite{JS180511319}, Table~1, the ratio for Theorem~2.1 at $\ell=2$, $n=1000$:
+$1+2.5\times 10^{\textcolor{red}{-25}}$. Corrected: $1+<<p1805_11319.t1r>>$.<<p1805_11319.t1chk>>
+
+\erratum\cite{JS180511319}, Proposition~5.5, the left side in the case $u_1>0$:
+\[
+  q^{-\frac{1}{2}(u_1+\frac{1}{4})^2}\mu\left(u_1\tau+u_2,\textcolor{red}{\tfrac{\tau}{4}};\tau\right).
+\]
+Corrected: $-\frac{\tau}{4}$ in place of $\frac{\tau}{4}$.<<p1805_11319.p55chk>>
+
+\erratum\cite{JS180511319}, Section~7, one of Mao's inequalities: ``$N2(0,6,3n+j)+N2(1,6,3n+j)>
+N2(2,6,3n+j)+\textcolor{red}{N2(2,6,3n+j)}$ for $j=0,1$''. Corrected: $N2(3,6,3n+j)$ in place of the second
+$N2(2,6,3n+j)$.<<!p1805_11319.maon>><<p1805_11319.maochk>>
+
+\erratum\cite{JS180511319}, Section~7, the identities for $R2(\zeta_5^a,q)$ and $R2(\zeta_9^a,q)$:
+\begin{align*}
+R2(\zeta_5^a,q)
+&=\sum_{n\ge0}\left(N2(0,5,n)-N2(1,5,n)\right)q^n
++\left(\zeta_5^{2a}+\zeta_5^{3a}\right)\left(\textcolor{red}{N2(0,5,n)}-N2(1,5,n)\right)q^n,\\
+R2(\zeta_9^a,q)
+&=\sum_{n\ge0}\left(N2(0,9,n)-N2(3,9,n)\right)q^n
++\left(\zeta_9^{a}-\zeta_9^{2a}-\zeta_9^{5a}\right)\left(N2(1,9,n)-N2(2,9,n)\right)q^n\\*
+&\qquad+\textcolor{red}{\zeta_9^{4a}}\left(N2(4,9,n)-N2(2,9,n)\right)q^n.
+\end{align*}
+Corrected: $N2(2,5,n)$ in place of the second $N2(0,5,n)$, and $\zeta_9^{4a}+\zeta_9^{5a}$ in place of
+$\zeta_9^{4a}$.<<!p1805_11319.r2n5>><<!p1805_11319.r2n9>><<p1805_11319.r2chk>>
+
+\erratum\cite{JS180511319}, Table~3, the asymptotic in the rows $8n+j$, $1\le j\le7$; for $j=1$:
+\[
+  \frac{4\sin\left(\frac{5\pi}{16}\right)\cosh\left(\frac{\pi\sqrt{8(8n+1)-1}}{16}\right)}
+  {\textcolor{red}{\sqrt{8(n+1)-1}}}.
+\]
+Corrected: the denominator $\sqrt{8(8n+j)-1}$.<<p1805_11319.chk3>>
+
+\erratum\cite{JS180511319}, Table~3, the last row, $N2(0,10,n)+N2(3,10,n)>N2(2,10,n)+N2(5,10,n)$: the equivalent inequality
+and its asymptotic,
+\[
+  \textcolor{red}{\left(1-\cos\left(\tfrac{2\pi}{5}\right)\right)}A\left(\tfrac{1}{10};n\right)
+  \textcolor{red}{-}A\left(\tfrac{3}{10};n\right)>0,\qquad
+  \textcolor{red}{\left(1-\cos\left(\tfrac{2\pi}{5}\right)\right)}\sqrt{2}(\sqrt{5}-1)
+  \frac{\cosh\left(\frac{3\pi\sqrt{8n-1}}{20}\right)}{\sqrt{8n-1}}.
+\]
+Corrected: $\left(1-2\cos\frac{2\pi}{5}\right)A(\frac{1}{10};n)+A(\frac{3}{10};n)>0$, with the
+factor $1-2\cos\frac{2\pi}{5}$ in the asymptotic.<<p1805_11319.chk4>>
+
+\erratum\cite{JS180511319}, Section~7, on the list of inequalities after Table~3: ``the strictest requirement on $n$ is
+$n\ge\textcolor{red}{36}$''. Corrected: $n\ge<<p1805_11319.thr>>$. Checked for $n\le<<p1805_11319.L>>$.<<!p1805_11319.thrn>><<!p1805_11319.thry>><<!p1805_11319.thrc>><<!p1805_11319.thrx>><<!p1805_11319.thrv>><<p1805_11319.chk2>>
+
+\erratum\cite{JS180603217}, the asymptotic expansion of $u(n)$ in the introduction: ``(e.g.\
+$\beta_1=-\textcolor{red}{\frac{2\pi^2+9}{2^6\sqrt{24}\pi}}$)''. Corrected:
+$\beta_1=-\frac{4\pi^2+27}{24\sqrt6\pi}$. Fitted from $u(n)$ for
+$<<p1806_03217.fitmin>>\le n\le<<p1806_03217.NB>>$, to within $<<p1806_03217.err>>$.<<!p1806_03217.fit>><<!p1806_03217.printed>><<p1806_03217.chk2>>
+
+\erratum\cite{JS180603217}, Conjecture~1.4: For $n\geq\max\bigl(7,\textcolor{red}{\frac{|m|(|m|+1)}{2}+1}\bigr)$ we have
+\[
+  u(m,n)^2>u(m-1,n)u(m+1,n).
+\]
+Corrected: $n\ge\max\bigl(7,\frac{(|m|+1)(|m|+2)}{2}\bigr)$. Checked for $n\le<<p1806_03217.Nc>>$.<<!p1806_03217.m>><<!p1806_03217.n>><<!p1806_03217.vals>><<p1806_03217.chk1>>
+
+\erratum\cite{JS180906089}, Section~1, the partitions counted by the sum side of the $H_1(1)$ conjecture
+(1.6): ``if $\pi_i = \pi_{i+1}$ are even, then $\textcolor{red}{\pi_i - \pi_{i-1} \geq 4}$ and $\pi_{i+2}-\pi_i\ge4$''.
+Corrected: the same, with the parts in increasing order $\pi_1\le\pi_2\le\dotsb$ and $\pi_0:=0$. Checked for $n\le<<p1809_06089.NC>>$.<<p1809_06089.chk1>>
+
+\erratum\cite{JS181203709}, Lemma~2.6 (Lovejoy's Bailey pair):
+\[
+  \beta_n = \frac{\left(\textcolor{red}{\frac{adq}{bc}};q\right)_n}{(bq,cq,dq;q)_n}.
+\]
+Corrected: $\beta_n=\frac{\left(\frac{bcdq}{a};q\right)_n}{(bq,cq,dq;q)_n}$. Checked for $n\le<<p1812_03709.NL>>$.<<p1812_03709.lovchk>>
+
+\erratum\cite{JS190701236}, Corollary~4.1, where $a_0(q)=0$ and $a_n(q)=(-1)^n+(1-q^{n-1})a_{n-1}(q)$:
+\[
+  \lim_{n\to\infty}\Bigl(\sum_{1\le\ell\le n}(-1)^\ell-a_n(q)\Bigr)
+  =-\frac12\textcolor{red}{-}\frac{(q;q)_\infty}{2(-q;q)_\infty}=\sum_{n\ge1}(-1)^nq^{n^2}.
+\]
+Corrected: $-\frac12+\frac{(q;q)_\infty}{2(-q;q)_\infty}$.<<!p1907_01236.e>><<!p1907_01236.pr>><<!p1907_01236.tr>><<p1907_01236.chk>>
+
+\erratum\cite{JS191003036}, Theorem~1.4, the last line of the expansion (and the same in the two-dimensional case after it):
+\[
+  +O_N\left(w^{\textcolor{red}{N}}\right),
+\]
+uniformly, as $w\to0$ in $D_{\boldsymbol\theta}$, where $\mathcal N_N:=\{0,1,\dotsc,N-1\}$.
+Corrected: $O_N(w^{N-s+1})$; in the two-dimensional case, $O_N(w^{N-1})$.<<!p1910_03036.f>><<!p1910_03036.a>><<!p1910_03036.N>><<!p1910_03036.lead>><<!p1910_03036.v>><<p1910_03036.chk1>>
+
+\erratum\cite{JS191003036}, Table~2, the size of $g_3(e^{-w})-\frac{\pi^4}{15w^4}+\frac1{240}$ along three paths; every
+printed entry is wrong:
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$x$ & $w=x+ix$ & $w=x+ix^2$ & $w=x+ix^{\frac13}$ \\
+\midrule
+\multicolumn{4}{@{}l}{printed} \\
+$10^{-1}$ & \textcolor{red}{$0.18293\cdot 10^{-55}$} & \textcolor{red}{$0.67139\cdot 10^{-139}$} & \textcolor{red}{$19030\cdot 10^{16}$} \\
+$10^{-2}$ & \textcolor{red}{$0.53168\cdot 10^{-823}$} & \textcolor{red}{$0.17223\cdot 10^{-1679}$} & \textcolor{red}{$37122\cdot 10^{21}$} \\
+$10^{-3}$ & \textcolor{red}{$0.22863\cdot 10^{-8534}$} & \textcolor{red}{$0.22329\cdot 10^{-17106}$} & \textcolor{red}{$75858\cdot 10^{24}$} \\
+$10^{-4}$ & \textcolor{red}{$0.49431\cdot 10^{-85684}$} & \textcolor{red}{$0.10073\cdot 10^{-171409}$} & \textcolor{red}{$12065\cdot 10^{27}$} \\
+$10^{-5}$ & \textcolor{red}{$0.11030\cdot 10^{-857216}$} & \textcolor{red}{$0.49985\cdot 10^{-1714479}$} & \textcolor{red}{$58757\cdot 10^{28}$} \\
+\midrule
+\multicolumn{4}{@{}l}{corrected} \\
+$10^{-1}$ & $<<p1910_03036.t00>>$ & $<<p1910_03036.t01>>$ & $<<p1910_03036.t02>>$ \\
+$10^{-2}$ & $<<p1910_03036.t10>>$ & $<<p1910_03036.t11>>$ & $<<p1910_03036.t12>>$ \\
+$10^{-3}$ & $<<p1910_03036.t20>>$ & $<<p1910_03036.t21>>$ & $<<p1910_03036.t22>>$ \\
+$10^{-4}$ & $<<p1910_03036.t30>>$ & $<<p1910_03036.t31>>$ & $<<p1910_03036.t32>>$ \\
+$10^{-5}$ & $<<p1910_03036.t40>>$ & $<<p1910_03036.t41>>$ & $<<p1910_03036.t42>>$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The corrected values are computed from the paper's transformation formula.<<!p1910_03036.dx>><<!p1910_03036.rlo>><<!p1910_03036.rhi>><<p1910_03036.chk2>>
+
+\erratum\cite{JS191003036}, Section~6, Proposition~1.8 of Ngo and Rhoades as quoted: the expansion of
+$B(e^{-z})$ is assumed ``in the restricted angle $\textcolor{red}{y\leq\Delta|x|}$'', the bound ``in the remainder
+of the circle $\textcolor{red}{|z|}=e^{-x}$'', and the conclusion is
+\[
+  b_n = \frac{e^{\textcolor{red}{2\gamma\sqrt{n}}}}{2 \sqrt{\pi} n^{\frac{\beta}{2} + \frac34}}
+  \left(\sum_{s = 0}^{N-1} \left(\sum_{r = 0}^s \alpha_{r} \beta_{s,r-s}\right) n^{-\frac{s}{2}}
+  + O\left(n^{-\frac{N}{2}}\right)\right).
+\]
+Corrected: $|y|\le\Delta x$, $|e^{-z}|=e^{-x}$, and $e^{2\sqrt{\gamma n}}$.<<p1910_03036.nchk>>
+
+\erratum\cite{JS191010790}, Section~1, the definition of Durfee unimodal sequences: unimodal sequences with a designated
+peak ``that also satisfies $\textcolor{red}{s}\leq c-k$ where $k$ is the size of the `Durfee
+square' of the partition $(a_1,a_2,\dotsc,a_r)$''. Corrected: $b_s\le c-k$. Checked for $n\le<<p1910_10790.dN>>$.<<!p1910_10790.dn>><<!p1910_10790.dpr>><<!p1910_10790.dgf>><<p1910_10790.dchk>>
+
+\erratum\cite{JS191010790}, Section~1, the example of semi-strict unimodal sequences: ``${\rm dm}(4)=5$ from the
+sequences $\{4\}$, $\{1,3\}$, $\{3,1\}$, $\{1,2,1\}$, and $\textcolor{red}{\{2,1,1,1\}}$''. Corrected:
+$\{2,1,1\}$.<<p1910_10790.dmchk>>
+
+\erratum\cite{JS191010790}, Conjecture~4.3:
+\begin{align*}
+N(m,n)^2 &> N(m-1,n)N(m+1,n)& \qquad\qquad&\mbox{for $n\ge123$ and $|m|\le n-\textcolor{red}{72}$},\\*
+M(m,n)^2 &> M(m-1,n)M(m+1,n)& \qquad\qquad&\mbox{for $n\ge125$ and $|m|\le n-\textcolor{red}{71}$}.
+\end{align*}
+Corrected: $|m|\le n-73$ and $|m|\le n-72$. Checked for $n\le<<p1910_10790.NMAX>>$.<<!p1910_10790.n>><<!p1910_10790.m>><<!p1910_10790.ineq>><<!p1910_10790.nM>><<!p1910_10790.mM>><<p1910_10790.chk>>
+
+\erratum\cite{JS200111368}, Section~2, equation~(2.2) (and the display before it, with $m_j$ for $N_j$), for
+$0\le i\le k$: the power of $q$ on the left-hand side,
+\[
+  q^{\textcolor{red}{\frac{N_1(N_1-1)}{2}}+N_2^2+N_3^2+\dots+N_k^2-N_2-N_3-\dotsb-N_i}.
+\]
+Corrected: for $i=0$, $q^{\frac{N_1(N_1+1)}{2}+N_2^2+\dots+N_k^2}$; the printed form is right for $i\ge1$.
+Checked for $k\le<<p2001_11368.K>>$.<<p2001_11368.chk1>>
+
+\erratum\cite{JS200111368}, Theorem~4.5, for $0\le i\le k$: the term
+\[
+  -\frac{1}{2}(n_1+n_2+\dotsb+n_{\textcolor{red}{k-i}})
+\]
+in the power of $q$ on the right-hand side. Corrected: for $i=0$ the sum ends at $n_{k-1}$. Checked for
+$k\le<<p2001_11368.K2>>$ through $q^{<<p2001_11368.N2>>}$.<<p2001_11368.chk2>>
+
+\erratum\cite{JS200513620}, Section~7.5, the conjectured identity for $k=8$:
+\begin{align*}
+&\sum_{n_1,n_2,n_3,n_4,n_5,n_6, n_7,n_8 \ge0}
+\frac{q^{n_1+n_2+n_3+n_4+n_5+n_6+n_7+n_8+n_1n_2+n_2n_3+n_3n_4+n_4n_5+n_5n_6+n_6 n_7+n_7 n_8}}
+{(q)_{n_1}(q)_{n_2}(q)_{n_3}(q)_{n_4}(q)_{n_5}(q)_{n_6} (q)_{n_7} (q)_{n_8}}\\*
+&\qquad=\textcolor{red}{\frac{q^{-2}}{(q)_\infty^3}\left(\left(\frac{1}{(q)_\infty} -1 \right)
+\sum_{n \geq 1} \frac{nq^n}{1-q^n}\right)}.
+\end{align*}
+Corrected: the right-hand side is
+$\frac{q^{-2}}{(q)_\infty^4}\bigl(-1+(q)_\infty+3D(q)-2G(q)\bigr)$, with $D(q)=\sum_{n\ge1}\frac{q^n}{1-q^n}$
+and $G(q)=\sum_{n\ge0}((q)_n-(q)_\infty)$, by~\cite[Theorem~1.1]{JS210505660}.<<!p2005_13620.e>><<!p2005_13620.h>><<!p2005_13620.c>><<!p2005_13620.N>><<p2005_13620.chk>>
+
+\erratum\cite{JS210505660}, Corollary~1.2, and the same at the end of Proposition~3.1, the quantum modular forms of
+weight $\frac32$:
+\[
+  q(q)^{3}_\infty H_{A_5}(q)\quad\text{and}\quad q(1-q)(q)^{\textcolor{red}{3}}_\infty H_{A_7}(q).
+\]
+Corrected: $q(1-q)(q)^4_\infty H_{A_7}(q)$.<<p2105_05660.a7chk>>
+
+\erratum\cite{JS210505660}, Theorems~1.3 and~1.4, equations (1.3), (1.4), (1.6) and (1.7):
+\begin{align*}
+H_{C_5}(q)&=\frac{q^{-1}}{\textcolor{red}{(q)_\infty}} \sum_{n \geq 1} \frac{nq^n}{1-q^n}, \tag{1.3}\\
+H_{\Gamma_8}(q)&=\frac{q^{-1}}{(q)^{\textcolor{red}{2}}_\infty} \sum_{n \geq 1} \frac{n^2 q^n}{1-q^n}, \tag{1.4}\\
+H_{D_5}(q)&=\frac{1}{(q)^5_\infty} \left( \sum_{n,m \geq 0} - \sum_{n,m < 0} \right)
+  (-1)^{\textcolor{red}{n+1}} (n+1)^2 q^{\frac{n^2+3n}{2} +3nm+3m^2+4m}, \tag{1.6}\\
+H_{E_6}(q)&=\frac{q^{-1}}{(q)^{\textcolor{red}{2}}_\infty} \sum_{n \geq 1} \frac{nq^n}{1-q^n}. \tag{1.7}
+\end{align*}
+Corrected: $(q)_\infty^2$, $(q)_\infty^3$, $(-1)^n$ and $(q)_\infty^3$.<<!p2105_05660.f13>><<!p2105_05660.f14>><<!p2105_05660.f16>><<!p2105_05660.f17>><<!p2105_05660.N>><<p2105_05660.chk>>
+
+\erratum\cite{JS210505660}, Proposition~4.2, the third identity:
+\[
+  \sum_{\boldsymbol{n}\in\mathbb{N}_0^5}\frac{q^{n_1 n_2+n_1 n_5+n_2 n_3+n_3n_4+n_4 n_5+n_1+2n_2+n_3+n_4+2n_5}}
+  {(q)_{n_1}(q)_{n_2}(q)_{n_3}(q)_{n_4}(q)_{n_5}}
+  =\frac{q^{-2}}{(q)^2_\infty} \sum_{n \geq \textcolor{red}{2}} \frac{n\textcolor{red}{q^n}}{1-q^n}.
+\]
+Corrected: $\frac{q^{-2}}{(q)^2_\infty}\sum_{n\ge1}\frac{nq^{2n}}{1-q^n}$.<<p2105_05660.p42chk>>
+
+\erratum\cite{JS210505660}, Proposition~5.1:
+\[
+  H_{D_4}(q)= \frac{q^{-1}}{(q)^4_\infty}\left(I_1(q)\textcolor{red}{+}\frac{1}{24}(1-E_2(\tau))+I_2(q)\right)
+  =\frac{q^{-1}}{(q)_\infty^3} U(1;q).
+\]
+Corrected: $I_1(q)-\frac{1}{24}(1-E_2(\tau))+I_2(q)$.<<p2105_05660.p51chk>>
+
+\erratum\cite{JS210505660}, Section~8.4, the graph series of the $T_2$-graph pictured there:
+\begin{align*}
+H_{T_2}(q)&=\sum_{\boldsymbol{n}\in\mathbb{N}_0^7}
+\frac{q^{n_1 n_6+n_2 n_4+n_2 n_5+n_2 n_6+n_3 n_4+\textcolor{red}{n_3 n_5}+n_1+n_2+n_3+n_4+n_5+n_6+n_7}}
+{(q)_{n_1}(q)_{n_2}(q)_{n_3}(q)_{n_4}(q)_{n_5}(q)_{n_6}(q)_{n_7}}\\*
+&=\frac{1}{(q)^4_\infty}\sum_{n_1,n_2,n_3 \geq 0} q^{n_1+n_2+n_3} (q)_{n_1+n_2+n_3}.
+\end{align*}
+Corrected: $n_5n_7$ in place of $n_3n_5$.<<!p2105_05660.NT>><<p2105_05660.t2chk>>
