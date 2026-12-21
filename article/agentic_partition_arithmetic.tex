@@ -50,6 +50,24 @@ For example, the partitions of $5$ are: $5$, $4+1$, $3+2$, $3+1+1$, $2+2+1$, $2+
 We do not give an extensive history of the topic, as that is not the point.
 Such introductions and discussions are widely available.
 
+We take a simple approach to partitions.
+We open a Claude Code session, select the Opus 5.5 model, and prompt it with a topic we are interested in.
+The model sends agents to gather articles on the topic, respecting copyright.
+We also allow the model access to our private library.
+From this, Claude distills an explanation of what is known, how the theory works, known open conjectures and gaps, as well as future directions.
+We then have a short discussion about whether an agent should probe conjectures or future directions, but with almost no direction on how it should do so.
+Agents then go off to check the literature further, numerically verify a conjecture, write code to symbolically prove the conjecture (in Python), write code for Lean formalizations, and produce a human-readable proof.
+Additionally, even more agents are in the background to audit the performance and correctness of work produced by agents.
+We keep this all in a GitHub repo, which the agents also manage (we do not merge files by hand). 
+We named this repo \texttt{cue\_series} as this is an AI prompt-based approach to $q$-series.
+We need only give the AI agents cues for what to do.
+
+Certainly we are not the only authors to do this, but there is a stigma with AI in mathematics.
+We move past ``computer assisted'' proofs, as that term implies AI only assisted us on our path to truth.
+This math is derived by AI, not us.
+We walk through Plato's world and ask AI to turn on the lights, nothing more.
+
+The article is organized as follows.
 In Section~\ref{sec:modular}, we prove 98 modular equations, of which 8 are certainly known.
 The number of modular equations is actually much higher, but we restrict levels and degrees in this manuscript.
 In Section~\ref{sec:congruences}, we prove infinite families of congruences modulo powers of $5$ and $7$ for specific $k$-elongated plane partition diamonds.
