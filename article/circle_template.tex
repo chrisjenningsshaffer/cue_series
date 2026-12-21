@@ -1,0 +1,682 @@
+%% Template for sections/circle.tex, filled by make_circle_section.py.
+%% Every <<name>> is a value computed by the script. Do not put numbers from
+%% CIRCLE_METHOD.md or circle_method/*.md here by hand.
+
+This section gives exact formulas of Rademacher type for the coefficients of several mock,
+mixed mock and mixed false modular forms, and an analytic input that two of them need.
+Section~\ref{sub:circle-unitary} proves cancellation in sums of Kloosterman sums, and the
+existence of harmonic Maass--Poincar\'e series of weight $\frac12$, for every unitary
+representation of $\mathrm{Mp}_2(\mathbb Z)$; this is used for Dyson's rank at every modulus
+(Section~\ref{sub:circle-dyson}) and for the overpartition $M_2$-rank
+(Section~\ref{sub:circle-m2}). Sections~\ref{sub:circle-rank}--\ref{sub:circle-bcc} treat the
+rank at a fixed value together with Cesana's false theta quotients, the overpartition smallest
+parts functions, and a function of Bringmann, Cossaboom and Craig. Each proof is given as an
+outline: its steps, and the published results they cite. Appendix~\ref{app:circle} compares
+partial sums of each series with the exact coefficients.
+
+Throughout, $e(x)=e^{2\pi ix}$, $q=e(\tau)$ with $\tau=x+iy\in\mathbb H$, $s(h,k)$ is the
+Dedekind sum and $\omega_{h,k}=e^{\pi is(h,k)}$, so that, by Dedekind's law~\cite[Thm.~5.1]{Apostol},
+$1/\qp qq$ at $\tau=(h+iz)/k$ equals $\omega_{h,k}z^{1/2}e^{\pi/(12kz)-\pi z/(12k)}/\qp{q_1}{q_1}$,
+where $q_1=e((h'+i/z)/k)$ and $hh'\equiv-1\pmod k$. Sums $\sum_h^*$ run over
+$h\bmod k$ with $\gcd(h,k)=1$, and $\bar a$ is an inverse of $a$ modulo the modulus in question.
+Rademacher's Kloosterman sum is $A_k(m)=\sum_h^*\omega_{h,k}e(-mh/k)$.
+
+\subsection{Kloosterman sums for unitary representations}\label{sub:circle-unitary}
+
+Let $\widetilde\Gamma=\mathrm{Mp}_2(\mathbb Z)$, whose elements are pairs $g=(\gamma,\phi)$ with
+$\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\mathrm{SL}_2(\mathbb Z)$ and
+$\phi(\tau)^2=c\tau+d$; put $T=((\begin{smallmatrix}1&1\\0&1\end{smallmatrix}),1)$,
+$S=((\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}),\sqrt\tau)$, $Z=S^2=(-I,i)$, and let
+$\tilde\gamma=(\gamma,\sqrt{c\tau+d})$ be the lift with the principal branch. Let
+$k\in\{\frac12,-\frac12\}$.
+
+\smallskip\noindent\textbf{(H)} $\rho:\widetilde\Gamma\to\mathrm{GL}(V)$ is a representation
+on a finite-dimensional complex space that preserves a positive definite Hermitian form
+$\langle\cdot,\cdot\rangle$, and $\rho(Z)=e(-k/2)$.
+\smallskip
+
+For $\rho(T)$-eigenvectors $v,w$ with eigenvalues $e(\mu)$, $e(\mu')$, for $\tilde m\in\mu+\mathbb Z$,
+$\tilde n\in\mu'+\mathbb Z$ and $c\ne0$, put
+\[
+  S_{v,w}(\tilde m,\tilde n,c)=e\Bigl(-\frac{\operatorname{sgn}(c)\,k}4\Bigr)
+  \sum_{\substack{d\bmod|c|\\(d,c)=1}}\bigl\langle\rho(\tilde\gamma)^{-1}v,w\bigr\rangle\,
+  e\Bigl(\frac{\tilde ma+\tilde nd}c\Bigr),
+\]
+where $\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$; it does not depend on
+the choices of $a$, $b$ and of $d$ in its class. Let $H_k(\rho)$ be the space of real-analytic
+$F:\mathbb H\to V$ with $F(\gamma\tau)=\phi(\tau)^{2k}\rho(g)F(\tau)$ for
+$g=(\gamma,\phi)\in\widetilde\Gamma$, annihilated by
+$\Delta_k=-y^2(\partial_x^2+\partial_y^2)+iky(\partial_x+i\partial_y)$, and of at most linear
+exponential growth at $i\infty$. Each $F\in H_k(\rho)$ is $F^++F^-$, with $F^+$ holomorphic; its
+shadow is $\xi_kF=2iy^k\overline{\partial_{\bar\tau}F}$, and $M_k(\rho)\subset H_k(\rho)$ is the
+space of holomorphic forms bounded at $i\infty$.
+
+\begin{theorem}\label{thm:circle-unitary}
+Assume (H), and let $v,w$ be $\rho(T)$-eigenvectors as above.
+\begin{enumerate}
+\item[(a)] If $\tilde m\tilde n<0$, there are finitely many $s_j\in(\frac12,\frac34)$ and
+constants $a_j$ such that for every $\varepsilon>0$
+\[
+  \sum_{0<c\le x}\frac{S_{v,w}(\tilde m,\tilde n,c)}c=\sum_ja_jx^{2s_j-1}+O\bigl(x^{1/3+\varepsilon}\bigr);
+\]
+in particular $\sum_{0<c\le x}S_{v,w}(\tilde m,\tilde n,c)/c\ll x^{1/2-\delta}$ for some
+$\delta=\delta(\rho)>0$.
+\item[(b)] Let $k=\frac12$ and $\tilde m<0$. There is $P\in H_{1/2}(\rho)$, unique up to
+$M_{1/2}(\rho)$, such that $P-q^{\tilde m}v\bigl(1-\Gamma(\frac12,4\pi|\tilde m|y)/\sqrt\pi\bigr)$ is
+bounded as $y\to\infty$, $\xi_{1/2}P$ is a cusp form, the components of $P$ with integral
+exponents have constant zero modes, and for $\tilde n\in\mu'+\mathbb Z$, $\tilde n>0$, the
+coefficient of $q^{\tilde n}$ in $\langle P^+,w\rangle$ is
+\[
+  2\pi\Bigl(\frac{|\tilde m|}{\tilde n}\Bigr)^{1/4}\sum_{c\ge1}\frac{S_{v,w}(\tilde m,\tilde n,c)}c\,
+  I_{1/2}\Bigl(\frac{4\pi\sqrt{|\tilde m|\tilde n}}c\Bigr),
+\]
+the series converging in the order of increasing $c$.
+\item[(c)] If $H\in H_k(\rho)$, $H^+$ has no terms $q^\nu$ with $\nu<0$, and $\xi_kH$ is a cusp
+form, then $H$ is holomorphic.
+\end{enumerate}
+\end{theorem}
+
+For Weil representations of lattices of odd rank, the asymptotic formula in (a) is Andersen and
+Anderson's Theorem~5.1~\cite{AA}, by the method of Goldfeld and Sarnak~\cite{GoldfeldSarnak}; the
+absence of the term with $s_j=\frac34$ when $\tilde m\tilde n<0$, and the resulting bound
+$x^{1/2-\delta}$, are in their discussion leading to~\cite[Cor.~5.2]{AA}. Sun~\cite[\S6]{Sun24}
+proves (a) for his multiplier system on $\Gamma_0(p)$. Theorem~\ref{thm:circle-unitary} uses only (H): neither finite image nor
+a congruence subgroup.
+
+\begin{proof}[Outline]
+\emph{Sums.} If $\gamma$ is replaced by $T^j\gamma T^l$, the two phases change by inverse
+factors, so $S$ is well defined. The principal lift of $-\gamma$ is $Z^{-1}\tilde\gamma$, so
+$\rho(Z)=e(-k/2)$ gives $S(\tilde m,\tilde n,-c)=S(\tilde m,\tilde n,c)$; unitarity gives
+$|S|\le|c|$; and complex conjugation exchanges $(\rho,k,\tilde m,\tilde n)$ with
+$(\bar\rho,-k,-\tilde m,-\tilde n)$. So in (a) we may assume $\tilde m>0>\tilde n$.
+
+\emph{Spectrum.} On $L^2_k(\rho)$, the functions $u=y^{k/2}F$ with $F$ as above and finite norm
+$\int_{\mathcal F}\langle u,u\rangle\,dx\,dy/y^2$, the Laplacian is
+$\Delta=y^2(\partial_x^2+\partial_y^2)-iky\partial_x$, and with the Maass operators
+$K_k,L_k=\frac k2+y(i\partial_x\pm\partial_y)$
+\[
+  \langle-\Delta u,u\rangle=\|L_ku\|^2+\tfrac k2\bigl(1-\tfrac k2\bigr)\|u\|^2
+  =\|K_ku\|^2-\tfrac k2\bigl(1+\tfrac k2\bigr)\|u\|^2,
+\]
+the boundary terms cancelling because $\rho$ is unitary. Hence the Friedrichs extension $A$ of
+$-\Delta$ satisfies $A\ge\frac3{16}$, and its $\frac3{16}$-eigenspace is $y^{1/4}M_{1/2}(\rho)$
+for $k=\frac12$ and $y^{1/4}\overline{M_{1/2}(\bar\rho)}$ for $k=-\frac12$: its Fourier modes all
+have one sign. Neumann bracketing~\cite[\S XIII.15]{ReedSimon} on a truncated fundamental domain
+and its cusp, where each of the finitely many zero modes adds at most one eigenvalue, shows that
+$A$ has finitely many eigenvalues below $\frac14$ and essential spectrum in $[\frac14,\infty)$.
+
+\emph{(a).} The Poincar\'e series
+$P(\tau,s)=\sum_{g\in\langle T,Z\rangle\backslash\widetilde\Gamma}(\phi(\tau)/|\phi(\tau)|)^{-2k}\rho(g)^{-1}v\,
+e(\tilde m\gamma\tau)(\operatorname{Im}\gamma\tau)^s$, $\operatorname{Re}s>1$, satisfies
+$(\Delta+s(1-s))P(s)=-4\pi\tilde m(s-\frac k2)P(s+1)$. So
+$P(s)=4\pi\tilde m(s-\frac k2)(A-s(1-s))^{-1}P(s+1)$ continues to $\operatorname{Re}s>\frac12$,
+with $\|P(s)\|\ll(\sigma-\frac12)^{-1}$ for $|t|\ge1$, uniformly in $t=\operatorname{Im}s$. Unfolding
+the bilinear pairing of $P(s)$ with the series $Q(s+2)$ of $(\bar\rho,-k,-\tilde n)$ gives
+$\Gamma^*(s)Z(s)+R(s)$, where $Z(s)=\sum_{c\ge1}S(c)c^{-2s}$, $\Gamma^*$ is an explicit ratio of
+Gamma functions with $|\Gamma^*(s)|^{-1}\asymp|t|^{1/2}$, and $R$ is holomorphic on
+$\operatorname{Re}s>0$ because $|e^w-1|\le|w|$ for $\operatorname{Re}w\le0$; this is where
+$\tilde m>0$ is used. Hence $Z$ continues to $\operatorname{Re}s>\frac12$, with
+$Z(s)\ll|t|^{1/2}/(\sigma-\frac12)$ and poles only at the $s_j$ with $s_j(1-s_j)$ an eigenvalue.
+The residue at $s_j$ is a multiple of $\sum_\ell\overline{c_\ell(\tilde m)}\,c'_\ell(\tilde n)$
+over an orthonormal basis of the eigenspace; at $s=\frac34$ one of the two coefficients has the
+wrong sign, so there is no pole there. Davenport's truncated Perron
+formula~\cite[Ch.~17]{Davenport} with $T=x^{2/3}$ and the Phragm\'en--Lindel\"of principle give (a).
+
+\emph{(b).} For $\tilde m<0$ the series is not in $L^2$. Let
+$\varphi_s=M_{-k/2,s-1/2}(4\pi|\tilde m|y)e(\tilde mx)$, let $G(s)$ be the Poincar\'e sum of
+$h(\operatorname{Im}\tau)\varphi_s$ with a cut-off $h$ vanishing for $y\le2$ and equal to $1$
+for $y\ge3$, and put $g(s)=(\Delta+s(1-s))G(s)$, which has compact support modulo
+$\widetilde\Gamma$. Then $G(s)+(A-s(1-s))^{-1}g(s)$ equals the Poincar\'e sum of $\varphi_s$ for
+$\operatorname{Re}s>1$ and continues meromorphically to $\operatorname{Re}s>\frac12$. At
+$s=\frac34$ the only possible pole is the projection of $g(s)$ to $y^{1/4}M_{1/2}(\rho)$, which
+pairs $g$ with the $\tilde m$-th Fourier mode of a holomorphic form and so vanishes. The value at
+$s=\frac34$, divided by $y^{1/4}$ and normalized, is $P$: it is harmonic, $L^2$ excludes a
+$y^{1/2}$ zero mode, and its shadow has only positive exponents. For $\operatorname{Re}s>1$ the
+Fourier coefficients are $C(s)\sum_cS(c)c^{-1}I_{2s-1}(4\pi\sqrt{|\tilde m|\tilde n}/c)$, by the
+Bruhat decomposition~\cite[Thm.~1.9, Prop.~1.10]{Bruinier}. Expanding $I_{2s-1}$ in its power
+series, the terms after the first converge absolutely for $\operatorname{Re}s>\frac12$, and the
+first is the Dirichlet series $\sum_c(S(c)/c)c^{1-2s}$, which converges for
+$\operatorname{Re}(2s-1)>\frac12-\delta$ by (a). The identity theorem gives the coefficients
+at $s=\frac34$, with Bruinier's normalization~\cite{Bruinier}. Uniqueness is (c).
+
+\emph{(c).} With $g=\xi_kH$, the form $\sum_\alpha H_\alpha g_\alpha\,d\tau$ is
+$\widetilde\Gamma$-invariant because $\rho^T\bar\rho=I$, and its exterior derivative is
+$-|g|^2y^{2-k}\,d\mu$. Stokes' theorem on a truncated fundamental domain expresses $\|g\|^2$ as a
+boundary integral at height $Y$, which pairs the exponents $\nu$ of $H$ with $-\nu$ of $g$ and
+tends to $0$, since $g$ is cuspidal and $H^+$ has no negative exponents. This is Bruinier and
+Funke's argument~\cite[Prop.~3.5]{BruinierFunke}.
+\end{proof}
+
+The applications below also need a congruence property. For $\gamma\in\Gamma_1(4)$ let
+$j_\theta(\gamma,\tau)=\theta(\gamma\tau)/\theta(\tau)$, $\theta=\sum_nq^{n^2}$, and
+$s_\theta(\gamma)=(\gamma,j_\theta(\gamma,\cdot))\in\widetilde\Gamma$~\cite[\S1]{Shimura}. For
+$\gamma\in\Gamma(24)$ one has $\eta(\gamma\tau)=j_\theta(\gamma,\tau)\eta(\tau)$, since
+$\eta(24\tau)=\sum_n\chi_{12}(n)q^{n^2}$ is a theta series of level $576$~\cite{SerreStark}. If
+$\rho(s_\theta(\gamma))=1$ on some $\Gamma(N)$, then the components of forms in $M_{1/2}(\rho)$
+are combinations of unary theta series $\sum_m\psi(m)q^{tm^2}$, by Serre and
+Stark~\cite[Thm.~A]{SerreStark}.
+
+\subsection{Dyson's rank at every modulus}\label{sub:circle-dyson}
+
+Let $N(m,n)$ be the number of partitions of $n$ with rank $m$, and
+$R(w;q)=1+\sum_{n\ge1}\sum_mN(m,n)w^mq^n$. For $u\ge2$ and $1\le l<u$ with $\gcd(l,u)=1$ put
+$\alpha=l/u$, $s=\sin\pi\alpha$ and $A(\alpha;n)=\sum_mN(m,n)e(m\alpha)$, the coefficients of
+$R(e(\alpha);q)$. Exact formulas for $A(\alpha;n)$ were known for $u=2$ (Bringmann and
+Ono~\cite{BringmannOno06}), for $u=3$ and every prime $u\ge5$ (Sun~\cite{Sun24}), and for $u=4,6$,
+where $R(i;q)$ and $R(e(\frac16);q)$ are Ramanujan's third-order functions $\phi$ and
+$\chi$ (Andersen and Anderson~\cite{AA}); for odd $u$, Bringmann~\cite{Bringmann09} proved an
+asymptotic formula with error $O(n^\varepsilon)$.
+
+For $k\ge1$ let $\beta_k=\{k\alpha\}$. For an integer $M$ and $h$ prime to $k$, let
+$\nu=\nu(h)\in[0,k)$ be the residue with $h\nu\equiv M\pmod k$, and $j=(h\nu-M)/k$.
+\begin{itemize}
+\item If $u\mid k$, take $M=k\alpha$ and put
+  $B_k(n)=\sum_h^*\omega_{h,k}e(-\frac{nh}k)(-1)^{\nu+j}e(\frac{3h\nu^2}{2k})/\sin\frac{\pi\nu}k$.
+\item If $\beta_k\in(0,\frac16)$ let $t_k=\beta_k$, $\sigma_k=-1$; if $\beta_k\in(\frac56,1)$ let
+  $t_k=1-\beta_k$, $\sigma_k=1$. Take $M=t_k+\sigma_kk\alpha$, and for $r\ge0$ put
+  $\delta_{k,r}=(36t_k^2-12(2r+1)t_k+1)/24$ and
+  $D_{k,r}(n)=\sum_h^*\omega_{h,k}e(-\frac{nh}k)(-1)^{\nu+j}e(\frac{3h\nu^2-(2r+1)\nu}{2k})$.
+\end{itemize}
+Let $T_k(n)$ be
+\begin{align*}
+  \frac{4\sqrt3\,s}{\sqrt{k(24n-1)}}\Bigl[iB_k(n)\sinh\frac{\pi\sqrt{24n-1}}{6k}\,[u\mid k]
+  -2\sigma_k\!\!\sum_{r:\,\delta_{k,r}>0}\!\!D_{k,r}(n)\sinh\frac{\pi\sqrt{24\delta_{k,r}(24n-1)}}{6k}\Bigr],
+\end{align*}
+where the second sum is present only if $\beta_k\in(0,\frac16)\cup(\frac56,1)$<<dyson.tchk>>.
+
+\begin{theorem}\label{thm:circle-dyson}
+Let $u\ge2$, $\gcd(l,u)=1$ and $\alpha=l/u$.
+\begin{enumerate}
+\item[(a)] Let $\gcd(h,k)=1$. As $z\to0$ in a sector $|\arg z|\le\theta<\frac\pi2$,
+\begin{align*}
+  R\Bigl(e(\alpha);e\Bigl(\frac{h+iz}k\Bigr)\Bigr)=\omega_{h,k}e^{-\frac{\pi z}{12k}}z^{-\frac12}
+  \Bigl[\sum_jc_je^{\frac{2\pi\delta_j}{kz}}+c_0+o(1)\Bigr],
+\end{align*}
+where the pairs $(c_j,\delta_j)$, $\delta_j>0$, are: if $u\mid k$, the single pair
+$\bigl(is(-1)^{\nu+j}e(\frac{3h\nu^2}{2k})/\sin\frac{\pi\nu}k,\frac1{24}\bigr)$ with $M=k\alpha$;
+if $\beta_k\in(0,\frac16)\cup(\frac56,1)$, the pairs
+$\bigl(-2\sigma_ks(-1)^{\nu+j}e(\frac{3h\nu^2-(2r+1)\nu}{2k}),\delta_{k,r}\bigr)$ for the $r\ge0$
+with $\delta_{k,r}>0$, with $M=t_k+\sigma_kk\alpha$; and none otherwise. The constant $c_0$ is $0$
+unless $\beta_k\in\{\frac16,\frac56\}$, when it is
+$-\sigma s(-1)^{\nu+j}e(\frac{3h\nu^2-\nu}{2k})$ with $M=\frac16+\sigma k\alpha$, where $\sigma=-1$ if
+$\beta_k=\frac16$ and $\sigma=1$ if $\beta_k=\frac56$.
+\item[(b)] For every $n\ge1$, $A(\alpha;n)=\sum_{k\ge1}T_k(n)$, the series converging in the
+order of increasing $k$.
+\end{enumerate}
+\end{theorem}
+
+Constant terms $c_0\ne0$ occur only when $6\mid u$; they contribute nothing to the series. For
+composite $u\notin\{4,6\}$, for example $u=8,9,10,12$, we found no earlier exact formula.
+
+\begin{proof}[Outline]
+\emph{The form.} Put $\Phi(z;\tau)=-\widehat A_3(z,0;\tau)/\eta(\tau)$, where $\widehat A_3$
+is Zwegers' completed Appell function of level $3$. By~\cite[Thm.~4]{Zwegers19}, $\Phi$ transforms
+like a Jacobi form of weight $\frac12$ and index $-\frac32$, with multiplier $\psi^{-1}$, where
+$\eta(\gamma\tau)=\psi(\gamma)(c\tau+d)^{1/2}\eta(\tau)$, and elliptic character
+$(-1)^{\lambda+\mu}$. For $x=(a,b)\in\mathbb Q^2$ put
+$\widehat f_x(\tau)=e(-\frac32(a^2\tau+ab))\Phi(a\tau+b;\tau)$, and let $X_u$ be the points of
+exact order $u$ in $(u^{-1}\mathbb Z/\mathbb Z)^2$. Then $F_u=(\widehat f_x)_{x\in X_u}$ satisfies
+$F_u(\gamma\tau)=(c\tau+d)^{1/2}\rho_u(\gamma)F_u(\tau)$ for a monomial representation $\rho_u$ with
+root-of-unity entries, induced from a character of $\Gamma_1(u)$, and the component at
+$x_0=(0,\alpha)$ has holomorphic part $q^{-1/24}R(e(\alpha);q)/(2is)$. The law at $Z$ puts every
+value of $F_u$ in $V_-=\ker(\rho_u(Z)+i)$, so $\rho_u^+=\rho_u|_{V_-}$ satisfies (H) with
+$k=\frac12$. Its monomial part is trivial on $\Gamma(2u^2)$, and with the $\eta$-law on
+$\Gamma(24)$ this gives $\rho_u^+(s_\theta(\gamma))=1$ on $\Gamma(\operatorname{lcm}(2u^2,24))$.
+The non-holomorphic parts are Eichler integrals of unary theta series~\cite[Prop.~1.15,
+Thm.~1.16]{Zwegers}, so $F_u\in H_{1/2}(\rho_u^+)$ with cuspidal shadow.
+
+\emph{(a).} Expanding the Appell sum geometrically and keeping the pieces of the completion that do
+not decay gives the principal part of every $\widehat f_{(a,b)}$ in closed form: for $a=0$ it is
+$q^{-1/24}/(2i\sin\pi b)$; for $0<a<\frac16$ it is
+$-\sum_re(\frac{(2r+1)b-3ab}2)q^{-\delta(a,r)}$ over the $r$ with
+$\delta(a,r)=(36a^2-12(2r+1)a+1)/24>0$; for $\frac56<a<1$ it is the analogous sum with $1-a$
+and $e(\frac{(5-2r)b-3ab}2)$; for $a\in\{\frac16,\frac56\}$ a constant; and nothing for
+$\frac16<a<\frac56$. Rademacher's formula for $\psi$~\cite[Thm.~3.4]{Apostol} gives
+$\psi(\gamma)^{-1}e(\frac h{24k})\omega_{h,k}^{-1}=e(\frac18-\frac d{24k})$ for
+$\gamma=\left(\begin{smallmatrix}h&b\\k&d\end{smallmatrix}\right)$, and with it the law of $F_u$ at
+$\gamma$ turns these principal parts into those of (a), by a parity computation.
+
+\emph{(b).} Let $P$ be the form of Theorem~\ref{thm:circle-unitary}(b) for $\rho_u^+$ with the
+principal part of $F_u$. Its Kloosterman sums, paired with the projection of $e_{x_0}$ to $V_-$,
+are exactly the sums over $h$ in $T_k(n)$, and its Bessel series is $\sum_kT_k(n)$ by (a). By
+Theorem~\ref{thm:circle-unitary}(c), $H=F_u-P\in M_{1/2}(\rho_u^+)$. To see that $H=0$: the
+function $H_{x_0}(24\tau)$ transforms like $\eta(24\tau)$ on $\Gamma_1(\operatorname{lcm}(48u^2,576))$,
+so by Serre and Stark it is a combination of $\theta_{\psi,t}=\sum_m\psi(m)q^{tm^2}$, and since its
+exponents are $\equiv-1\pmod{24}$, only $t$ whose squarefree part is $\equiv23\pmod{24}$ and a
+product of primes $p\ge5$ dividing $u$ occur. Now $H_{x_0}|S$ is a multiple of $H_{(\alpha,0)}$,
+whose exponents are $E/(24u^2)$ with $E\equiv-(u-6l)^2\pmod{24u}$, so $p\nmid E$; by Shimura's
+inversion formula~\cite[Prop.~2.2]{Shimura} the $S$-transform of a theta series with $p\mid t$ has
+$p\mid E$. So for each prime $p\ge5$ dividing $u$, the projection onto the exponents divisible by
+$p$ annihilates $H_{x_0}|S$ but fixes the $S$-transforms of the theta series whose $t$ has squarefree
+part divisible by $p$; since distinct square classes have disjoint supports, these theta series
+vanish. Different theta series may involve different primes, but every remaining $t$ has such a
+prime, so $H_{x_0}$ is constant, hence $0$; since $\mathrm{SL}_2(\mathbb Z)$ acts transitively on $X_u$,
+$M_{1/2}(\rho_u^+)=0$. So $F_u=P$, and comparing coefficients of $q^{n-1/24}$ at $x_0$ gives (b);
+the series converges by Theorem~\ref{thm:circle-unitary}(a).
+\end{proof}
+
+\subsection{The \texorpdfstring{$M_2$}{M2}-rank of overpartitions}\label{sub:circle-m2}
+
+Let $\overline N_2(m,n)$ be the number of overpartitions of $n$ with $M_2$-rank $m$, whose
+generating function is~\cite[(1.1)]{JS170600521}
+\[
+  \mathcal O_2(z;q)=\frac{\qp{-q}q}{\qp qq}\Bigl(1+2\sum_{n\ge1}
+  \frac{(1-z)(1-z^{-1})(-1)^nq^{n^2+2n}}{(1-zq^{2n})(1-z^{-1}q^{2n})}\Bigr),
+\]
+and $\overline N_2(a,c;n)=\sum_{m\equiv a\,(c)}\overline N_2(m,n)$. Let $\overline P(\tau)=\qp{-q}q/\qp qq$,
+with coefficients $\overline p(n)$. For $\beta\in\mathbb Q\cap(0,1)$, $\beta\ne\frac12$, and
+$\zeta=e(\beta)$, put
+\[
+  G_\beta(\tau)=\overline P(\tau)\sum_{n\in\mathbb Z}\frac{(-1)^nq^{n^2}}{1-\zeta q^{2n}}=\sum_{n\ge0}g_\beta(n)q^n.
+\]
+Then $\mathcal O_2(\zeta;q)=\frac{1-\zeta}{1+\zeta}(2G_\beta-1)$, and in terms of Zwegers'
+$\mu$~\cite{Zwegers}, $G_\beta=ie(-\frac\beta2)q^{-1/4}\mu(\beta,-\tau;2\tau)$: a single Appell--Lerch
+sum, with no theta quotient. Averaging over $j$ gives, for odd $c\ge3$ and $n\ge1$,
+\begin{align*}
+  \overline N_2(a,c;n)=\frac{\overline p(n)}c+\frac2c\sum_{j=1}^{c-1}\zeta_c^{-aj}
+  \frac{1-\zeta_c^j}{1+\zeta_c^j}\,g_{j/c}(n),\qquad\zeta_c=e(\tfrac1c).
+\end{align*}
+
+For odd $k$ and $0\le h<k$ with $\gcd(h,k)=1$, let $h'\in[0,k)$ with $2hh'\equiv-1\pmod k$,
+$\kappa=-(2hh'+1)/k$ and $\gamma_{h,k}=\left(\begin{smallmatrix}h'&\kappa\\k&-2h\end{smallmatrix}\right)$,
+and let $\psi$ be the multiplier of $\eta$, $\eta(\gamma\tau)=\psi(\gamma)(c\tau+d)^{1/2}\eta(\tau)$. Put
+$a_k=\{-\beta k\}$, $b_{h,k}=\{\beta h'\}$, $\theta_k=\frac12(a_k-\frac12)^2$, $\beta'=\beta+\frac hk$, and
+\begin{align*}
+  \Phi_{h,k}&=\tfrac14-\tfrac\beta2-\tfrac h{4k}+\tfrac{\beta'}2+\tfrac{k\beta'^2h'}2
+  +(\lfloor-\beta k\rfloor-h)(b_{h,k}-\tfrac12)\\
+  &\quad+\tfrac12\bigl(\lfloor-\beta k\rfloor+\lfloor\beta h'\rfloor+h+\tfrac{\kappa-1}2\bigr).
+\end{align*}
+Let $\Lambda_k$ be the set of $\lambda=-\theta_k+E<0$ with $E=0$ (omitted if $a_k=\frac12$),
+$E=ja_k$ ($j\ge1$, if $a_k>0$) or $E=j(1-a_k)$ ($j\ge1$), and, writing $b=b_{h,k}$ in this
+sentence only, let $c_\lambda(h,k)$ be $-\frac i4/\sin\pi b$ ($E=0$, $a_k=0$), $\mp\frac12e(\frac b2)$
+($E=0$, $a_k\lessgtr\frac12$), $-\frac12e(\frac b2+jb)$ ($E=ja_k$) or $\frac12e(\frac b2-jb)$
+($E=j(1-a_k)$). Put
+\[
+  A_{k,\lambda}(\beta;n)=\sum_{h}^*\psi(\gamma_{h,k})^3c_\lambda(h,k)\,
+  e\Bigl(\Phi_{h,k}-\frac18+\frac{\lambda h'}k-\frac{nh}k\Bigr).
+\]
+
+\begin{theorem}\label{thm:circle-m2}
+Let $\beta\in\mathbb Q\cap(0,1)$, $\beta\ne\frac12$, and $n\ge1$.
+\begin{enumerate}
+\item[(a)] At $\tau=(h+iz)/k$, $G_\beta$ has no principal part if $k$ is even, and for odd $k$
+\[
+  G_\beta(\tau)=\sum_{\lambda\in\Lambda_k}\frac{\psi(\gamma_{h,k})^3c_\lambda(h,k)}{\sqrt2}
+  e\Bigl(\Phi_{h,k}-\frac18+\frac{\lambda h'}k\Bigr)z^{-1/2}e^{\pi|\lambda|/(kz)}+E_{h,k}(z),
+\]
+with $|E_{h,k}(z)|\le C_\beta|z|^{-1/2}$ on the Farey arcs of every order $Q\ge k$.
+\item[(b)] With $K=\lfloor\sqrt n\rfloor$,
+\[
+  g_\beta(n)=\frac1{\sqrt n}\sum_{\substack{k\le K\\k\ \mathrm{odd}}}\frac1{\sqrt k}
+  \sum_{\lambda\in\Lambda_k}A_{k,\lambda}(\beta;n)\sinh\frac{2\pi\sqrt{2|\lambda|n}}k+O_\beta\bigl(n^{1/4}\bigr).
+\]
+\item[(c)] If $\beta=j/c$ with $c\ge3$ odd and $\gcd(j,c)=1$, the series in (b) summed over all
+odd $k$, in increasing order, equals $g_\beta(n)$. Hence, with Zuckerman's formula for
+$\overline p(n)$~\cite{Zuckerman}, $\overline N_2(a,c;n)$ is given by an explicit convergent series for
+every odd $c\ge3$.
+\end{enumerate}
+\end{theorem}
+
+For odd $c$, Zhang and Zhong~\cite{ZhangZhong} proved $\overline N_2(a,c;n)\sim\overline p(n)/c$ by
+Ingham's Tauberian theorem. Only odd $k$ contribute, and if the denominator of $\beta$ is at most $11$, each odd $k$ contributes
+at most one exponential.
+
+\begin{proof}[Outline]
+\emph{(a).} The formula for $\mathcal O_2$ is~\cite[Prop.~3.1]{JS170600521} with $d=2$ and
+$\overline P\,\sum_n(-1)^nq^{n^2}=1$, and the $\mu$-form follows from
+$\vartheta(-\tau;2\tau)=iq^{-1/4}\sum_n(-1)^nq^{n^2}$. Write $\mu=\tilde\mu-\frac i2R$ and transform
+$\tilde\mu$ by $\gamma_{h,k}$ and the elliptic law~\cite[Thm.~1.11]{Zwegers}; the principal part
+comes from the terms $n=0,-1$ of the Appell sum and from the terms of $R$ that do not decay. The
+non-holomorphic remainder is exactly $\frac i2\int_{-h_2/k_2}^{i\infty}g(w)(-i(w+2\tau))^{-1/2}dw$,
+with $g=\sum_\nu\nu(-1)^\nu e(-\nu\beta)e^{\pi i\nu^2w}$ the weight-$\frac32$ theta function
+of~\cite[Def.~1.14]{Zwegers} and $h_2/k_2$ the reduced form of $2h/k$: by~\cite[Thm.~1.16]{Zwegers}
+both are integrals from $-\overline T$, $T=2\tau$, and after transforming one of them, their
+difference is an integral from $-\overline T$ to $-h_2/k_2$ with integrand holomorphic in $(T,w)$;
+it is holomorphic in $\tau$, so its $\partial_{\overline T}$-derivative, which is the integrand at
+$w=-\overline T$, vanishes on the totally real set $\{(T,-\overline T)\}$, hence identically. Since $g$ is a cusp form for a congruence
+subgroup~\cite[Prop.~1.15]{Zwegers}, splitting the path at heights $k_2^{-2}$ and $1$ bounds the
+integral by $\ll k^{1/2}\ll|z|^{-1/2}$ on the arcs, where $\operatorname{Re}(1/z)\ge k/2$.
+
+\emph{(b).} This is the Hardy--Ramanujan dissection of order $Q=\lfloor\sqrt n\rfloor$: by (a) the
+remainders contribute $\sum_{k\le Q}\varphi(k)\cdot k^{-1}Q^{-1/2}\ll Q^{1/2}$, and the principal parts,
+completed to full circles as in~\cite[\S4]{Bringmann09}, give the Bessel terms, with
+$I_{1/2}(x)=\sqrt{2/\pi x}\sinh x$.
+
+\emph{(c).} For primitive $(x,y)$ modulo $c$, the torsion values
+$e(-\frac12(a-\frac12)^2T)\tilde\mu(aT+b,\frac T2;T)$ with $T=2\tau$, and
+$2^{-1/2}e(-\frac12a^2T)\tilde\mu(aT+b,\frac12;T)$ with $T=\frac\tau2$, together with the translates
+of the latter by $\tau\mapsto\tau+1$, where $(a,b)=(x/c,y/c)$, span a space $V$ that is stable
+under $\mathrm{Mp}_2(\mathbb Z)$ acting by monomial matrices~\cite[Thm.~1.11]{Zwegers}; this gives
+$F\in H_{1/2}(\rho_V)$ with $G_\beta-\frac12$ the holomorphic part of a multiple of a component. The shadows are
+combinations of $\theta_h=\sum_{r\equiv h\,(8c^2)}rq^{r^2/16c^2}$, the shadows of the Weil
+representation $\rho_L$ of $L=(\mathbb Z,-8c^2xy)$; the shadow matrix has full rank (block by
+block, the rows are distinct characters, separated on the translates by a parity argument), so
+$\rho_V$ is isomorphic to a subrepresentation of $\rho_L$ on odd vectors. Hence $\rho_V$ is
+unitarizable with $\rho_V(Z)=-i$, satisfies (H) with $k=\frac12$, and, by Shimura's transformation
+law~\cite[Prop.~2.1]{Shimura} for the $\theta_h$, is trivial on $s_\theta(\Gamma(16c^2))$. Under this
+isomorphism $A_{k,\lambda}(\beta;n)=-i\sqrt2\,e(\frac\beta2)S_{v_\lambda,w_0}(\frac\lambda2,n,k)$ for
+$\rho_L(T)$-eigenvectors $v_\lambda$ and $w_0$, and for even $k$ these sums vanish, because the row of $\rho_V(\tilde\gamma)^{-1}$ at the component of
+$G_\beta$ then points to a function with no principal part. So Theorem~\ref{thm:circle-unitary}
+applies (as does~\cite[Thm.~5.1]{AA}), and the coefficients of the Poincar\'e series $P$ with the principal part of $F$ are the series over
+odd $k$. The difference $F-P$ lies in
+$M_{1/2}(\rho_V)$. Its $G_\beta$-component vanishes: $S$ sends it to the component of
+$O_{(c-j,0)}$, whose exponents are $\equiv-(c-2j)^2/(16c^2)\pmod{\frac1{2c}}$, while by Serre and
+Stark at level $16c^2$ they are $tm^2/(16c^2)$ with $t\mid64c^4$; then $tm^2\equiv-(c-2j)^2\pmod{8c}$
+forces $t\equiv7\pmod8$ and $t=1$, which is impossible.
+\end{proof}
+
+\subsection{The rank at a fixed value, and Cesana's false theta quotients}\label{sub:circle-rank}
+
+Let $N\ge2$ and let $\psi:\mathbb Z\to\mathbb C$ be odd and $2N$-periodic, with $\nu^2\bmod4N$
+constant on its support. Put $\Psi[\psi]=\sum_{\nu\ge1}\psi(\nu)q^{\nu^2/4N}$ and
+$\Psi[\psi]/\eta=\sum_{\hat n}\alpha_\psi(\hat n)q^{\hat n}$, and for $\nu$ in the support let
+$m_\nu=\hat n+\frac1{24}-\frac{\nu^2}{4N}\in\mathbb Z$. Let $Y=\sqrt{N/6}$,
+$c(y)=\frac1{24}(1-y^2/Y^2)$ and
+$B_k(y)=\sqrt{c(y)/\hat n}\,I_1\bigl(4\pi\sqrt{c(y)\hat n}/k\bigr)$. Cesana's functions are
+$\mathcal A_{j,N}=F_{j,N}/\eta$ with
+$F_{j,N}=\sum_{n\equiv j\,(2N)}\operatorname{sgn}(n)q^{n^2/4N}=\Psi[\psi_j]$,
+$\psi_j=\mathbf 1_{j\bmod2N}-\mathbf 1_{-j\bmod2N}$, and $a_{j,N}(n)$ is the coefficient of
+$q^{\hat n}$, $\hat n=n+\frac{j^2}{4N}-\frac1{24}$.
+
+\begin{theorem}\label{thm:circle-cesana}
+For $\hat n>0$,
+\begin{align*}
+  \alpha_\psi(\hat n)=\sum_{k\ge1}\frac{2\pi}{k\sqrt{2Nk}}\sum_{0<\nu<Nk}\psi(\nu)A_k(m_\nu)\;
+  \mathrm{PV}\!\!\int_{-Y}^{Y}\frac{\sin(\pi y(1-\frac\nu{Nk}))}{\sin\pi y}B_k(y)\,dy,
+\end{align*}
+and the series converges absolutely. In particular this holds for $a_{j,N}(n)$ for every $N\ge2$,
+including $N=6M^2$, and for $n=0$ when $j>\sqrt{N/6}$.
+\end{theorem}
+
+Cesana~\cite{Cesana} proved an exact formula for $a_{j,N}(n)$, $n\ge1$, under the hypothesis
+$\sqrt{N/6}\notin\mathbb Z$, which keeps the poles of the Mordell integral off the boundary of the
+principal interval, and asked about the excluded family $N=6M^2$. The rank at a fixed value
+needs $N=6$. For odd $a$ let $\chi_a(\nu)=(-1)^{(\nu-a)/6-1}$ if $\nu\equiv a\pmod6$ and $0$
+otherwise, $\psi^{(a)}(\nu)=\frac12(\chi_a(\nu)-\chi_a(-\nu))$ (odd and $12$-periodic), and
+$\hat n_a=n+\frac{a^2-1}{24}$.
+
+\begin{theorem}\label{thm:circle-rank}
+For $m\ge0$ and $n\ge1$,
+\[
+  N(m,n)=\sum_{a\in\{2m-1,2m+1\}}\pm\Bigl[\alpha_{\psi^{(a)}}(\hat n_a)
+  +\sum_{0\le j<a/6}(-1)^jp\bigl(n+\tfrac{j(a-3j)}2\bigr)\Bigr],
+\]
+with sign $+$ for $a=2m-1$ and $-$ for $a=2m+1$<<rk.chk>>. Replacing each $\alpha_{\psi^{(a)}}$ by the series of
+Theorem~\ref{thm:circle-cesana} with $N=6$ and each $p$ by Rademacher's series, and summing over
+the same $k$, gives an absolutely convergent series for $N(m,n)$. For example,
+$N(0,n)=\alpha_1(n)-p(n)$, $N(1,n)=\alpha_3(n+\frac13)-\frac12\alpha_1(n)$ and
+$N(2,n)=\frac12\alpha_1(n+1)-\alpha_3(n+\frac13)$, where $\alpha_b=\alpha_{\varpi_b}$ for
+$\varpi_1(\nu)=\chi_{-4}(\nu)[3\nmid\nu]$ and $\varpi_3(\nu)=\chi_{-4}(\nu/3)[3\mid\nu]$.
+\end{theorem}
+
+Both $a_{j,N}(n)=\sum_{\nu\ge1}\psi_j(\nu)p(n+\frac{j^2-\nu^2}{4N})$ and
+$N(m,n)=\sum_{k\ge1}(-1)^{k-1}[p(n-\frac{k(3k-1)}2-mk)-p(n-\frac{k(3k+1)}2-mk)]$ are finite sums
+of partition numbers, so inserting Rademacher's series already gives single exact series in $k$,
+which converge faster. What Theorems~\ref{thm:circle-cesana} and~\ref{thm:circle-rank} add is the
+circle method for these mixed false modular forms on Cesana's excluded family, including $N=6$,
+and the case $n=0$.
+
+\begin{proof}[Outline of Theorem~\ref{thm:circle-cesana}]
+\emph{Transformation.} At $\tau=(h+iz)/k$, split $2\Psi=\sum_n\operatorname{sgn}(n)\psi(n)q^{n^2/4N}$
+into classes modulo $L=2Nk$ and apply Poisson summation to $\operatorname{sgn}(x)e^{-\pi tx^2}$,
+$t=z/L$, whose Fourier transform is a principal-value Hilbert transform of a Gaussian. Regrouping
+by residues and the identity
+$\sum_{\lambda\bmod L}e(\frac{\lambda\nu}L)\cot\frac{\pi(y-\lambda)}L=Le^{-\pi iy(1-2\nu/L)}/\sin\pi y$,
+together with Dedekind's law, give
+\begin{align*}
+  \frac{\Psi[\psi]}\eta\Bigl(\frac{h+iz}k\Bigr)=\frac{\omega_{h,k}e(-\frac h{24k})}{\sqrt{2Nk}\,\qp{q_1}{q_1}}
+  \sum_{0<\nu<Nk}\psi(\nu)e\Bigl(\frac{h\nu^2}{4Nk}\Bigr)\,\mathrm{PV}\!\!\int_{\mathbb R}
+  e^{\frac{\pi(1-y^2/Y^2)}{12kz}}\frac{\sin(\pi y(1-\frac\nu{Nk}))}{\sin\pi y}\,dy.
+\end{align*}
+\emph{Principal parts.} On Rademacher's path of order $Q$, with $V=1/(kz)$ and $\operatorname{Re}V=1$, write
+$e^{\pi V(1-y^2/Y^2)/12}$ as $\phi_P=(e^{\pi V(1-y^2/Y^2)/12}-1)\mathbf 1_{|y|\le Y}$ plus
+$\phi_E=\mathbf 1_{|y|<Y}+e^{\pi V(1-y^2/Y^2)/12}\mathbf 1_{|y|\ge Y}$. Both are continuous at $|y|=Y$
+whether or not $Y$ is an integer, so no pole of $1/\sin\pi y$ ever sits at an endpoint; this is the
+step that fails in~\cite{Cesana} when $Y\in\mathbb Z$. On the full Ford circle,
+$\frac ik\oint(e^{2\pi c/kz}-1)e^{2\pi\hat nz/k}dz=\frac{2\pi}k\sqrt{c/\hat n}\,I_1(4\pi\sqrt{c\hat n}/k)$ for
+$c>0$, while the non-principal parts $\phi_E$ and the terms of $1/\qp{q_1}{q_1}$ integrate to $0$,
+so the long arcs may be replaced by full circles minus short arcs, Rademacher's weight-$0$
+device~\cite{RademacherJ}. The sum over $h$ is $A_k(m_\nu)$. The principal values at interior poles
+($M\ge2$) are handled by folding, with an integrable bound $\ll\log(2+|V|)$.
+
+\emph{Error terms.} On the short arcs the sums over $h$ are complete or incomplete sums
+$\sum_h^*\omega_{h,k}e((\ell h'-(\hat n+\frac1{24})h)/k)G_{h,k}(\lambda)$, with the Gauss sum
+$G_{h,k}(\lambda)=\sum_{\nu\bmod2Nk}\psi(\nu)e((h\nu^2+2\lambda\nu)/4Nk)$. Write $k=k_0k_1$ with
+$k_0$ supported on the primes of $6N$; evaluating the $k_1$-part of $G$ and of Rademacher's formula
+for $\omega_{h,k}$~\cite[(2.1)]{BridgesBringmann}, the Jacobi symbols cancel and a classical
+Kloosterman sum modulo $k_1$ remains, whose first argument has gcd $(24\hat nN,k_1)$ with $k_1$. Weil's
+bound~\cite[Cor.~11.12]{IK} gives $\ll k_0k\tau(k_1)(24\hat nN,k_1)^{1/2}$, and $1+\log k$ more
+for incomplete sums. With $\sum_{\lambda\bmod L}|\mathrm{PV}\!\int\phi\cot\frac{\pi(y-\lambda)}L|\ll
+L\log(2BL)$ for Gaussian $\phi$ with $|\phi'|\ll B$, the error is $\ll Q^{-1/2+\varepsilon}$, and the
+$k$-th term is $\ll k_0\tau(k)k^{-3/2}e^{X/k}\log k$, $X=\pi\sqrt{2\hat n/3}$. The argument follows
+Bridges and Bringmann~\cite[\S4]{BridgesBringmann} and Cesana~\cite[\S4]{Cesana}.
+\end{proof}
+
+\begin{proof}[Outline of Theorem~\ref{thm:circle-rank}]
+By~\cite{AtkinSD}, the generating function of $N(m,n)$ is
+\[
+  \frac1{\qp qq}\sum_{k\ge1}(-1)^{k-1}q^{k(3k-1)/2+mk}(1-q^k).
+\]
+Completing the square, $\frac{k(3k\mp1)}2+mk=\frac1{24}((6k+2m\mp1)^2-(2m\mp1)^2)$, and the
+partial theta series $\sum_{k\ge1}(-1)^{k-1}q^{(6k+a)^2/24}$ is half the full theta series plus $\Psi[\psi^{(a)}]$ minus
+the finitely many terms with $-a/6<k\le0$. The full theta series is a multiple of $\eta$ or $0$, so
+it contributes only to $q^n$ with $n\le0$, and the finite terms give the partition numbers. Then
+apply Theorem~\ref{thm:circle-cesana} to $\psi^{(a)}$, which satisfies its hypotheses with $N=6$.
+\end{proof}
+
+\subsection{Overpartition smallest parts functions}\label{sub:circle-spt}
+
+Following~\cite{JS14025098,JS13113680}, let $\overline{\rm spt}(n)$ be the number of smallest parts in
+the overpartitions of $n$ whose smallest part is not overlined, and $\overline{\rm spt}_1(n)$,
+$\overline{\rm spt}_2(n)$ the same count restricted to odd and to even smallest parts:
+\[
+  \sum_{n\ge1}\overline{\rm spt}(n)q^n=\sum_{n\ge1}\frac{q^n}{(1-q^n)^2}\frac{\qp{-q^{n+1}}q}{\qp{q^{n+1}}q},
+\]
+and $\overline{\rm spt}_1$, $\overline{\rm spt}_2$ are the parts with $n$ odd and even. Let
+$\mathrm{M2spt}(n)$ be the number of smallest parts in the partitions of $n$ without repeated odd
+parts whose smallest part is even~\cite{ABL}, with generating function
+$\sum_{n\ge1}\frac{q^{2n}}{(1-q^{2n})^2}\qp{-q^{2n+1}}{q^2}/\qp{q^{2n+2}}{q^2}$. Let
+$\sum p_{\rm do}(n)q^n=\qp{-q}{q^2}/\qp{q^2}{q^2}$, let $H(n)$ be the Hurwitz class number,
+$r_3(n)$ the number of representations of $n$ as a sum of three squares, $\sigma(n)$ the sum of
+divisors, and $\overline p_o(n)$ the number of overpartitions of $n$ with odd rank.
+
+\begin{theorem}\label{thm:circle-spt1}
+For $n\ge1$, with $\varepsilon(n)=(-1)^n(2H(n)+\frac1{24}r_3(n))$,
+\begin{align*}
+  \overline{\rm spt}_2(n)&=\tfrac14\overline p_o(n)=\tfrac18\overline p(n)+\varepsilon(n),\\
+  \overline{\rm spt}_1(n)&=\varepsilon(n)+\bigl(\tfrac n2+\tfrac18\bigr)\overline p(n)
+    -3\sum_{k\ge1}\sigma(k)\overline p(n-2k),\\
+  \overline{\rm spt}(n)&=2\varepsilon(n)+\bigl(\tfrac n2+\tfrac14\bigr)\overline p(n)
+    -3\sum_{k\ge1}\sigma(k)\overline p(n-2k),\\
+  \mathrm{M2spt}(n)&=(-1)^nH(8n-1)+np_{\rm do}(n)-3\sum_{k\ge1}\sigma(k)p_{\rm do}(n-2k).
+\end{align*}
+\end{theorem}
+
+\begin{proof}[Outline]
+With $U=\sum_{n\ge1}\frac{(-1)^nq^{n^2+n}}{(1-q^n)^2}$, $U_2=\sum_{n\ge1}\frac{(-1)^nq^{n^2+2n}}{(1-q^{2n})^2}$
+and $V=\sum_{n\in\mathbb Z}\frac{(-1)^nq^{n^2+n}}{(1+q^n)^2}$, the generating functions are
+$\overline P(A(q)+2U)$ and $\overline P(A(q^2)+2U_2)$ with $A(q)=\sum_{n\ge1}\sigma(n)q^n$~\cite[Cor.~2.8,
+2.9]{JS14025098}, and Bringmann, Lovejoy and Osburn~\cite[(4.2), \S5]{BLO10} prove
+$2U+V=\frac14-4A(q^2)$ and $2U_2+\frac12V=\frac18-A(q^2)$. Here $4\overline PV=\overline f=\sum\overline\alpha(n)q^n$
+with $\overline\alpha(n)=\overline p_e(n)-\overline p_o(n)$ ($\overline p_e$ counting even rank), and $\overline\alpha(n)=-8\varepsilon(n)$ by
+Bringmann and Lovejoy~\cite[Thm.~1.1]{BringmannLovejoy}. This gives $\overline{\rm spt}_2$; for
+$\overline{\rm spt}$ use $q\overline P'=2\overline P(A(q)-A(q^2))$. The formula for M2spt is
+Ahlgren, Bringmann and Lovejoy's~\cite[(1.16), (1.17), (5.5)]{ABL}, with $E_2(q)$ removed by
+differentiating $\eta(8\tau)/\eta(16\tau)^2$.
+\end{proof}
+
+In particular $\overline p_o(n)\equiv0\pmod4$<<spt.chk>>, and, since $H(n),r_3(n)\ll n^{1/2+\varepsilon}$,
+Zuckerman's series for $\overline p$ gives absolutely convergent exact formulas and full asymptotic
+expansions of $\overline{\rm spt}$, $\overline{\rm spt}_1$ and $\overline{\rm spt}_2$; for M2spt this
+needs the corresponding series for $p_{\rm do}$, the coefficients of the eta quotient
+$\eta(2\tau)/(\eta(\tau)\eta(4\tau))$ of weight $-\frac12$<<spt.pchk>>, which Zuckerman's
+method~\cite{Zuckerman} also gives. The next two theorems are analogues of Ahlgren and Andersen's
+formula for $\mathrm{spt}(n)$~\cite{AhlgrenAndersen}. For $n\ge1$ and odd $k$ let
+$S_n(k)=\sum_{y\bmod k,\ 4y^2+n\equiv0\,(k)}e(y/k)$, and for $D=8n-1$ and $16\mid c$ let
+$S_D(c)=\sum_{x\bmod c,\ x^2\equiv-D\,(c)}e(2x/c)$.
+
+\begin{theorem}\label{thm:circle-spt2}
+For $n\ge1$, with the sums over $k$ and $c$ taken in increasing order,
+\begin{align*}
+  \overline{\rm spt}_1(n)&=\frac14\sum_{k\ \mathrm{odd}}S_n(k)\sinh\frac{\pi\sqrt n}k-n\overline p(n),\\
+  \mathrm{M2spt}(n)&=(-1)^n\Bigl[\frac{H(D)}2+\frac1{16}\sum_{16\mid c}S_D(c)\sinh\frac{4\pi\sqrt D}c\Bigr]
+  -\frac{D\,p_{\rm do}(n)}{16}.
+\end{align*}
+Equivalently, with Zuckerman's sum
+$\overline K_k(n)=\sum_h^*\omega_{h,k}^2\omega_{2h,k}^{-1}e(-\frac{nh}k)=\sqrt kS_n(k)$,
+\[
+  \overline{\rm spt}_1(n)=\frac\pi{4\sqrt2}n^{1/4}\sum_{k\ \mathrm{odd}}\frac{\overline K_k(n)}k
+  \Bigl(I_{1/2}-I_{3/2}\Bigr)\Bigl(\frac{\pi\sqrt n}k\Bigr).
+\]
+\end{theorem}
+
+In the first formula the class numbers cancel; in the second, half of $H(8n-1)$ survives.
+
+\begin{proof}[Outline]
+\emph{The multiplier.} Let $k$ be odd. Two transformation laws of the theta function
+$\eta(\tau)^2/\eta(2\tau)=\sum_n(-1)^nq^{n^2}$ at $h/k$, one from Dedekind's law and one from
+Poisson summation, give $\omega_{h,k}^2/\omega_{2h,k}=\bar\varepsilon_k(\frac hk)e(\overline{16}\,\bar h/k)$, with
+$\varepsilon_k=1$ or $i$ as $k\equiv1$ or $3\pmod4$<<spt.mchk>>; Sali\'e's
+evaluation~\cite[Lemma~12.4]{IK} then gives $\overline K_k(n)=\sqrt kS_n(k)$.
+
+\emph{Modularity.} The form $\overline h=(2E_2(2\tau)-E_2(\tau))\overline P$ is weakly holomorphic of
+weight $\frac32$ on $\Gamma_0(2)$ with the multiplier $\nu$ of $\overline P$, with a pole only at the
+cusp $0$, and $\overline{\rm spt}_1(n)=\frac18(c_{\overline h}(n)-\overline\alpha(n))-n\overline p(n)$. This is~\cite[(4.5)]{ABL}
+in our normalization: Ahlgren, Bringmann and Lovejoy also count overpartitions whose smallest part
+is overlined, which doubles $\overline{\rm spt}_1$.
+The completion $\widehat{\overline f}=\overline f-4N_H$~\cite{BringmannLovejoy} is
+$\Phi(\tau+\frac12)$, $\Phi=-16\widehat{\mathcal H}-\frac13\theta^3$, with $\widehat{\mathcal H}$
+Zagier's class number series~\cite{HirzebruchZagier}. Its law under the Weil representation of the
+lattice $(\mathbb Z,2x^2)$~\cite[\S2, \S5]{EichlerZagier} and $r_3(n)=12(H(4n)-2H(n))$ give
+$\widehat{\mathcal H}|W_4=-\widehat{\mathcal H}-\frac1{24}\theta^3$; conjugating
+$\left(\begin{smallmatrix}1&0\\2&1\end{smallmatrix}\right)$ by $\tau\mapsto\tau+\frac12$ to
+$w\mapsto1-\frac1{4w}$ shows that $\widehat{\overline f}$ is modular on $\Gamma_0(2)$ with
+multiplier $\nu$.
+
+\emph{Poincar\'e series.} Let $P(\tau,s)$ be the weight-$\frac32$ Maass--Poincar\'e series for
+$(\Gamma_0(2),\nu)$ at the cusp $0$ with index $-\frac1{16}$. It continues to $s=\frac34$ with no
+pole~\cite{Fay,Hejhal}, since an eigenvalue $\frac3{16}$ of the weight-$\frac32$ Laplacian would
+come from $S_{3/2}(\Gamma_0(2),\nu)$, and $M_{3/2}(\Gamma_0(2),\nu)=0$: for $F$ in it,
+$F/\overline P$ lies in $M_2(\Gamma_0(2))$ and vanishes at $0$, while $M_2(\Gamma_0(2))$ is spanned by
+$2E_2(2\tau)-E_2(\tau)$, which does not. Its coefficients are the Zuckerman sums,
+$2\sum_{k\ \mathrm{odd}}S_n(k)\sinh(\pi\sqrt n/k)$ at $s=\frac34$. The limit $s\to\frac34$ may be
+taken termwise~\cite[\S5]{AhlgrenAndersen} once $\sum_{k\le x,\ k\ \mathrm{odd}}S_n(k)/\sqrt k\ll
+x^{1/2-\delta}$. By the Sali\'e form~\cite[Thm.~2.1]{AAW} of the Kloosterman sums of the Weil
+representation of $L=(\mathbb Z,-8xy)$,
+$\sum_{\alpha\in\{\frac18,\frac78\}}[S_{\alpha,0}-S_{\alpha,\frac12}](1,-16n,c)=\sqrt{2c}\,S_n(c)$ for
+odd $c$ and $0$ for even $c$, and~\cite[Cor.~5.2]{AA} gives the bound.
+
+\emph{Identification.} $F=\overline h-\widehat{\overline f}-P(\cdot,\frac34)$ is harmonic for
+$(\Gamma_0(2),\nu)$ with no principal part; the cusp $0$ is irregular and the constant terms at
+$\infty$ cancel, so the Bruinier--Funke pairing~\cite{BruinierFunke} gives $\xi F=0$ and
+$F\in M_{3/2}(\Gamma_0(2),\nu)=0$. This is the first formula. For the second apply $W_{16}$:
+$\overline h|W_{16}=\sqrt8\,\overline g$ with $\overline g=E(8\tau)\eta(8\tau)/\eta(16\tau)^2$~\cite[(4.7)]{ABL},
+$\widehat{\overline f}|W_{16}=16\sqrt2\,\widehat{\mathrm{M2}}_H$ (both sides are modular on
+$W_{16}^{-1}\Gamma_0(2)W_{16}$ with proportional shadows, and $M_{3/2}(\Gamma_0(2),\nu)=0$), and
+$P|W_{16}$ is the Poincar\'e series at $\infty$ of $\Gamma_0(16)$, whose Kloosterman sums are
+$\frac{1-i}2\sqrt c\,S_D(c)$ by Kohnen's evaluation~\cite{Kohnen}. This gives
+$[\overline g]_{q^D}=8H(D)-\sum_{16\mid c}S_D(c)\sinh(4\pi\sqrt D/c)$, and the identity
+of~\cite{ABL} for M2spt completes the proof. Here the termwise limit $s\to\frac34$ needs
+$\sum_{16\mid c\le x}S_D(c)/\sqrt c\ll x^{1/2-\delta}$; this follows from Ahlgren and Andersen's
+Proposition~7~\cite{AhlgrenAndersen} for $\Gamma_0(16)$, weight $-\frac12$, the conjugate of the
+multiplier of $\overline g$ and $m=1$, whose term with $s_j=\frac34$ vanishes because the
+corresponding eigenfunctions have Fourier modes of one sign (or from~\cite[Cor.~5.2]{AA}
+and~\cite[Thm.~2.1]{AAW}, as above).
+\end{proof}
+
+\subsection{An overpartition function of Bringmann, Cossaboom and Craig}\label{sub:circle-bcc}
+
+With Ramanujan's third-order mock theta function $\phi$, let
+\[
+  F(q)=\overline P(q^2)\,\phi(q)=\sum_{n\ge0}c(n)q^n,\qquad \phi(q)=\sum_{n\ge0}\frac{q^{n^2}}{(-q^2;q^2)_n}.
+\]
+Bringmann, Cossaboom and Craig~\cite[Thm.~1.2(1)]{BCC} show that $F$ generates one of their
+counts of overpartitions with parts separated by parity, and ask for the asymptotics of these
+counts~\cite[\S5]{BCC}. Let $f(q)=\sum_{n\ge0}q^{n^2}/(-q;q)_n^2$,
+$\xi=\eta(4\tau)/\eta(2\tau)^2$ and $g_2=q^{1/24}\eta(\tau)^3\eta(4\tau)/\eta(2\tau)^4$. By Watson's
+relation $2\phi(-q)-f(q)=\qp qq^2/(\qp{-q}q\qp{q^2}{q^2})$~\cite{Watson},
+\[
+  G(q):=F(-q)=\tfrac12\xi f+\tfrac12g_2,
+\]
+so $(-1)^nc(n)$ are the coefficients of a mixed mock modular form of weight $0$<<bcc.chk>>. Let $b_k=\frac1{16}$,
+$\frac14$, $0$ for $k$ odd, $k\equiv2\pmod4$, $4\mid k$, and define $C_\xi(h,k)$, $C_{g_2}(h,k)$
+by $\xi(\frac{h+iz}k)\sim C_\xi z^{1/2}e^{\pi b_k/(kz)}$ and, for even $k$,
+$g_2(\frac{h+iz}k)\sim C_{g_2}e^{\pi b'_k/(kz)}$ as $z\to0^+$, with $b'_k=\frac13$ or $\frac1{12}$ as
+$k\equiv2\pmod4$ or $4\mid k$; both are explicit by Dedekind's law. For
+even $k$ put $C_f(h,k)=(-1)^{k/2+1}e^{\pi i(h'/2-3h'k/4)}\omega_{h,k}$, the constant of Andrews'
+transformation of $f$, and for $4\mid k$ put $D_{h,k}=C_\xi C_f+C_{g_2}$. Let $n'=n-\frac1{24}$, and
+\begin{align*}
+  K_k(\nu,n)&=(-1)^\nu\sum_h^*C_\xi(h,k)\,\omega_{h,k}\,e\Bigl(\frac{h'(\nu-3\nu^2)}{2k}-\frac{nh}k\Bigr),\qquad
+  K^C_k(n)=\sum_h^*D_{h,k}e\Bigl(-\frac{nh}k\Bigr),\\
+  \mathcal I_{b,k,\nu}&=\int_{-1}^1\frac{\sqrt{1-w^2}\,I_1\bigl(\frac{2\pi}k\sqrt{2bn'(1-w^2)}\bigr)}
+  {\cosh\bigl(\frac{\pi i(\nu-1/6)}k-\frac\pi k\sqrt{b/3}\,w\bigr)}\,dw.
+\end{align*}
+For $4\nmid k$ let $T_k(n)=\frac{2\pi b_k}{k^2\sqrt{6n'}}\sum_{\nu\bmod k}K_k(\nu,n)\mathcal I_{b_k,k,\nu}$,
+and for $4\mid k$ let $T_k(n)=\frac{\pi K^C_k(n)}{k\sqrt{24n-1}}I_1\bigl(\frac{\pi\sqrt{24n-1}}{6k}\bigr)$.
+
+\begin{theorem}\label{thm:circle-bcc}
+\begin{enumerate}
+\item[(a)] For some $C$,
+\begin{align*}
+  c(n)=\frac{3+(-1)^n}{12n}e^{\pi\sqrt{n/2}}\bigl(1+O(n^{-1/2})\bigr),\qquad\\
+  (-1)^nc(n)=T_1(n)+T_2(n)+O\bigl(n^Ce^{\pi\sqrt{n/18}}\bigr).
+\end{align*}
+\item[(b)] For $n\ge1$, $(-1)^nc(n)=\sum_{k\ge1}T_k(n)$, and the series converges absolutely.
+\end{enumerate}
+\end{theorem}
+
+The ratio $2:1$ between even and odd $n$ reflects $\phi(1^-)=2$ and $\phi(-1^+)=\frac23$. The
+convolution $c(n)=\sum_m\overline p(m)a_\phi(n-2m)$ with the exact formulas for $\overline p$ and for
+the coefficients $a_\phi$ of $\phi$~\cite{AA} is a double sum whose inner series converges only
+conditionally; Theorem~\ref{thm:circle-bcc}(b) is a single absolutely convergent series. The
+method is that of Bringmann and Mahlburg~\cite{BringmannMahlburg} and Bridges and
+Bringmann~\cite{BridgesBringmann}, as carried out for related functions by
+Mauth~\cite{Mauth} and Rausch~\cite{Rausch}.
+
+\begin{proof}[Outline]
+\emph{Transformation.} At $\tau=(h+iz)/k$, $\xi$ and $g_2$ transform by Dedekind's law, and $f$ by
+Andrews' theorems~\cite[Thms.~2.1, 2.2]{Andrews66}: a multiple of $z^{-1/2}e^{\pi(1/z-z)/12k}f(q_1)$
+($k$ even) or of $z^{-1/2}e^{-2\pi/(3kz)}\omega(q_1^{1/2})$ ($k$ odd), plus
+$\frac2k\omega_{h,k}z^{1/2}e^{-\pi z/12k}\sum_{\nu\bmod k}(-1)^\nu e(\frac{h'(\nu-3\nu^2)}{2k})I_{k,\nu}(z)$,
+with the Mordell integral
+$I_{k,\nu}(z)=\int_{\mathbb R}e^{-3\pi zx^2/k}/\cosh(\frac{\pi i(\nu-1/6)}k-\frac{\pi zx}k)\,dx$.
+For odd $k$ the principal part of $G$ is $\xi$ times the Mordell part, with $b_k=\frac1{16}$. For
+$k\equiv2\pmod4$, $\xi$ times the Mordell part gives the principal part with $b_k=\frac14$, while
+the terms $e^{\pi/(3kz)}$ of $\frac12\xi f$ and $\frac12g_2$ cancel: by Rademacher's formula for
+$\omega_{h,k}$, $\omega_{h,2m}^4=(-1)^{1+h'(1-3m)/2}\omega_{h,m}^2$ for odd $m$ and $h$, which is
+$C_\xi C_f+C_{g_2}=0$<<bcc.lchk>>. For $4\mid k$ the principal part is
+$\frac12D_{h,k}e^{\pi/(12kz)-\pi z/(12k)}$: $\phi$ is singular at every root of unity whose order is
+divisible by $4$ ($\pm i$ for $k=4$).
+
+\emph{Main terms.} Rotating the Mordell integral,
+\[
+  ze^{\pi b/(kz)}I_{k,\nu}(z)=\sqrt{\frac b3}\int_{\mathbb R}
+  \frac{e^{\pi b(1-w^2)/(kz)}\,dw}{\cosh(\frac{\pi i(\nu-1/6)}k-\frac\pi k\sqrt{b/3}\,w)};
+\]
+the part $|w|\le1$ is principal. With $r=\frac b2(1-w^2)$, integration over the full circle gives
+\[
+  \frac ik\oint e^{\frac{2\pi r}{kz}+\frac{2\pi n'z}k}\,dz=\frac{2\pi}k\sqrt{\frac r{n'}}\,
+  I_1\Bigl(\frac{4\pi}k\sqrt{rn'}\Bigr).
+\]
+Collecting the constants into $K_k$ and $K^C_k$
+gives $T_k(n)$. The kernels have no real poles, so no principal values are needed.
+
+\emph{Kloosterman sums.} Every multiplier $M(h,k)$ that occurs is a product of eta multipliers,
+$\omega_{h,k}$, $C_f$ and Andrews' constant. Writing $k=k_0k_1$ with $k_0$ the $\{2,3\}$-part,
+Rademacher's formula (invariant under the choice of integer lifts of $h,h'$) factors
+$M(h,k)=U_M(h\bmod k_0)\,e((\overline{24k_0}h+\beta_Mh')/k_1)$ with $|U_M|\le2$, so the twisted
+sums $\sum_h^*M(h,k)e((Bh'-nh)/k)$ are at most $2k_0^{1/2}\tau(k)\gcd(24n-1,k)^{1/2}k^{1/2}$, by Weil's
+bound, uniformly in $B$; incomplete sums cost a factor $\log(4k)$, by Estermann's device as written
+out in the proof of~\cite[Cor.~2.6]{Rausch}. In particular
+$|T_k(n)|\ll_nk_0^{1/2}k^{-3/2+\varepsilon}$.
+
+\emph{Error terms.} On the arcs, $\operatorname{Re}(1/z)\ge k/2$; the non-principal Mordell integrals
+are bounded by Bringmann and Mahlburg's Lemma~3.1~\cite{BringmannMahlburg}, the tails of the eta
+quotients and of $f(q_1)$ and $\omega(q_1^{1/2})$ decay, and splitting along the Farey
+sub-intervals as in~\cite[\S4]{Mauth} and~\cite[\S4]{Rausch} gives, for the Farey dissection of
+order $Q$, a total error $\ll Q^{-1/2+\varepsilon}$, which tends to $0$ as $Q\to\infty$; this is (b). For (a), trivial bounds suffice: $|T_k(n)|\ll n^Ce^{2\pi\sqrt{2b_kn}/k}$ for $4\nmid k$ and
+$\ll n^Ce^{\pi\sqrt{24n}/(6k)}$ for $4\mid k$, at most $n^Ce^{\pi\sqrt{n/18}}$ for $k\ge3$, and Laplace's method with Sonine's integral at $w=0$, where
+$K_1(0,n)=1$, $\operatorname{sech}\frac{\pi i}6=\frac2{\sqrt3}$ and
+$K_2(0,n)=K_2(1,n)=(-1)^n/\sqrt2$, gives $T_1(n)\sim e^{\pi\sqrt{n/2}}/(12n)$ and
+$(-1)^nT_2(n)\sim3e^{\pi\sqrt{n/2}}/(12n)$.
+\end{proof}

@@ -8,7 +8,7 @@ Compiled 2026-12-19. Parts 2–3 of the task; Part 1 (the audit) is `unitary_aud
   - the density sign (Lemma 2.3);
   - uniformity in Im s (Lemma 3.1(b));
   - E_ρ defined through −Δ_k;
-  - AA's two slips (Γ(2s−1) → Γ(2s+1) in Prop. 5.7; the missing conjugate in (5.6)), noted in §3.4;
+  - AA's slip Γ(2s−1) → Γ(2s+1) in Prop. 5.7, noted in §3.4 (an earlier version also claimed a missing conjugate in AA (5.6); the PDF has it, and the claim came from a text extraction that drops overlines);
   - the extraction of β(ñ, s) (Theorem B, Step 4);
   - exactness of ρ_V's level from ord ρ_V(T);
   - citations (Shimura (1.10); the cocycle argument after Zwegers Prop. 1.3);
@@ -231,8 +231,8 @@ The second identity is by unfolding, using unitarity, as in AA Lemma 5.4. Simila
 $$\operatorname*{Res}_{s=s_j}Z(s)=\kappa_j\sum_\ell\overline{c_{\alpha\ell}(\tilde m)}\,c_{\beta\ell}(\tilde n),\tag{3.3}$$
 with κ_j an explicit nonzero product of Gamma factors (AA (5.6)).
 
-**Two slips in AA, corrected here.**
-- AA Lemma 5.4 and (5.6) omit the complex conjugate on c_{αℓ}(m̃). The inner product ⟨P, u_ℓ⟩ produces \overline{c_{αℓ}(m̃)}, as in (3.3).
+**One slip in AA, corrected here.**
+- AA Lemma 5.4 and (5.6) have the complex conjugate \overline{c_{αℓ}(m̃)}, as in (3.3). (An earlier version of this file said it was missing; that came from a text extraction that drops overlines.)
 - AA Prop. 5.7 writes Γ(2s−1) in the Stirling ratio. It must be Γ(2s+1) (from Γ* in Lemma 5.5); with Γ(2s−1) the ratio would be ≍ |t|^{5/2}.
 
 Neither slip affects AA's conclusions.
