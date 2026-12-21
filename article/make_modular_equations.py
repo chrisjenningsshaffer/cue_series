@@ -274,7 +274,7 @@ def subsections():
             groups=[
                 Group("covers", None, None, None, None, funcs, idents, covers=True)
             ],
-            literature="LIT_CHECKED_BDS",
+            literature="LIT_COVERS",
             extra=["COVERS_REMARK"],
         )
     )
@@ -287,10 +287,12 @@ def subsections():
         (19, 6): r"$X_H(19)$ is the cyclic triple cover of $X_0(19)$.",
     }
     status3 = {
-        (13, 6): r"These equations are known or easily derived: $R$ determines the"
-        r" Hauptmodul $F=1/R-3-R$ of $\Gamma_0(13)$, whose modular equations are"
-        r" Lemmas 3.1--3.6 of Cooper and Ye~\cite{CooperYe2014}, and Lee and"
-        r" Park~\cite{LeePark2016} are likely to list them.",
+        (13, 6): r"These equations follow from Lemmas~3.4 and~3.5 of Cooper and"
+        r" Ye~\cite{CooperYe2014}, the modular equations of degrees $2$ and $3$ for"
+        r" the Hauptmodul $F=1/R-3-R=t-3-1/t$ of $\Gamma_0(13)$: substituting for"
+        r" $F$ factors each, and the equations above are the factors that"
+        r" vanish. Lee and"
+        r" Park~\cite{LeePark2016} are likely to list them in $t$ itself.",
     }
     groups = []
     for key in sorted(gh.FUNCTIONS):
@@ -415,7 +417,14 @@ def subsections():
             plain="Groups of genus 2",
             intro="GENUS2_INTRO",
             groups=groups,
-            literature=r"The literature has not been checked: hyperelliptic models of"
+            literature=r"Theorems~\ref{thm:g2-26-model} and~\ref{thm:g2-50-model} are"
+            r" Ramanujan's $P$--$Q$ identities, Entries~57 and~58 of Chapter~25 of his"
+            r" second notebook~\cite{BerndtIV}. In Entry~57, with"
+            r" $P=J_1/(q^{1/2}J_{13})$ and $Q=J_2/(qJ_{26})$, we have"
+            r" $x=(Q/P)^2$ and $y=Q^2$; in Entry~58 after $q\mapsto q^5$, with"
+            r" $P=J_1/(qJ_{25})$ and $Q=J_2/(q^2J_{50})$, we have $x=Q/P$"
+            r" and $y=Q$. For the other models the literature has not been checked:"
+            r" hyperelliptic models of"
             r" $X_0(N)$ built from eta quotients are classical (for example"
             r" Gonz\'alez~\cite{Gonzalez}), and $X_1(13)$, $X_1(16)$, $X_1(18)$ have"
             r" standard models (Sutherland~\cite{Sutherland}), but the forms above"
@@ -1949,6 +1958,19 @@ def literature_tex(key) -> str:
             "These identities are not in " + LIT_SOURCES + ", nor in Bruin, Derickx"
             " and Stoll~\\cite{BDS}, which were checked; this is not a claim of"
             " novelty."
+        )
+    if key == "LIT_COVERS":
+        return (
+            "Theorems~\\ref{thm:cover7} and~\\ref{thm:cover9} are known."
+            " Theorem~\\ref{thm:cover7} is (4.24) of Elkies~\\cite{Elkies}, whose"
+            " coordinate $d$ on $X_1(7)$ has the $q$-expansion of $t$. Both appear in"
+            " the proof of Corollary~4.3 of Kim and Koo~\\cite{KimKoo}, for Hauptmoduln"
+            " of $\\Gamma_1(7)$ and $\\Gamma_1(9)$ whose $q$-expansions are those of"
+            " $t-3$ and $t-2$. Theorem~\\ref{thm:cover13} follows in a few lines from"
+            " Entry~8(i) of Chapter~20 of Berndt~\\cite{Berndt} and Theorem~7.1 of"
+            " Evans~\\cite{Evans}, but we did not find it stated in these sources, in"
+            " Cooper~\\cite{Cooper}, Duke~\\cite{Duke} or Liu~\\cite{Liu}, or in Bruin,"
+            " Derickx and Stoll~\\cite{BDS}."
         )
     return key
 
