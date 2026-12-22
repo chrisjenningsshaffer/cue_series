@@ -28,7 +28,7 @@
 
 \title{Agentic Partition Arithmetic}
 \author{Chris Jennings-Shaffer}
-\author{Ali Uncu}
+\author{Ali K. Uncu}
 \date{\today}
 
 \begin{document}
@@ -44,28 +44,31 @@ All results are found and proved by AI agents when gently prompted. Further, the
 \section{Introduction}
 
 Integer partitions span a wide range of number theory, while also finding themselves in other areas of mathematics.
-Recall a partition of an integer $n$ is a monotone decreasing (or instead increasing, if you prefer) sequence of positive integers summing to $n$.
-Partitions are often written additively.
-For example, the partitions of $5$ are: $5$, $4+1$, $3+2$, $3+1+1$, $2+2+1$, $2+1+1+1$, and $1+1+1+1+1$.
-We do not give an extensive history of the topic, as that is not the point.
-Such introductions and discussions are widely available.
+%Recall a partition of an integer $n$ is a monotone decreasing (or instead increasing, if you prefer) sequence of positive integers summing to $n$.
+%Partitions are often written additively.
+%For example, the partitions of $5$ are: $5$, $4+1$, $3+2$, $3+1+1$, $2+2+1$, $2+1+1+1$, and $1+1+1+1+1$.
+%We do not give an extensive history of the topic, as that is not the point.
+%Such introductions and discussions are widely available.
+Many aspects relevant to these objects are still mysteries (such as discovering and proving new partition identities, bijective proofs, etc.) while many other properties have standardized proofs (such as the use of valence formula for modular function identities). These standardized approaches have been of interest to computer algebra community, where the mathematical interests meet computability and optimization questions and generated a plethora of interesting research. 
 
-We take a simple approach to partitions.
-We open a Claude Code session, select the Opus 5.5 model, and prompt it with a topic we are interested in.
-The model sends agents to gather articles on the topic, respecting copyright.
+At this stage, we find it reasonable to leave the deduction of automated proof paths to agents. Hence, in this note we take a simple agentic approach to partitions. 
+%We open a Claude Code session, select the Opus 5.5 model, and prompt it with a topic we are interested in.
+To demonstrate this, we asked Claude Code Opus 5.5 to send agents to gather articles on some topics of interest, while fully respecting any copyright/authorship.
 We also allow the model access to our private library.
-From this, Claude distills an explanation of what is known, how the theory works, known open conjectures and gaps, as well as future directions.
+From this, the model distils an explanation of what is known, how the theory works, known open conjectures and gaps, as well as possible future directions.
 We then have a short discussion about whether an agent should probe conjectures or future directions, but with almost no direction on how it should do so.
-Agents then go off to check the literature further, numerically verify a conjecture, write code to symbolically prove the conjecture (in Python), write code for Lean formalizations, and produce a human-readable proof.
+Agents then go off to check the literature further, numerically check conjectures, write code to symbolically prove the conjecture (in Python), write code for Lean formalizations, and produce a human-readable proof.
 Additionally, even more agents are in the background to audit the performance and correctness of work produced by agents.
 We keep this all in a GitHub repo, which the agents also manage (we do not merge files by hand). 
 We named this repo \texttt{cue\_series} as this is an AI prompt-based approach to $q$-series.
-We need only give the AI agents cues for what to do.
+We need only give the AI agents cues for what to do. 
 
-Certainly we are not the only authors to do this, but there is a stigma with AI in mathematics.
+Certainly we are not the only authors to do this, but there is a stigma with AI in mathematics. 
 We move past ``computer assisted'' proofs, as that term implies AI only assisted us on our path to truth.
-This math is derived by AI, not us.
-We walk through Plato's world and ask AI to turn on the lights, nothing more.
+The mathematical results listed here were derived automatically, rather than by us, in areas where established proof techniques exist.
+We walk through Plato's world and ask AI to turn on the lights, nothing more. 
+
+Mathematics has reached heights unimaginable to earlier researchers thanks to numerical and symbolic computation, both of which were harshly stigmatized and scrutinized when first introduced. Nowadays, both fields have active research communities, and the methods developed serve disciplines across science, engineering, and beyond. We cannot hypocritically ask that new computerized tools stay out of mathematics, whether these are AI or formalization using interactive theorem provers. We should take them for what they are ---new tools--- and welcome the new problems at the limits of these tools' reach. This is not to say that human understanding is unnecessary. This is to say that its better to put our efforts at the right places. A somewhat rough-around-the-edges analogy would be: “Why would anyone list roots of quadratic polynomials one by one by hand if we have already learned the quadratic formula?” We should strive to find mathematical objects of interest and ways to understand and prove their properties.
 
 The article is organized as follows.
 In Section~\ref{sec:modular}, we prove 98 modular equations, of which 8 are certainly known.
@@ -87,20 +90,24 @@ A result without attribution may not be new, and may already exist in the litera
 Much more could be done with partitions and $q$-series, but at some point enough is enough.
 Further, this style of mathematics is not restricted to partitions.
 The results are of interest on their own, but the method necessitates discussion and introspection.
-This is what one can do without trying, so imagine what could be done if someone tried.
-While many mathematicians give formalizations like we have here, we suspect not all are being honest in their use of AI.
+This is what one can following known paradigms, so imagine what could be done if someone tried.
+While many mathematicians give formalizations like we have here, and they do not shy away from saying that the formalization is AI generated, we suspect not all are being honest in their use of AI in the research phase.
 If you obtained a result through AI prompts, then you must say so; anything less is academic dishonesty.
-Simply saying ``computer assisted'' is not good enough.
-Because AI yields such a plethora of results, advisors and editors are in an awkward position and must step up to the challenge.
+Simply saying ``computer assisted'' is not good enough. 
+
+Advisors and editors are in an awkward position and must step up to the challenge because AI yields such a plethora of results.
 For advisors, if you are considering a research problem for a PhD student, you must check that it is not a nearly free result with AI agents.
 In particular, it is no longer good enough to hand them a generalization of your recent work.
 Nor is it enough to have them code your algorithms.
 For editors, you must require submissions be honest and you must become fluent in the use of AI in your subject.
-This is an opportunity to fix an obvious problem with math journals: there are a huge number of published articles with ``new'' results that are exercises of known techniques.
-Published mathematics should advance theory, not just CV length and impact factor.
-Lastly, current AI agents are fantastic at finding and correcting small mistakes.
+
+The mathematical community is better served by publications that advance theory rather than lengthen CVs. These new advances will clearly require the community to discuss and establish a new measure of value. Proofs have been used as a pseudometric for mathematical ability: the more publications an author has, and the more theorems they contain, the better and more productive the author is perceived to be. With the growing abundance of proofs, this practice has to go away. This is an opportunity to address an obvious problem with the publication system: there are a huge number of published articles containing ``new" results that are merely exercises in applying known techniques. We do mathematical research because we enjoy doing mathematics. This is not something that can be taken away from us. It is better to obtain proofs of such results essentially for free and devote our reclaimed time to asking further questions. 
+
+Lastly, current AI agents are fantastic at finding and correcting small mistakes. 
 In a separate document, available in our repository, they find and correct many errors in the first author's published papers.
 We could make published sign errors a thing of the past.
+
+This is the end of human written portion of this note.
 
 \section{Modular equations}\label{sec:modular}
 
