@@ -5,7 +5,7 @@
 *.fdb_latexmk
 *.out
 *.pdf
-!agentic_partition_arithmetic.pdf
+!agentic_q_series_and_modular_forms.pdf
 !modular_equations_supplement.pdf
 !errata_supplement.pdf
 *.synctex.gz

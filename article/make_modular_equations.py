@@ -2278,7 +2278,7 @@ def measure(candidates: list[str]) -> dict:
     key = lambda m: hashlib.sha1(m.encode()).hexdigest()  # noqa: E731
     todo = [m for m in candidates if key(m) not in cache]
     if todo:
-        main = (ARTICLE / "agentic_partition_arithmetic.tex").read_text()
+        main = (ARTICLE / "agentic_q_series_and_modular_forms.tex").read_text()
         preamble = main[: main.index("\\begin{document}")]
         lines = [preamble, "\\begin{document}", "\\newlength{\\W}"]
         for i, m in enumerate(todo):
@@ -2474,7 +2474,7 @@ def compress_displays(tex: str, slack: float = 1.0) -> tuple[str, int]:
 def main_section_number() -> str:
     """The number of the article's modular-equations section, from its .aux
     (for the separate supplement, which cannot \\ref into the article)."""
-    aux = ARTICLE / "agentic_partition_arithmetic.aux"
+    aux = ARTICLE / "agentic_q_series_and_modular_forms.aux"
     if aux.exists():
         m = re.search(r"\\newlabel\{sec:modular\}\{\{(\d+)\}", aux.read_text())
         if m:
@@ -2485,7 +2485,7 @@ def main_section_number() -> str:
 def resolve_article_refs(tex: str, own: str) -> str:
     """In the separate document, replace \\ref to labels it does not define by the
     numbers they have in the article (read from the article's .aux)."""
-    aux = ARTICLE / "agentic_partition_arithmetic.aux"
+    aux = ARTICLE / "agentic_q_series_and_modular_forms.aux"
     labels = dict(re.findall(r"\\newlabel\{([^}]*)\}\{\{([^}]*)\}", aux.read_text())) if aux.exists() else {}
     defined = set(re.findall(r"\\label\{([^}]*)\}", own))
 
@@ -2505,7 +2505,7 @@ def bibliography_for(tex: str) -> str:
         for k in group.split(","):
             if k.strip() not in keys:
                 keys.append(k.strip())
-    main = (ARTICLE / "agentic_partition_arithmetic.tex").read_text()
+    main = (ARTICLE / "agentic_q_series_and_modular_forms.tex").read_text()
     bib = main[main.index("\\begin{thebibliography}"):main.index("\\end{thebibliography}")]
     items = re.split(r"(?=\\bibitem)", bib)
     found = {re.match(r"\\bibitem(?:\[[^\]]*\])?\{([^}]*)\}", it).group(1): it.rstrip()
