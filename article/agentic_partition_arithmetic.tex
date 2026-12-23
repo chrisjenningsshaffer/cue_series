@@ -6,7 +6,18 @@
 \usepackage{placeins}
 \usepackage{xcolor}
 \usepackage[margin=1in]{geometry}
+\usepackage[breakable]{tcolorbox}
 \usepackage{hyperref}
+
+% A boxed summary of one standard technique: what goes in, what comes out
+% (the certificate), and the steps that connect them.
+\newenvironment{technique}[1]
+  {\begin{tcolorbox}[breakable,colback=black!3,colframe=black!45,boxrule=0.5pt,
+     arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,
+     title={\textbf{#1}},fonttitle=\small,coltitle=black,colbacktitle=black!10]
+   \small
+   \begin{description}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+  {\end{description}\end{tcolorbox}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -26,7 +37,7 @@
 
 \newcommand{\qp}[2]{(#1;#2)_\infty}
 
-\title{Agentic Partition Arithmetic}
+\title{Agentic $q$-Series and Modular Forms}
 \author{Chris Jennings-Shaffer}
 \author{Ali K. Uncu}
 \date{\today}
@@ -34,41 +45,49 @@
 \begin{document}
 
 \begin{abstract}
-We demonstrate just how easily AI agents find, verify, and prove both known and new identities for integer partitions.
+We demonstrate just how easily AI agents find, verify, and prove both known and new results for $q$-series and modular forms.
 This covers modular equations, partition congruences, dissections of generating functions, Nahm sums, tails of colored Jones polynomials, truncated theta series, and the circle method.
-All results are found and proved by AI agents when gently prompted. Further, the agents write the proofs as well as the Lean formalizations.
+All results are found and proved by AI agents when gently prompted. 
+Further, the agents write the human-readable proofs as well as the Lean formalizations.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-Integer partitions span a wide range of number theory, while also finding themselves in other areas of mathematics.
-%Recall a partition of an integer $n$ is a monotone decreasing (or instead increasing, if you prefer) sequence of positive integers summing to $n$.
-%Partitions are often written additively.
-%For example, the partitions of $5$ are: $5$, $4+1$, $3+2$, $3+1+1$, $2+2+1$, $2+1+1+1$, and $1+1+1+1+1$.
-%We do not give an extensive history of the topic, as that is not the point.
-%Such introductions and discussions are widely available.
-Many aspects relevant to these objects are still mysteries (such as discovering and proving new partition identities, bijective proofs, etc.) while many other properties have standardized proofs (such as the use of valence formula for modular function identities). These standardized approaches have been of interest to computer algebra community, where the mathematical interests meet computability and optimization questions and generated a plethora of interesting research. 
+Both $q$-series and modular forms span a wide range of number theory, while also finding themselves in other areas of mathematics.
+The two often meet at integer partitions, a celebrated topic across multiple mathematical subject classifications.
+Many aspects relevant to these objects are still mysteries (such as discovering and proving new transformations of basic hypergeometric series, bijective proofs of partition identities, etc.) while many other properties have standardized proofs (e.g., using the valence formula for modular form identities or Sturm's bound for congruences). 
+Standardized approaches have been of interest to the computer algebra community, where mathematical interests meet computability and where questions of optimization generate a plethora of research. 
 
-At this stage, we find it reasonable to leave the deduction of automated proof paths to agents. Hence, in this note we take a simple agentic approach to partitions. 
-%We open a Claude Code session, select the Opus 5.5 model, and prompt it with a topic we are interested in.
-To demonstrate this, we asked Claude Code Opus 5.5 to send agents to gather articles on some topics of interest, while fully respecting any copyright/authorship.
+We find it reasonable to leave the deduction of automated proof paths to agents. 
+In this note we take a simple agentic approach. 
+We ask Claude Code with Claude Opus 5.5 to send agents to gather articles on some topics of interest, while fully respecting any copyright/authorship.
 We also allow the model access to our private library.
-From this, the model distils an explanation of what is known, how the theory works, known open conjectures and gaps, as well as possible future directions.
+From this, the model distills an explanation of what is known, how the theory works, known open conjectures and gaps, as well as possible future directions.
 We then have a short discussion about whether an agent should probe conjectures or future directions, but with almost no direction on how it should do so.
-Agents then go off to check the literature further, numerically check conjectures, write code to symbolically prove the conjecture (in Python), write code for Lean formalizations, and produce a human-readable proof.
+Agents then go off to check the literature further, numerically check conjectures, write code to symbolically prove the conjectures (in Python), write code for Lean formalizations, and produce a human-readable proof.
 Additionally, even more agents are in the background to audit the performance and correctness of work produced by agents.
-We keep this all in a GitHub repo, which the agents also manage. %(we do not merge files by hand). 
+We keep this all in a GitHub repo, which the agents also manage.
 We named this repo \texttt{cue\_series} as this is an AI prompt-based approach to $q$-series.
 We need only give the AI agents cues for what to do. 
 
-Certainly we are not the first or the only authors to do this, but there is a stigma with AI in mathematics. 
+Certainly we are not the first or the only authors to do this, but there is a stigma attached to AI in mathematics. 
 We move past ``computer assisted'' proofs, as that term implies AI only assisted us on our path to truth.
 The mathematical results listed in this note were derived automatically, rather than by us, in areas where established proof techniques exist.
 We walk through Plato's world and ask AI to turn on the lights, nothing more. 
 
-Mathematics has reached heights unimaginable thanks to numerical and symbolic computation, both of which were harshly stigmatized and scrutinized when first introduced. Nowadays, both fields are irreplaceable, have active research communities around them. The methods they developed serve disciplines across sciences and beyond. We cannot hypocritically ask that new tools stay out of mathematics, whether these are AI based or formalization using interactive theorem provers. We should take them for what they are ---new tools--- and welcome the new problems at the limits of these tools' reach. This is not to say that human understanding is unnecessary. Mathematics is for people, and it is on us to lead, understand, and verify it. This is to say that its better to put our efforts at the right places. As in here, if a list of problems can be proven by a standardized step by step approach, then we should limit the time spent on special cases of those proofs. A somewhat rough-around-the-edges analogy would be: “Why would anyone list roots of quadratic polynomials one by one by hand if we have already learned the quadratic formula?” We should strive to find mathematical objects of interest and ways to understand and prove their properties.
+Mathematics has reached unimaginable heights thanks to numerical and symbolic computation, both of which were viewed harshly when introduced. 
+Now, both fields are irreplaceable and have active research communities. 
+The methods these communities develop serve disciplines across sciences and beyond.
+Who are we to demand that new tools (and people who use them) stay out of mathematics, whether they are AI-based or formalizations with interactive theorem provers? 
+We take them for what they are ---new tools--- and welcome the new problems out of their reach. 
+This is not to say that human understanding is unnecessary. 
+Mathematics is for people, and it is on us to lead, understand, and verify. 
+We must put our effort in the right place. 
+If a list of problems can be proved by a standard step-by-step approach, then we should limit time spent on individual proofs. 
+As a rough analogy: ``Why would anyone list the derivatives of polynomials, one at a time by hand, if we already have the power rule?''
+We should strive to find mathematical objects of interest and ways to understand and prove their properties.
 
 The article is organized as follows.
 In Section~\ref{sec:modular}, we prove 98 modular equations, of which 8 are certainly known.
@@ -87,27 +106,130 @@ In doing so, we fill in various missing cases and conjectures throughout the lit
 We credit known results to their authors where we could identify them.
 A result without attribution may not be new, and may already exist in the literature.
 
-Much more could be done with partitions and $q$-series, but at some point enough is enough.
-Further, this style of mathematics is not restricted to partitions.
+Much more could be done in $q$-series and modular forms with this approach, but at some point enough is enough.
+Further, this style of mathematics is not restricted to just these topics.
 The results are of interest on their own, but the method necessitates discussion and introspection.
-This is what one can following known paradigms, so imagine what could be done if someone tried.
-While many mathematicians give formalizations like we have here, and they do not shy away from saying that the formalization is AI generated, we suspect not all are being honest in their use of AI in the research phase.
+This is what one can easily do following known paradigms, so imagine what could be done if someone really tried.
+While many mathematicians give formalizations like we have here, and many do say that the formalization is AI-generated, we suspect not all are being honest in their use of AI in the research phase.
+There is nothing to be ashamed of in using AI.
 If you obtained a result through AI prompts, then you must say so; anything less is academic dishonesty.
 Simply saying ``computer assisted'' is not good enough. 
 
 Advisors and editors are in an awkward position and must step up to the challenge posed by AI.
-For advisors, if you are considering a research problem for a PhD student, you must check that it is not a nearly free result with AI agents.
+For advisors, if you are considering a research problem for a PhD student, you must check that it is not a free result with AI agents.
 In particular, it is no longer good enough to hand them a generalization of your recent work.
 Nor is it enough to have them code your algorithms.
-For editors, you must require submissions be honest and you must familiarize yourself in the use of AI in your subject.
+For editors, you must require submissions be honest and you must familiarize yourself with the use of AI in your subject.
 
-The mathematical community is better served by publications that advance theory rather than lengthen CVs. These new advances will clearly require the community to discuss and establish a new measure of value. Proofs have been used as a pseudometric for mathematical ability: the more publications an author has, and the more theorems they contain, the better and more productive the author is perceived to be. With the growing abundance of proofs, this practice has to go away. This is an opportunity to address an obvious problem with the publication system: there are a huge number of published articles containing ``new" results that are merely exercises in applying known techniques. We do mathematical research because we enjoy doing mathematics. This is not something that can be taken away from us. It is better to obtain standard proofs essentially for free and devote our reclaimed time to asking further questions about how to prove that next thing or how to prove that one result even better; preferably with pen in hand and a fresh mind. 
+The mathematical community is better served by publications that advance theory rather than lengthen CVs. 
+These new advances will clearly require the community to discuss and establish a new measure of value. 
+Proofs have been used as a pseudometric for mathematical ability: the more publications an author has, and the more theorems they contain, the better and more productive the author is perceived to be. 
+With the growing abundance of proofs, this practice has to go away. 
+This is an opportunity to address an obvious problem with the publication system: there are a huge number of published articles containing ``new'' results that are exercises in known techniques. 
+We do mathematical research because we enjoy doing mathematics. 
+This is not something that can be taken away from us. 
+It is better to obtain standard proofs essentially for free and devote our reclaimed time to asking for the next big thing or how to better prove a known result; preferably with pen in hand and a fresh mind. 
 
 Lastly, current AI agents are fantastic at finding and correcting small mistakes. 
-In a separate document, available in our repository, they find and correct many errors in the first author's published papers.
-We could make published sign errors a thing of the past.
+In a separate document, available in our repository, they find and correct many errors in the first author's published papers (for brevity, not all errors are listed).
+We can make published sign errors a thing of the past.
 
-This is the end of human written portion of this note.
+This is the end of the human-written portion of this note.
+
+\subsection*{The standard techniques}
+
+Each result below is an instance of one of six standard techniques. For each, the box
+records the input, the output together with the certificate that proves it, and the
+steps that connect them.
+
+\begin{technique}{Modular function identities by the valence formula
+  (Sections~\ref{sec:modular}, \ref{sec:congruences}, \ref{sec:spt}, \ref{sec:nahm},
+  \ref{sec:merca})}
+\item[Input] A claimed identity $\sum_iY_i=0$ between generalized eta quotients, theta
+  products or Hauptmoduln, and a group $\Gamma_1(N)$. To discover the identity, the input
+  is the list of candidate terms instead.
+\item[Output] The identity, with its certificate: the order of every term at each cusp,
+  the valence bound $B$, and the vanishing of the $q$-expansion through $q^B$.
+\item[Pipeline] Find the coefficients, if not given, by linear algebra on
+  $q$-expansions. Divide by one term and check that every quotient is a modular function
+  on $\Gamma_1(N)$, by Robins' criterion or by its multiplier on every generator. Bound
+  the order at each cusp $s\ne\infty$ from below by the least order of the terms. By the
+  valence formula, a nonzero difference has order at most $B$ at $\infty$; expand
+  through $q^B$. For forms of positive weight the same argument is Sturm's bound.
+\end{technique}
+
+\begin{technique}{Congruence families by localization (Section~\ref{sec:congruences})}
+\item[Input] A generating function that is an eta quotient, a prime $p$, and a
+  conjectured family of congruences modulo powers of $p$ on progressions indexed by $a$.
+\item[Output] The family for every $a$, with its certificate: the modular equation of a
+  Hauptmodul, the fundamental relations as integer polynomials, the $p$-adic valuation
+  bounds, and the base cases.
+\item[Pipeline] Choose a genus-$0$ curve $X_0(N)$ and a Hauptmodul $x$ with a single
+  pole. Write the generating functions of the progressions as functions $L_\alpha$
+  obtained by alternately applying two operators built from $U_p$. Prove the modular
+  equation of $x$ and the fundamental relations $U^{(i)}(x^j)\in\mathbb Z[x]$ by the
+  valence formula. Derive recurrences for $U^{(i)}$ on the whole module, and prove by
+  induction that $U^{(i)}$ raises the $p$-adic valuation of each coefficient by an
+  explicit amount. Induction on $\alpha$ then gives the family.
+\end{technique}
+
+\begin{technique}{Mock modular identities by reduction to theta identities
+  (Section~\ref{sec:spt})}
+\item[Input] A dissection class of a mixed mock modular form, and a claimed formula in
+  Appell--Lerch sums and theta products.
+\item[Output] The formula, with its certificate: the normal form of every Appell--Lerch
+  sum, one theta identity for each of its coefficients, and the valence bound of the
+  remaining weight-$2$ identity.
+\item[Pipeline] Rewrite every Appell--Lerch sum in a normal form by fixed rules. The
+  coefficient of each normal-form Appell--Lerch sum must vanish; each such coefficient is a
+  theta identity, proved by the valence formula. What remains is a sum of weight-$2$
+  modular forms on $\Gamma_1(6\ell^2)$; divide by one of them and apply the valence
+  formula again. Classes that are modular need only their multiplier, their orders at the
+  cusps (here the corrected bound for $\tilde\mu$), and the valence formula.
+\end{technique}
+
+\begin{technique}{Non-modularity by an asymptotic obstruction
+  (Sections~\ref{sec:nahm} and~\ref{sec:knots})}
+\item[Input] A $q$-series whose summands are positive for $0<q<1$, such as a Nahm sum
+  or a generalized Nahm sum.
+\item[Output] That no $q^c$ times the series is a weakly holomorphic modular form, of
+  any weight, on any subgroup of finite index, with any multiplier. The certificate is
+  the saddle point and an exact, nonzero coefficient of $h^2$.
+\item[Pipeline] Put $q=e^{-h}$. Find the unique maximum of the strictly concave
+  potential; it is the real solution of Nahm's equations. The saddle-point method gives
+  a full asymptotic expansion of $\log\Phi(e^{-h})$. By Vlasenko and Zwegers, a modular
+  form has no term in $h^2$ or beyond, up to exponentially small error. Compute the
+  coefficient of $h^2$ exactly and prove it nonzero. The same comparison excludes finite
+  sums of quasimodular forms of bounded spread.
+\end{technique}
+
+\begin{technique}{Positivity of truncated series (Section~\ref{sec:merca})}
+\item[Input] A truncated theta series or tail, divided by a product, and a claimed sign
+  of its coefficients.
+\item[Output] The sign, for all coefficients or from an explicit point on. The
+  certificate is a decomposition into manifestly nonnegative pieces, or an asymptotic with
+  the sign of its leading constant.
+\item[Pipeline] Lift to two variables $x,y$ that specialize to $q^S$ and $q^{R-S}$.
+  Pair the terms of the tail and split each pair into polynomials with nonnegative
+  coefficients times inverses of products of factors $1-x^\alpha y^\beta$, as Wu does;
+  then specialize. When the sign holds only eventually, combine Mao's asymptotic with
+  an exact computation of the leading constant, such as $P'(1)$. Check every identity
+  symbolically and as a series.
+\end{technique}
+
+\begin{technique}{Exact formulas by the circle method (Section~\ref{sec:circle})}
+\item[Input] A mock, mixed mock or false modular form, with its completion and its
+  transformation law.
+\item[Output] A Rademacher-type exact formula for the coefficients. The certificate is
+  the principal parts at every cusp, the Kloosterman sums, and the proof that the
+  holomorphic remainder vanishes; partial sums are compared with the exact coefficients.
+\item[Pipeline] Assemble a vector-valued harmonic Maass form that transforms under a
+  representation $\rho$ of $\mathrm{Mp}_2(\mathbb Z)$. Compute its principal part at every
+  cusp. Build the Maass--Poincar\'e series with the same principal part; bounds on its
+  Kloosterman sums make the series converge. Show that the difference, a holomorphic form
+  for $\rho$, vanishes, and compare coefficients. Where a Poincar\'e series is not
+  available, use the classical Farey dissection instead.
+\end{technique}
 
 \section{Modular equations}\label{sec:modular}
 
